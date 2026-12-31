@@ -1,6 +1,6 @@
 # PlantCare
 
-**Turns many plants into a few calm care rounds.** Free, open source, offline, no account.
+**Turns many plants into a few calm care rounds.** Free and open source. Works offline without an account.
 
 > **Early development.** You can use it every day. Make a backup now and then, under Settings.
 
@@ -16,7 +16,7 @@ PlantCare
 - **asks about the soil** instead of telling you to water, and learns how fast each plant dries,
 - **knows how a plant grows**: in a pot, hanging, in the ground or in a glass of water,
 - **says why** a plant is planned for a day, and how long it can wait,
-- **keeps everything on your phone.** There is no account. The internet is only used to look for updates, if you say yes. [Privacy](PRIVACY.md)
+- **keeps your garden on your phone.** You can make a backup or optionally sign in under Settings to keep the garden on several Android phones. [Privacy](PRIVACY.md)
 
 In a simulated year with 25 plants, separate reminders needed 6.9 care days a week. The planner needed 2.8, with slightly less water. Real homes will differ. [How it works](docs/SCHEDULING_ENGINE.md)
 

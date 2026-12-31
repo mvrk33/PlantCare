@@ -23,7 +23,7 @@ What can be reused comes from **Spendlight**, which belongs to the same author a
 | Dates as calendar days | Copy |
 | Encrypted live database, app lock, Firebase backup | Leave out |
 
-Event Counter keeps its data in Hive and Firebase. Its rule that ticks from two phones are combined, not overwritten, is worth keeping. The storage is not.
+PlantCare uses [Event Counter](https://github.com/mvrk33/EventCounter) as the reference for the account, restore, sign-out and deletion flows. The garden lives in Drift. Sync combines records from each phone, including distinct care events.
 
 Code is copied and then owned by PlantCare. A shared package can follow when the same code has stayed equal in two apps for some months.
 
@@ -32,7 +32,7 @@ Code is copied and then owned by PlantCare. A shared package can follow when the
 | Folder | Holds | May import |
 |---|---|---|
 | `lib/domain` | Planner, windows, learning, calendar days. Plain Dart | Nothing |
-| `lib/data` | Database, photos, backup, reminders, species file | `domain` |
+| `lib/data` | Database, photos, backup, cloud sync, reminders, species file | `domain` |
 | `lib/state` | Providers that join data and screens | `domain`, `data` |
 | `lib/ui` | Theme and shared components | `domain` |
 | `lib/features` | One folder per screen or flow. They never import each other | `domain`, `state`, `ui` |
@@ -91,7 +91,9 @@ They are added when first needed, not before. Everything else is a plain class.
 
 ## Network
 
-The internet is only used to look for updates and download them, and only after the user said yes. Only `lib/data/updates` may use it, which a test checks. Online features that come later get a folder of their own, and a switch of their own in the settings.
+The network code lives under `lib/data/updates` and `lib/data/cloud`. Updates and garden sync are optional. The planner and reminders read the local database and run offline.
+
+On Android, Firebase Authentication identifies an account, and Firestore rules limit access to that account's garden. Sync uploads individual records, keeps deletion records for devices that were offline, and uses a garden revision to avoid rereading collections when nothing has changed. The device keeps its sync state outside file backups.
 
 ## Photos
 
@@ -107,7 +109,7 @@ Import, turn upright, remove metadata, shrink, save, then write the row. If the 
 
 | Danger | Protection |
 |---|---|
-| Others see photos of the home | App sandbox, no automatic cloud copies, metadata removed |
+| Others see photos of the home | App sandbox, metadata removed, optional cloud sync with account-scoped access |
 | Backup file is stolen | Password, Argon2id, XChaCha20-Poly1305 |
 | Damaged or hostile backup file | Size limits, checks before writing, no paths taken from the file |
 | Package with bad code | Few packages, lock file, OSV-Scanner |

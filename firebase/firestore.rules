@@ -18,16 +18,35 @@ service cloud.firestore {
     }
 
     match /gardens/{uid} {
-      allow get, delete: if isOwner(uid);
+      function isDeleting() {
+        let root = /databases/$(database)/documents/gardens/$(uid);
+        return exists(root) && get(root).data.get('deleting', false) == true;
+      }
+
+      function marksDeletion() {
+        return request.resource.data.keys().hasOnly(['deleting', 'savedAt'])
+          && request.resource.data.deleting == true;
+      }
+
+      allow get: if isOwner(uid);
+      allow delete: if isOwner(uid) && !isDeleting();
       allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['name', 'email', 'savedAt'])
-        && request.resource.data.savedAt == request.time;
+        && request.resource.data.savedAt == request.time
+        && (marksDeletion() || (!isDeleting()
+          && request.resource.data.keys().hasOnly(['name', 'email', 'savedAt', 'revision'])
+          && (!('revision' in request.resource.data)
+            || (request.resource.data.revision is string
+              && request.resource.data.revision.size() <= 80))));
 
       match /{kind}/{id} {
+        function isGardenCollection() {
+          return kind in ['spaces', 'plants', 'rules', 'care', 'photos', 'settings'];
+        }
+
         // When it was changed on a phone, and when it came here.
         function isRecord() {
           let it = request.resource.data;
-          return kind in ['spaces', 'plants', 'rules', 'care', 'photos', 'settings']
+          return isGardenCollection()
             && id.size() <= 80
             && it.keys().size() <= 24
             && it.updatedAt is int
@@ -36,10 +55,10 @@ service cloud.firestore {
               || (kind == 'photos' && it.picture is bytes && it.picture.size() <= 409600));
         }
 
-        allow read, delete: if isOwner(uid);
-        allow create: if isOwner(uid) && isRecord();
+        allow read, delete: if isOwner(uid) && isGardenCollection();
+        allow create: if isOwner(uid) && !isDeleting() && isRecord();
         // A phone that was offline for long never overwrites something newer.
-        allow update: if isOwner(uid) && isRecord()
+        allow update: if isOwner(uid) && !isDeleting() && isRecord()
           && request.resource.data.updatedAt >= resource.data.updatedAt;
       }
     }

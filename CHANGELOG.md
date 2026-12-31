@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0
+
+- Sign in with Google or email under Settings to keep a garden on several Android phones.
+- Restore a saved garden and combine it with the plants and care history already on this phone. Sync includes spaces, garden settings and small photos.
+- Sign out and keep gardening offline. Delete the account from Settings to remove the garden saved online.
+
 ## 0.6.0
 
 - Which water for which plant: tell the app once whether you have bore, tap or RO water, and its TDS if you know it

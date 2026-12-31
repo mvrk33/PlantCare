@@ -16,6 +16,8 @@ flutter test
 
 **Changing the planner?** Plants come first: nothing before the earliest day, nothing after the latest. `test/domain` tries this with 10,000 random homes.
 
+**Changing cloud sync?** Test the rules against a local Firestore emulator. From `firebase/`, run `firebase emulators:exec --only firestore --project demo-plantcare "python ../tool/cloud_rules_test.py"`. See [Android cloud setup](docs/RELEASE.md#android-cloud-setup) for configured builds.
+
 **Plant facts** need a source that others can open. Do not copy sentences or whole tables. See [docs/PLANT_DATA.md](docs/PLANT_DATA.md).
 
 **New words for plants?** Add them to `lib/domain/plant_voice.dart`. They ask and never blame, and the test there will tell you when they do not.

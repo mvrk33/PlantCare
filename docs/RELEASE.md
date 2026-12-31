@@ -27,6 +27,12 @@ python tool/update_list.py --check
 
 Apps read this list first. GitHub's own answers only 60 questions an hour from one address, which a whole mobile network can share.
 
+## Android cloud setup
+
+For a release with sync, download the Android configuration for `io.github.mvrk33.plantcare` into `android/app/google-services.json`. Register the signing certificate for each build that will use Google sign-in. Enable Google and Email/Password in Firebase Authentication. Deploy the rules and indexes in `firebase/` to the same project before publishing.
+
+Builds without this configuration, including the separate `checkApp` update-testing build, run with the local garden and file backups.
+
 ## Trying updates out
 
 A copy with a name of its own can be updated from this computer:

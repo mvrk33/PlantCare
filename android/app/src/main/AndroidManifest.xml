@@ -1,6 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Only to look for updates and download them. Nothing is contacted before
-         the user says yes. -->
+    <!-- For optional app updates, account sign-in and garden sync. -->
     <uses-permission android:name="android.permission.INTERNET"/>
     <!-- Only for updates of PlantCare itself. The user has to allow it in the
          settings of the phone, and Android asks again before each update. -->

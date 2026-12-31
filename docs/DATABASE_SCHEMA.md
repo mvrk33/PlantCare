@@ -12,7 +12,7 @@ SQLite through Drift. The MVP has nine tables plus a read-only species file. Lat
 | One `care_events` table for all care | Watering, fertilising and repotting share time, plant, result and note. One table gives one history and one merge rule |
 | Species data is a separate read-only file | It can be replaced with an app update without touching user data, and keeps its own licences |
 | Species facts are never copied into a plant | The profile can always show "about the species" apart from "your plant" |
-| No users table | There is no account. It arrives with sync, if ever |
+| No users table | Firebase Authentication handles optional accounts. SQLite holds the local garden |
 
 ## MVP
 

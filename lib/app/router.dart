@@ -11,6 +11,7 @@ import '../features/plants/plant_screen.dart';
 import '../features/plants/plants_screen.dart';
 import '../features/reminders/reminders_screen.dart';
 import '../features/settings/names_screen.dart';
+import '../features/settings/account_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/settings/water_screen.dart';
 import '../features/spaces/spaces_screen.dart';
@@ -60,6 +61,7 @@ GoRouter createRouter() => GoRouter(
     ),
     GoRoute(path: '/water', builder: (_, _) => const WaterScreen()),
     GoRoute(path: '/names', builder: (_, _) => const NamesScreen()),
+    GoRoute(path: '/account', builder: (_, _) => const AccountScreen()),
     GoRoute(path: '/guide', builder: (_, _) => const GuideScreen()),
     GoRoute(
       path: '/guide/:id',

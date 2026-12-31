@@ -4,8 +4,8 @@ The phone holds the data. Everything needed to look after plants works in flight
 
 ## Rules
 
-1. Screens read only from the local database. No screen waits for the network.
-2. A network feature adds information. It never blocks, replaces or hides local data.
+1. Garden screens read from the local database and work without the network.
+2. Account screens show network activity and errors while the garden remains available.
 3. Nothing leaves the phone before the user has turned that feature on, and the switch says what is sent and to whom.
 4. A failed migration never deletes or replaces a database.
 5. Any export can be read without PlantCare.
@@ -19,6 +19,7 @@ flowchart LR
     DB --> EN[Scheduling engine] --> ST
     EN --> NO[Local reminders]
     DB <--> BK[Encrypted backup file]
+    DB <-. account opt-in .-> SY[Firestore garden sync]
     BK -. chosen by the user .-> DR[Files, WebDAV or Drive]
     WE[Weather] -. opt-in .-> CA[(Local cache)] --> EN
     AI[Photo identification] -. one photo at a time .-> ST
@@ -28,14 +29,14 @@ flowchart LR
 
 | Feature | Offline | Leaves the phone |
 |---|---|---|
-| Plants, spaces, tags, notes, photos, journal | Always | Nothing |
-| Care plan, calendar, history, reminders | Always | Nothing |
+| Plants, spaces, notes, photos | Always | Records and small photos when sync is on |
+| Care plan, calendar, history, reminders | Always | Care history and garden preferences when sync is on |
 | Bundled species profiles and search | Always | Nothing |
 | Export and backup to a file | Always | Only where the user saves it |
 | Weather | Uses the last forecast, marked with its age, and ignores it once too old | Rounded coordinates |
 | Photo identification | No | The chosen photo, stripped of location data |
 | Photo health check | On-device version only if one proves good enough | The chosen photo, if a cloud service is used |
-| Sync | Changes wait in the database | Encrypted data |
+| Sync | Changes wait in the local database | Garden records and small photos in the signed-in Firestore account |
 
 ## Local storage
 
@@ -58,28 +59,16 @@ flowchart LR
 - The app reminds the user when the last backup is old and much has changed. This can be turned off.
 - **Plain export:** ZIP with CSV for plants, spaces and care history, plus photos. Documented and versioned.
 
-## Later: automatic backup, then sync
+## Garden sync on Android
 
-Backup and sync are different things. A backup restores one phone; sync merges several. They are built separately.
+File backups restore a snapshot. Optional account sync merges individual garden records across phones. Firestore holds the small photo copies and the local originals stay in the app's photo folder. A phone receiving a photo from Firestore displays the small copy.
 
-| Option | Cost and licence | Verdict |
-|---|---|---|
-| WebDAV (Nextcloud and others) | Free, self-hosted | **First automatic backup** |
-| Google Drive app folder | Free. [Hidden folder, cannot be shared](https://developers.google.com/workspace/drive/api/guides/appdata) | Second, only in the Play build |
-| **PowerSync** | [SDK Apache-2.0](https://pub.dev/packages/powersync), self-hosting free, [cloud from $49 a month after the free tier](https://www.powersync.com/pricing). [Drift bridge](https://pub.dev/packages/drift_sqlite_async) at 0.3.1 | Best candidate for a household. Test before choosing |
-| Supabase | [Free tier pauses after an idle week; $25 a month after](https://supabase.com/pricing) | A backend, not an offline sync engine |
-| Firebase | [Photo storage needs the paid plan](https://firebase.google.com/pricing). | No |
-| ElectricSQL | [Reads only; writes are yours to build](https://electric.ax/docs/guides/writes). [Dart client discontinued](https://pub.dev/packages/electricsql) | No |
-| CRDT packages | [`drift_crdt`](https://pub.dev/packages/drift_crdt), small community | Watch only |
-
-Running a server means cost, support and responsibility for other people's photos. It should start only when users ask for shared households, not before.
-
-Never sync by copying a live database file. Two phones would silently overwrite each other.
+Each device keeps the last synced version of the records. It uses that version to distinguish its current changes from changes made elsewhere. People sign in to their own garden, and Firestore rules restrict reads and writes to the account that owns it.
 
 ## Built in from day one, so sync stays possible
 
 - UUIDv7 primary keys made on the phone.
-- `updated_at`, `device_id` and `deleted_at` on every editable row.
+- Garden rows track `updated_at` and support a deletion marker.
 - Care history is append-only. A correction is a new entry that points at the old one.
 - Plans are calculated and never stored as facts, so they can never conflict.
 - Dates that belong to a day are stored as a day, not a moment. Travel must not move a watering.
@@ -88,14 +77,12 @@ Never sync by copying a live database file. Two phones would silently overwrite 
 
 | Data | Rule | Why |
 |---|---|---|
-| Care events, observations, measurements | Keep both, remove the same ID | Both really happened |
-| Two people water the same plant within 12 hours | Keep both, count as one watering for planning, show it | Prevents a wrong interval being learned |
-| Name, notes, space, rules | Latest change of each field group wins | Simple and predictable |
-| Notes changed on both phones | Keep the loser as a copy in the history | Text is hard to recreate |
-| Deleted here, edited there | The edit wins and the plant returns | Losing data is worse than an extra plant |
-| Photos | Files never change, so keep both | No conflict possible |
+| Care events | Keep distinct event IDs and sync corrections to the same ID | Both recorded events are available |
+| Plants, spaces and rules | Keep the latest version of the record when both phones edit it | A change to one plant leaves the others alone |
+| Deleted records | Sync deletion markers and keep versions for phones that reconnect later | Older copies cannot bring back a newer deletion |
+| Photos | Keep photos with distinct IDs and upload the thumbnail | The garden can restore within a small download |
 
-Phone clocks can be wrong. Before sync is built, `updated_at` must move to a hybrid logical clock. The column can hold it without a new layout.
+When both phones change the same record before seeing the other's change, edit times can be affected by the phones' clocks. A phone that has already synced a record can make a newer version even when its clock is slow.
 
 ## Reminders
 

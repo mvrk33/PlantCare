@@ -76,7 +76,7 @@ void main() {
     ], isEmpty);
   });
 
-  test('only the updater can reach the internet', () {
+  test('network calls stay in the updater and optional cloud services', () {
     final manifest = File('android/app/src/main/AndroidManifest.xml');
     final text = manifest.readAsStringSync();
     expect(
@@ -95,6 +95,7 @@ void main() {
     expect([
       for (final file in files)
         if (!pathOf(file).startsWith('lib/data/updates/') &&
+            !pathOf(file).startsWith('lib/data/cloud/') &&
             network.hasMatch(file.readAsStringSync()))
           pathOf(file),
     ], isEmpty);

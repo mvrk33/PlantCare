@@ -51,6 +51,8 @@ def ask(path: str, body: dict | None, who: str | None) -> int:
 
 
 def value(it: object) -> dict:
+    if isinstance(it, bool):
+        return {"booleanValue": it}
     if isinstance(it, bytes):
         return {"bytesValue": base64.b64encode(it).decode()}
     if isinstance(it, int):
@@ -120,6 +122,15 @@ def main() -> None:
     gone = [{"delete": f"{ROOT}/{path}"} for path in ("gardens/ann/plants/p1", "gardens/ann")]
     check("others deleting", commit(*gone, who=bob), False)
     check("deleting everything", commit(*gone, who=ann), True)
+    check("creating the deletion marker", commit(
+        write("gardens/ann", {"deleting": True}), who=ann), True)
+    check("retrying deletion", commit(
+        write("gardens/ann", {"deleting": True}), who=ann), True)
+    check("writing while deletion is pending", commit(record("ann"), who=ann), False)
+    check("reopening a deleted garden", commit(account("ann"), who=ann), False)
+    check("deleting the marker", commit(gone[-1], who=ann), False)
+    check("clearing a record during deletion", commit(
+        {"delete": f"{ROOT}/gardens/ann/photos/f1"}, who=ann), True)
     print("failed:", failed)
     sys.exit(failed > 0)
 

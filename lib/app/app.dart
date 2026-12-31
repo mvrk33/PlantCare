@@ -10,10 +10,12 @@ import 'package:path_provider/path_provider.dart';
 import '../domain/species.dart';
 import '../features/settings/names_screen.dart';
 import '../data/backup/backups.dart';
+import '../data/cloud/garden_sync.dart';
 import '../data/db/app_database.dart';
 import '../data/device_memory.dart';
 import '../data/photo_files.dart';
 import '../state/providers.dart';
+import '../state/cloud.dart';
 import '../state/reminders.dart';
 import '../state/updates.dart';
 import '../ui/parts.dart';
@@ -26,6 +28,7 @@ typedef AppData = ({
   PhotoFiles photos,
   Backups backups,
   DeviceMemory memory,
+  GardenSync? cloud,
 });
 
 /// Opens the data, and reads it once to be sure that it can be read.
@@ -43,6 +46,7 @@ Future<AppData> openData() async {
       home: folder,
     ),
     memory: DeviceMemory(database),
+    cloud: GardenSync(database, photos),
   );
   try {
     await data.store.readGarden();
@@ -102,7 +106,7 @@ class _PlantCareAppState extends State<PlantCareApp> {
           ),
         );
       }
-      final (:store, :photos, :backups, :memory) = data.requireData;
+      final (:store, :photos, :backups, :memory, :cloud) = data.requireData;
       return ProviderScope(
         retry: (_, _) => null,
         overrides: [
@@ -110,6 +114,7 @@ class _PlantCareAppState extends State<PlantCareApp> {
           photoFilesProvider.overrideWithValue(photos),
           backupsProvider.overrideWithValue(backups),
           deviceMemoryProvider.overrideWithValue(memory),
+          gardenSyncProvider.overrideWithValue(cloud),
         ],
         child: const PlantCarePages(),
       );
@@ -162,6 +167,7 @@ class _PlantCarePagesState extends ConsumerState<PlantCarePages> {
       onResume: () {
         ref.read(todayProvider.notifier).refresh();
         ref.read(updatesProvider.notifier).lookIfDue();
+        unawaited(ref.read(cloudControllerProvider.notifier).sync());
       },
     );
   }
@@ -176,6 +182,7 @@ class _PlantCarePagesState extends ConsumerState<PlantCarePages> {
   @override
   Widget build(BuildContext context) {
     ref.watch(reminderKeeperProvider);
+    ref.watch(keepGardenSyncedProvider);
     return MaterialApp.router(
       title: 'PlantCare',
       debugShowCheckedModeBanner: false,

@@ -7,6 +7,7 @@ import '../../domain/calendar_day.dart';
 import '../../domain/care_planner.dart';
 import '../../domain/species.dart';
 import '../../state/backup.dart';
+import '../../state/cloud.dart';
 import '../../state/providers.dart';
 import '../../state/reminders.dart';
 import '../../state/species.dart';
@@ -28,6 +29,7 @@ class SettingsScreen extends ConsumerWidget {
     final water = ref.watch(homeWaterProvider).value;
     final updates = ref.watch(updatesProvider);
     final version = updates.release?.version;
+    final account = ref.watch(cloudAccountProvider);
     void open(Widget sheet) => showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
@@ -102,6 +104,20 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
             const _YourData(),
+            if (account.value != null || account.hasError)
+              ActionGroup(
+                title: 'Sync',
+                rows: [
+                  ActionRow(
+                    icon: Icons.cloud_outlined,
+                    title: 'Account',
+                    about:
+                        ref.watch(cloudUserProvider).value?.email ??
+                        'Keep your garden on several phones',
+                    onTap: () => context.push('/account'),
+                  ),
+                ],
+              ),
             ActionGroup(
               title: 'About',
               rows: [
@@ -297,13 +313,15 @@ class _YourData extends ConsumerWidget {
     }
 
     Future<void> erase() async {
+      final isSynced = ref.read(cloudEnabledProvider).value ?? false;
       final isSure = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
           title: const Text('Delete everything?'),
-          content: const Text(
+          content: Text(
             'All plants, photos and history on this phone go. This cannot be '
-            'undone. Backups that you have saved elsewhere stay.',
+            'undone. Backups that you have saved elsewhere stay.'
+            '${isSynced ? ' Sync turns off on this phone, and your saved garden stays online.' : ''}',
           ),
           actions: [
             TextButton(
@@ -320,7 +338,11 @@ class _YourData extends ConsumerWidget {
       if (isSure != true || !context.mounted) return;
       final backups = ref.read(backupsProvider);
       final messenger = ScaffoldMessenger.of(context);
-      final isDone = await tryTo(messenger, backups.eraseEverything);
+      final cloud = ref.read(cloudControllerProvider.notifier);
+      final isDone = await tryTo(
+        messenger,
+        () => cloud.eraseLocal(backups.eraseEverything),
+      );
       if (!isDone || !context.mounted) return;
       ref.invalidate(replacedAtProvider);
       say(context, 'Everything is deleted');

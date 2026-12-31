@@ -15,6 +15,9 @@ val releaseKey = Properties().apply {
 
 // A copy for trying things out, beside the real app and apart from its data.
 val isCheckApp = project.hasProperty("checkApp")
+if (!isCheckApp && file("google-services.json").isFile) {
+    apply(plugin = "com.google.gms.google-services")
+}
 
 // An app for others must have the real key, or it could never be updated:
 // flutter build apk --release --android-project-arg=publicRelease=true
