@@ -13,3 +13,4 @@ key.properties
 /app/google-services.json
 **/*.keystore
 **/*.jks
+/.kotlin/
