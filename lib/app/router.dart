@@ -1,0 +1,59 @@
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/plants/plant_form.dart';
+import '../features/plants/plant_screen.dart';
+import '../features/plants/plants_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/spaces/spaces_screen.dart';
+import '../features/today/today_screen.dart';
+import '../ui/bar.dart';
+
+GoRouter createRouter() => GoRouter(
+  initialLocation: '/today',
+  routes: [
+    StatefulShellRoute.indexedStack(
+      builder: (context, _, shell) => Scaffold(
+        // Pages go on behind the bar.
+        extendBody: true,
+        body: shell,
+        bottomNavigationBar: PlantBar(
+          items: const [
+            (picture: 'droplet', label: 'Today'),
+            (picture: 'potted_plant', label: 'Plants'),
+            (picture: 'house', label: 'Spaces'),
+            (picture: 'gear', label: 'Settings'),
+          ],
+          chosen: shell.currentIndex,
+          onChosen: (index) => shell.goBranch(
+            index,
+            initialLocation: index == shell.currentIndex,
+          ),
+          onPlus: () => context.push('/plant/new'),
+        ),
+      ),
+      branches: [
+        for (final (path, page) in const [
+          ('/today', TodayScreen()),
+          ('/plants', PlantsScreen()),
+          ('/spaces', SpacesScreen()),
+          ('/settings', SettingsScreen()),
+        ])
+          StatefulShellBranch(
+            routes: [GoRoute(path: path, builder: (_, _) => page)],
+          ),
+      ],
+    ),
+    GoRoute(path: '/plant/new', builder: (_, _) => const PlantForm()),
+    GoRoute(
+      path: '/plant/:id',
+      builder: (_, state) => PlantScreen(state.pathParameters['id']!),
+      routes: [
+        GoRoute(
+          path: 'edit',
+          builder: (_, state) => PlantForm(id: state.pathParameters['id']),
+        ),
+      ],
+    ),
+  ],
+);

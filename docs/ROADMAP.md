@@ -22,8 +22,8 @@ Built in slices, each complete from database to screen:
 | Slice | Contents | Complexity | Accepted when |
 |---|---|---|---|
 | 2.1 Engine, **done** | Windows, planner, learning. No screens | High | All tests in [SCHEDULING_ENGINE.md](SCHEDULING_ENGINE.md) that need no phone pass |
-| 2.2 Plants and spaces | Database, photos, lists, profile | Medium | 50 plants can be entered and found, offline |
-| 2.3 Today and round | Rules, answers, undo, reasons | High | The round stories in [PRD.md](PRD.md) pass |
+| 2.2 Plants and spaces, **done** | Database, photos, lists, profile | Medium | 50 plants can be entered and found, offline |
+| 2.3 Today and round, **done** | Rules, answers, undo, reasons | High | The round stories in [PRD.md](PRD.md) pass |
 | 2.4 **Own use begins** | | | You use it at home with at least 15 plants |
 | 2.5 Safety | Backup, restore, export, upgrade tests | Medium | Restore works on another phone |
 | 2.6 Reminders and calendar | | Medium | Arrive for 7 days on 3 phone brands, one of them known to stop apps |

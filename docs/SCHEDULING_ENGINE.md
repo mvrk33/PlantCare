@@ -41,6 +41,17 @@ all rounded towards ideal, at least 1 day
 
 **The days and factors are starting guesses by us, not published values.** No source gave a safe delay in days per species. They only decide when the first check happens, after which the plant's own history takes over. They need review by someone with plant knowledge before release.
 
+**How the plant grows** sets where learning starts:
+
+| It grows | First check | Why |
+|---|---|---|
+| In a pot | As above | |
+| Hanging | × 0.6 | Dries [faster than any other container](https://planttalk.colostate.edu/topics/annuals-perennials/1078-hanging-baskets/), and may need [a daily check](https://yardandgarden.extension.iastate.edu/faq/how-often-should-i-water-plants-hanging-baskets) in summer |
+| In the ground | × 1.5 | Better watered [slowly, deeply and infrequently](https://yardandgarden.extension.iastate.edu/how-to/watering-tips-garden-lawn-and-landscape). [New plants need more](https://extension.psu.edu/garden-myths-watering), so the app says that |
+| In water | No soil check, fresh water every 7 days | Growers advise [about once a week](https://www.epicgardening.com/pothos-in-water/). No university source was found |
+
+The sources give the direction. The factors are ours. When a plant moves, for example from a pot into the ground, its history stays but no longer teaches: the rhythm is learned anew.
+
 | Factor | Direction ([Virginia Tech](https://www.pubs.ext.vt.edu/content/dam/pubs_ext_vt_edu/spes/spes-804/SPES-804.pdf)) | Allowed range |
 |---|---|---|
 | Pot | Small and terracotta dry faster. Large, plastic and glazed dry slower | 0.7 to 1.3 |
@@ -52,7 +63,7 @@ All factors together stay between 0.5 and 2.0. Many small guesses must not add u
 
 ## Learning from checks
 
-After a check the user taps **Wet**, **Damp** or **Dry**, or simply **Watered**.
+After a check the user taps **Still moist** (the first row below) or **Dry, watered**. *Very dry* is in the menu, and watering a whole room at once counts as no answer about the soil.
 
 | Answer | Today | Learned |
 |---|---|---|
@@ -91,6 +102,8 @@ for each set of care days in the next 8 days:
          + care still owed at the end
 take the cheapest set, show today's part, plan again after every change
 ```
+
+**A round only waits so that plants can join up.** If every plant in it is past its ideal day, and the day before was free, the set is rejected. Otherwise a lone plant would be put off, only because that means less water.
 
 | User setting | Effect |
 |---|---|

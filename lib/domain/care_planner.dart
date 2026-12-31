@@ -42,6 +42,7 @@ final class CareItem {
     required this.rule,
     required this.morning,
     this.now,
+    this.ruleNow,
     this.room = '',
     this.factor = 1,
     this.within,
@@ -56,6 +57,10 @@ final class CareItem {
 
   /// The state after an answer today. Null as long as there is none.
   final CareState? now;
+
+  /// What the rule became through that answer. [rule] stays as it was this
+  /// morning, or a lesson learned could take the plant out of today's round.
+  final CareRule? ruleNow;
 
   final String room;
   final double factor;
@@ -187,7 +192,7 @@ CarePlan planCare({
     final later = [
       for (final item in grouped)
         if (item.now case final now?)
-          _Task(item, now)
+          _Task(item, now, rule: item.ruleNow)
         else if (inRound.contains(item.id))
           _Task(item, CareState(since: item.morning.since, last: today))
         else
@@ -316,7 +321,7 @@ void _attach(
     var window = morning;
     var day = _hostFor(window, hosts);
     if (item.now case final now? when day != today.number) {
-      window = now.window(item.rule, factor: item.factor);
+      window = now.window(item.ruleNow ?? item.rule, factor: item.factor);
       day = _hostFor(window, [
         for (final host in hosts)
           if (host > today.number) host,
@@ -340,19 +345,21 @@ int? _hostFor(CareWindow window, List<int> hosts) {
 
 /// An item with its window as plain numbers, which keeps the search fast.
 final class _Task {
-  _Task(this.item, CareState state)
-    : first = state.window(item.rule, factor: item.factor) {
+  _Task(this.item, CareState state, {CareRule? rule})
+    : rule = rule ?? item.rule,
+      first = state.window(rule ?? item.rule, factor: item.factor) {
     final from = (state.last ?? state.since).number;
     span = math.max(1, first.ideal.number - from);
   }
 
   final CareItem item;
+  final CareRule rule;
   final CareWindow first;
   late final int span;
 
   final _after = <int, CareWindow>{};
 
-  CareWindow after(int day) => _after[day] ??= item.rule.after(
+  CareWindow after(int day) => _after[day] ??= rule.after(
     CalendarDay.fromNumber(day),
     factor: item.factor,
   );
@@ -450,6 +457,18 @@ final class _Search {
         }
         // Nothing to do makes it a day off, which costs nothing.
         if (!anything) continue;
+        // Waiting is only for joining up. When every plant is past its ideal
+        // day, the round could as well have been a day earlier, and a later
+        // one would just mean less water.
+        if (offset > 0 &&
+            !blocked[offset - 1] &&
+            set >> (offset - 1) & 1 == 0) {
+          var isAllLate = true;
+          for (var i = 0; i < count; i++) {
+            if (picks[i] && windows[i].ideal.number >= day) isAllLate = false;
+          }
+          if (isAllLate) return null;
+        }
         cost += _sessionCost + (blocked[offset] ? _blockedCost : 0);
 
         for (var i = 0; i < count; i++) {

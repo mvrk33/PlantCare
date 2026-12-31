@@ -12,6 +12,8 @@ dart analyze --fatal-infos lib test
 flutter test
 ```
 
+**Changing the tables?** Raise `schemaVersion`, add an upgrade step, then run `dart run build_runner build` and `dart run drift_dev schema dump lib/data/db/app_database.dart test/data/schemas/`. Never edit the layout of a published version.
+
 **Changing the planner?** Plants come first: nothing before the earliest day, nothing after the latest. `test/domain` tries this with 10,000 random homes.
 
 **Plant facts** need a source that others can open. Do not copy sentences or whole tables. See [docs/PLANT_DATA.md](docs/PLANT_DATA.md).

@@ -2,6 +2,8 @@
 
 Research and plan, 31 December 2026.
 
+**State:** version 0.2.0 has plants, spaces, photos and the daily round. Backup comes next.
+
 **Decided:** PlantCare is its own open-source app. Android only for now. The package name is `io.github.mvrk33.plantcare`.
 
 | Question | Document |

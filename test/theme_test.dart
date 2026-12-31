@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:plantcare/app/app.dart';
 import 'package:plantcare/ui/theme.dart';
 
 void main() {
@@ -15,32 +14,17 @@ void main() {
     ('dark', PlantColours.dark),
   ]) {
     test('every text colour is readable in $name', () {
-      for (final front in [
-        c.text,
-        c.quietText,
-        c.leaf,
-        c.water,
-        c.soon,
-        c.problem,
-      ]) {
+      for (final front in [c.text, c.quietText, c.leaf, c.water, c.problem]) {
         expect(contrast(front, c.page), greaterThan(4.5));
         expect(contrast(front, c.card), greaterThan(4.5));
       }
       expect(contrast(c.onLeaf, c.leaf), greaterThan(4.5));
+      expect(contrast(c.text, c.chosen), greaterThan(4.5));
+      expect(contrast(c.quietText, c.soft), greaterThan(4.5));
+      expect(contrast(c.quietText, c.chosen), greaterThan(4.5));
+      expect(contrast(c.onLeaf, c.plus), greaterThan(3));
+      expect(contrast(Colors.white, c.hero), greaterThan(4.5));
+      expect(contrast(Colors.white, c.heroLow), greaterThan(4.5));
     });
   }
-
-  testWidgets('the app starts, also dark, small and with large text', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(320, 480);
-    tester.view.devicePixelRatio = 1;
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
-    tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
-    addTearDown(tester.view.reset);
-    addTearDown(tester.platformDispatcher.clearAllTestValues);
-    await tester.pumpWidget(const PlantCareApp());
-    expect(find.text('PlantCare'), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
 }

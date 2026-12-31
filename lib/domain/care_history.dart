@@ -77,11 +77,13 @@ const _step = 0.3;
 /// Works out the state, and what the plant has taught, from the start.
 ///
 /// Nothing learned is stored on its own, so a corrected entry also corrects
-/// what was learned from it. Events after [until] are left out.
+/// what was learned from it. Events after [until] are left out. What began
+/// before [learnFrom] keeps the clock right, but teaches nothing.
 ({CareRule rule, CareState state}) replay(
   CareRule rule,
   Iterable<CareEvent> events, {
   required CalendarDay since,
+  CalendarDay? learnFrom,
   CalendarDay? until,
   double factor = 1,
 }) {
@@ -103,7 +105,10 @@ const _step = 0.3;
   for (final (_, event) in sorted) {
     switch (event.action) {
       case CareAction.done:
-        if (current is CheckRule && canLearn && last != null) {
+        if (current is CheckRule &&
+            canLearn &&
+            last != null &&
+            !(learnFrom != null && last < learnFrom)) {
           current = _learn(
             current,
             age: event.day.since(last),

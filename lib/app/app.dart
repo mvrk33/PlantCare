@@ -1,51 +1,156 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
+import '../data/db/app_database.dart';
+import '../data/photo_files.dart';
+import '../state/providers.dart';
+import '../ui/parts.dart';
 import '../ui/theme.dart';
+import 'router.dart';
 
-class PlantCareApp extends StatelessWidget {
-  const PlantCareApp({super.key});
+typedef AppData = ({PlantStore store, PhotoFiles photos});
+
+/// Opens the data, and reads it once to be sure that it can be read.
+Future<AppData> openData() async {
+  final folder = await getApplicationSupportDirectory();
+  final database = AppDatabase.file(File(p.join(folder.path, 'plants.sqlite')));
+  final data = (
+    store: PlantStore(database),
+    photos: PhotoFiles(Directory(p.join(folder.path, 'photos'))),
+  );
+  try {
+    await data.store.readGarden();
+  } on Object {
+    await database.close();
+    rethrow;
+  }
+  unawaited(_tidy(data));
+  return data;
+}
+
+/// Not worth a word to the user when it fails. It is tried again next time.
+Future<void> _tidy(AppData data) async {
+  try {
+    await data.photos.tidy(await data.store.tidy());
+  } on Object catch (error) {
+    debugPrint('Tidying up failed: $error');
+  }
+}
+
+/// Opens the data before anything else is shown.
+class PlantCareApp extends StatefulWidget {
+  const PlantCareApp({this.open = openData, super.key});
+
+  final Future<AppData> Function() open;
+
+  @override
+  State<PlantCareApp> createState() => _PlantCareAppState();
+}
+
+class _PlantCareAppState extends State<PlantCareApp> {
+  late Future<AppData> _data = _open();
+
+  /// The page shows a failure, so it needs no other handler.
+  Future<AppData> _open() => widget.open()..ignore();
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _data,
+    builder: (_, data) {
+      if (data.connectionState != ConnectionState.done) {
+        return const _Frame(home: Scaffold());
+      }
+      if (data.error case final error?) {
+        return _Frame(
+          home: Scaffold(
+            body: ProblemPage(
+              error: error,
+              onRetry: () => setState(() {
+                _data = _open();
+              }),
+            ),
+          ),
+        );
+      }
+      final (:store, :photos) = data.requireData;
+      return ProviderScope(
+        retry: (_, _) => null,
+        overrides: [
+          storeProvider.overrideWithValue(store),
+          photoFilesProvider.overrideWithValue(photos),
+        ],
+        child: const PlantCarePages(),
+      );
+    },
+  );
+}
+
+/// The clock and the signs beside it, dark on light pages. A picture that goes
+/// up to the top sets its own.
+Widget _withStatusBar(BuildContext context, Widget? child) =>
+    AnnotatedRegion<SystemUiOverlayStyle>(
+      value: Theme.of(context).brightness == Brightness.light
+          ? SystemUiOverlayStyle.dark
+          : SystemUiOverlayStyle.light,
+      child: child!,
+    );
+
+class _Frame extends StatelessWidget {
+  const _Frame({required this.home});
+
+  final Widget home;
 
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'PlantCare',
+    debugShowCheckedModeBanner: false,
     theme: plantTheme(Brightness.light),
     darkTheme: plantTheme(Brightness.dark),
-    home: const _FoundationPage(),
+    builder: _withStatusBar,
+    home: home,
   );
 }
 
-/// Stands here until plants can be added.
-class _FoundationPage extends StatelessWidget {
-  const _FoundationPage();
+/// The app itself, once its data is open.
+class PlantCarePages extends ConsumerStatefulWidget {
+  const PlantCarePages({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final text = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                Icon(
-                  Icons.local_florist_outlined,
-                  size: 48,
-                  color: Theme.of(context).colorScheme.primary,
-                ),
-                const SizedBox(height: 16),
-                Text('PlantCare', style: text.headlineMedium),
-                const SizedBox(height: 8),
-                Text(
-                  'The planner is ready. Adding plants comes next.',
-                  style: text.bodyLarge,
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+  ConsumerState<PlantCarePages> createState() => _PlantCarePagesState();
+}
+
+class _PlantCarePagesState extends ConsumerState<PlantCarePages> {
+  final _router = createRouter();
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () => ref.read(todayProvider.notifier).refresh(),
     );
   }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    title: 'PlantCare',
+    debugShowCheckedModeBanner: false,
+    theme: plantTheme(Brightness.light),
+    darkTheme: plantTheme(Brightness.dark),
+    builder: _withStatusBar,
+    routerConfig: _router,
+  );
 }

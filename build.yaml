@@ -1,0 +1,11 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        generate_for: [lib/data/db/*.dart]
+        options:
+          databases:
+            plantcare: lib/data/db/app_database.dart
+          schema_dir: test/data/schemas
+      source_gen:combining_builder:
+        generate_for: [lib/data/db/*.dart]

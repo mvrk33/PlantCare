@@ -4,7 +4,7 @@ The layout below comes from user reviews and the features of other apps in [COMP
 
 ## Navigation
 
-The brief suggests five tabs: Home, My Plants, Spaces, Care Calendar, Discover. **Recommended: three tabs and one button.**
+The brief suggests five tabs: Home, My Plants, Spaces, Care Calendar, Discover. **Recommended at first: three tabs and one button.** What was built is noted below.
 
 | Tab | Holds | Why |
 |---|---|---|
@@ -27,6 +27,8 @@ flowchart TD
     PLUS --> Q[Enter care]
     T --> SE[Settings] --> B[Backup] & RE[Reminders] & W[My days]
 ```
+
+> **Built in 0.2.0:** four tabs and a plus: Today, Plants, Spaces, Settings. Spaces got a tab of its own, as the bar has room for it. The answers are **Still moist** and **Dry, watered**, because "Dry" alone did not say whether the plant got water. The calendar and Journal follow.
 
 ## Screens
 
@@ -106,36 +108,19 @@ flowchart TD
 
 ## Design system
 
-Calm, warm and clear, with the plant's photo as the main decoration. It shares its habits with Spendlight (type, spacing, wording) and has its own colours.
+PlantCare belongs to the same family as **Event Counter** and follows its Classic look, in green. `lib/ui/theme.dart` holds the exact colours, and `test/theme_test.dart` checks that words on them can be read.
 
-### Colours
-
-Contrast was calculated against page and card. All text pairs pass 4.5:1.
-
-| Role | Light | Contrast, lowest | Dark | Contrast, lowest |
-|---|---|---|---|---|
-| Page | `#F7F6F1` | | `#121A15` | |
-| Card | `#FFFFFF` | | `#1B2620` | |
-| Text | `#1D2A22` | 13.8 | `#E8EEE9` | 13.3 |
-| Quiet text | `#56635A` | 5.8 | `#A3B1A7` | 7.0 |
-| Leaf: buttons, chosen | `#2F6B47` | 5.9 | `#8CCBA2` | 8.3 |
-| Text on leaf | `#FFFFFF` | 6.3 | `#0F2417` | 8.7 |
-| Water | `#1F6A94` | 5.5 | `#8CC7EA` | 8.5 |
-| Soon | `#8A5A00` | 5.5 | `#E9BC6A` | 8.8 |
-| Problem | `#A93A2B` | 5.8 | `#F2A093` | 7.6 |
-
-Blue only means water. Red only means a problem, never "you are late". Each state also has an icon and a word.
-
-### Type, space, icons
-
-| Element | Value |
+| Part | Rule |
 |---|---|
-| Font | Anek, bundled, as in Spendlight. Its family covers Indian scripts. SIL Open Font Licence |
-| Sizes | 28 title, 20 section, 16 text, 14 quiet. Nothing smaller |
-| Spacing | 4, 8, 12, 16, 24, 32 |
-| Corners | 12 for cards, 24 for sheets, full for plant pictures in lists |
-| Touch | At least 48 dp, 8 dp apart |
-| Icons | Material Symbols, rounded. Own icons only for soil states |
+| Large picture | One number, white on green, over a drawn garden. It goes up to the edge of the screen on Today, and is a card on the page of a plant |
+| Page | Warm ground. On Today it lies over the picture with round corners |
+| Cards | Corners of 24, with a solid soft edge below. A line instead in the dark |
+| Bar | Floats, with 3D pictures and the plus in the middle. Pages go on behind it, so they end with `roomBelow` |
+| Buttons and choices | Corners of 18, at least 48 high. What is chosen is filled |
+| Pictures | [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), MIT. The name of a plant decides, until there is a photo |
+| Font | Poppins, bundled, SIL Open Font Licence. It has Latin and Devanagari letters. Other scripts use the font of the phone |
+| Sizes | 92 for the number, 28 page, 20 section, 16 names, 15 text, 13.5 quiet |
+| Colours | Green can be pressed or is chosen. Blue only means water. Red only means a problem, never "you are late" |
 | Movement | 150 to 250 ms. Only fading when the phone asks for less movement |
 
 ### Components

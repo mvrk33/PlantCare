@@ -2,6 +2,8 @@
 
 SQLite through Drift. The MVP has nine tables plus a read-only species file. Later tables are listed so that nothing in the MVP blocks them, but **they are not created early**.
 
+> **Built in 0.2.0:** `spaces`, `plants`, `care_rules`, `care_events`, `photos` and `settings`, with fewer columns than below. Tags, measurements, pot, light, growth stage, `device_id` and the species file follow when a screen uses them. Undo marks an entry as removed instead of adding a correction.
+
 ## Main decisions
 
 | Decision | Why |
@@ -49,6 +51,7 @@ Every editable table also has `id` (UUIDv7 text, primary key), `created_at`, `up
 | `category` | text, null | |
 | `acquired_on` | text, null | A day, `YYYY-MM-DD` |
 | `growth_stage` | text, null | `seedling`, `growing`, `mature`, `flowering`, `fruiting`, `dormant` |
+| `grows_in` | text | `pot`, `hanging`, `ground`, `water`. Built in 0.2.0 |
 | `pot_diameter_mm`, `pot_material`, `pot_drains` | null | The pot changes how fast soil dries |
 | `cover_photo_id` | text, null | → `photos` |
 | `notes` | text | |

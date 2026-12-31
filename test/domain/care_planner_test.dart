@@ -41,6 +41,23 @@ void main() {
     expect(plan([]).daily, isEmpty);
   });
 
+  test('a plant alone comes on its ideal day', () {
+    for (var ideal = 2; ideal <= 12; ideal++) {
+      for (final closeness in Closeness.values) {
+        final result = plan([
+          item('a', IntervalRule((ideal * 0.8).ceil(), ideal, ideal + 2)),
+        ], PlanPreferences(closeness: closeness));
+        for (final round in result.rounds) {
+          expect(
+            round.care.single.reason,
+            PlanReason.usualDay,
+            reason: 'every $ideal days, ${closeness.name}',
+          );
+        }
+      }
+    }
+  });
+
   test('plants that suit each other share a day', () {
     final result = plan([
       item('basil', IntervalRule(3, 4, 5), ago: 2),

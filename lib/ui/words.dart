@@ -1,0 +1,158 @@
+import 'package:intl/intl.dart';
+
+import '../domain/calendar_day.dart';
+import '../domain/care_history.dart';
+import '../domain/care_planner.dart';
+import '../domain/care_rule.dart';
+import '../domain/garden.dart';
+
+DateTime _date(CalendarDay day) =>
+    DateTime(day.year, day.month, day.dayOfMonth);
+
+String weekdayName(int weekday) =>
+    DateFormat.EEEE().format(DateTime(2024, 1, weekday)); // starts on a Monday
+
+String shortWeekday(int weekday) =>
+    DateFormat.E().format(DateTime(2024, 1, weekday));
+
+/// "Today", "Friday" or "12 March 2027", whatever is clear.
+String dayWords(CalendarDay day, CalendarDay today) =>
+    switch (day.since(today)) {
+      0 => 'Today',
+      1 => 'Tomorrow',
+      -1 => 'Yesterday',
+      > 1 && < 7 => weekdayName(day.weekday),
+      _ when day.year == today.year => DateFormat('d MMMM').format(_date(day)),
+      _ => DateFormat('d MMMM y').format(_date(day)),
+    };
+
+/// The same inside a sentence.
+String dayInside(CalendarDay day, CalendarDay today) {
+  final words = dayWords(day, today);
+  return switch (day.since(today)) {
+    0 || 1 || -1 => words.toLowerCase(),
+    _ => words,
+  };
+}
+
+/// "tomorrow", "on Friday" or "on 12 March".
+String dayAfter(CalendarDay day, CalendarDay today) =>
+    switch (day.since(today)) {
+      0 || 1 || -1 => dayInside(day, today),
+      _ => 'on ${dayInside(day, today)}',
+    };
+
+/// "Thursday 31 December".
+String longDay(CalendarDay day) => DateFormat('EEEE d MMMM').format(_date(day));
+
+String count(int number, String one, String many) =>
+    number == 1 ? '1 $one' : '$number $many';
+
+String _list(List<String> words) => words.length < 2
+    ? words.join()
+    : '${words.take(words.length - 1).join(', ')} and ${words.last}';
+
+String ruleWords(CareRule rule) => switch (rule) {
+  WeekdayRule(:final weekdays) when weekdays.length == 7 => 'Every day',
+  WeekdayRule(:final weekdays) =>
+    'Every ${_list([
+      for (final day in [...weekdays]..sort()) weekdayName(day),
+    ])}',
+  IntervalRule(ideal: 1) => 'Every day',
+  IntervalRule(:final ideal) => 'Every $ideal days',
+  CheckRule(:final days, :final startDays) when days == startDays =>
+    'For now, a check after ${count(days.round() < 1 ? 1 : days.round(), 'day', 'days')}',
+  CheckRule(:final days) =>
+    'Usually dry after ${count(days.round() < 1 ? 1 : days.round(), 'day', 'days')}',
+};
+
+/// Why [care] stands where it does.
+String reasonWords(PlannedCare care, CareRule rule, CalendarDay today) {
+  final wait = care.window.latest > care.day
+      ? ' Can wait until ${dayInside(care.window.latest, today)}.'
+      : '';
+  return switch (care.reason) {
+    PlanReason.daily => 'Every day.',
+    PlanReason.firstTime => rule is CheckRule ? 'First check.' : 'First time.',
+    PlanReason.fixedDay => '${ruleWords(rule)}.',
+    PlanReason.usualDay => '${ruleWords(rule)}.$wait',
+    PlanReason.early =>
+      '${count(care.window.ideal.since(care.day), 'day', 'days')} early, to '
+          'join this round.$wait',
+    PlanReason.late =>
+      '${count(care.day.since(care.window.ideal), 'day', 'days')} later, to '
+          'join this round.$wait',
+    PlanReason.overdue =>
+      'Waiting since ${dayInside(care.window.latest, today)}.',
+    PlanReason.askedFor => 'Time to look again.',
+    PlanReason.withWatering => 'Together with the water.',
+  };
+}
+
+String eventWords(
+  HistoryEntry entry,
+  CalendarDay today, [
+  GrowsIn growsIn = GrowsIn.pot,
+]) => switch ((entry.care, entry.event.action)) {
+  (CareKind.feed, CareAction.done) => 'Fed',
+  (_, CareAction.done) when growsIn == GrowsIn.water => 'Fresh water',
+  (_, CareAction.done) => switch (entry.event.soil) {
+    Soil.dry => 'Watered, soil was dry',
+    Soil.veryDry => 'Watered, soil was very dry',
+    null => 'Watered',
+  },
+  (_, CareAction.stillMoist) => 'Still moist, no water',
+  (_, CareAction.postponed) =>
+    'Postponed to ${dayInside(entry.event.until!, today)}',
+  (_, CareAction.skipped) => 'Skipped',
+};
+
+extension DrynessWords on Dryness {
+  String get title => switch (this) {
+    Dryness.moist => 'Always slightly moist',
+    Dryness.surface => 'Top 2 to 3 cm dry',
+    Dryness.half => 'Dry half way down',
+    Dryness.full => 'Dry all the way',
+  };
+
+  String get example => switch (this) {
+    Dryness.moist => 'Maidenhair fern, fittonia, seedlings',
+    Dryness.surface => 'Money plant and most leafy plants',
+    Dryness.half => 'Plants that like it rather dry',
+    Dryness.full => 'Cacti, succulents, snake plant',
+  };
+}
+
+extension GrowsInWords on GrowsIn {
+  String get title => switch (this) {
+    GrowsIn.pot => 'Pot',
+    GrowsIn.hanging => 'Hanging',
+    GrowsIn.ground => 'In the ground',
+    GrowsIn.water => 'In water',
+  };
+
+  /// After "It grows".
+  String get formTitle => switch (this) {
+    GrowsIn.pot => 'In a pot',
+    GrowsIn.hanging => 'Hanging',
+    GrowsIn.ground => 'In the ground',
+    GrowsIn.water => 'In water',
+  };
+
+  String get about => switch (this) {
+    GrowsIn.pot => 'On the floor, a shelf or a stand.',
+    GrowsIn.hanging => 'Dries faster, so the soil is looked at sooner.',
+    GrowsIn.ground =>
+      'Dries slowly. Water deeply and not often, but more often in the first '
+          'weeks after planting.',
+    GrowsIn.water => 'No soil to look at, only fresh water now and then.',
+  };
+}
+
+extension SpaceKindWords on SpaceKind {
+  String get title => switch (this) {
+    SpaceKind.indoor => 'Indoors',
+    SpaceKind.covered => 'Outdoors, covered',
+    SpaceKind.outdoor => 'Outdoors, in the rain',
+  };
+}
