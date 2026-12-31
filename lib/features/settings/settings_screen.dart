@@ -12,7 +12,6 @@ import '../../state/reminders.dart';
 import '../../state/species.dart';
 import '../../state/updates.dart';
 import '../../ui/parts.dart';
-import '../../ui/theme.dart';
 import '../../ui/words.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -22,21 +21,18 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final now = ref.watch(preferencesProvider).value;
     if (now == null) return const Scaffold();
-    final text = Theme.of(context).textTheme;
-    final c = PlantColours.of(context);
-    void save({Closeness? closeness, Set<int>? blocked, bool? isGrouped}) {
-      final store = ref.read(storeProvider);
-      tryTo(
-        ScaffoldMessenger.of(context),
-        () => store.savePreferences(
-          PlanPreferences(
-            closeness: closeness ?? now.closeness,
-            blockedWeekdays: blocked ?? now.blockedWeekdays,
-            isGrouped: isGrouped ?? now.isGrouped,
-          ),
-        ),
-      );
-    }
+    final reminders = ref.watch(reminderSettingsProvider).value;
+    final minute = reminders?.minuteOfDay ?? 0;
+    final names = ref.watch(plantNamesProvider).value;
+    final updates = ref.watch(updatesProvider);
+    final version = updates.release?.version;
+    void open(Widget sheet) => showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => sheet,
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -45,97 +41,81 @@ class SettingsScreen extends ConsumerWidget {
           padding: EdgeInsets.only(bottom: roomBelow(context)),
           children: [
             const PageTitle('Settings'),
-            TitledCard(
-              title: 'Days with time for plants',
-              children: [
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 0,
-                  children: [
-                    for (var day = 1; day <= 7; day++)
-                      Pill(
-                        text: shortWeekday(day),
-                        tooltip: weekdayName(day),
-                        isChosen: !now.blockedWeekdays.contains(day),
-                        onTap: () => save(
-                          blocked: now.blockedWeekdays.contains(day)
-                              ? ({...now.blockedWeekdays}..remove(day))
-                              : {...now.blockedWeekdays, day},
-                        ),
-                      ),
-                  ],
+            ActionGroup(
+              title: 'Care',
+              rows: [
+                ActionRow(
+                  icon: Icons.notifications_outlined,
+                  title: 'Reminders',
+                  about: reminders?.isOn ?? false
+                      ? 'Every day at ${TimeOfDay(hour: minute ~/ 60, minute: minute % 60).format(context)}, when plants need you'
+                      : 'Off',
+                  onTap: () => context.push('/reminders'),
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  'Plants that cannot wait still come up on other days, and '
-                  'Today says which ones.',
-                  style: text.bodySmall,
+                ActionRow(
+                  icon: Icons.calendar_month_outlined,
+                  title: 'Your plant days',
+                  about: now.blockedWeekdays.isEmpty
+                      ? 'Any day'
+                      : now.blockedWeekdays.length == 7
+                      ? 'None'
+                      : [
+                          for (var day = 1; day <= 7; day++)
+                            if (!now.blockedWeekdays.contains(day))
+                              shortWeekday(day),
+                        ].join(', '),
+                  onTap: () => open(const _DaysSheet()),
+                ),
+                ActionRow(
+                  icon: Icons.workspaces_outline,
+                  title: 'Water plants together',
+                  about: now.isGrouped ? now.closeness.title : 'Off',
+                  onTap: () => open(const _RoundsSheet()),
                 ),
               ],
             ),
-            SoftCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      'Group plants into rounds',
-                      style: text.titleMedium,
-                    ),
-                    subtitle: const Text(
-                      'Never outside the days that are fine for a plant.',
-                    ),
-                    value: now.isGrouped,
-                    onChanged: (value) => save(isGrouped: value),
-                  ),
-                  if (now.isGrouped) ...[
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 0,
-                      children: [
-                        for (final closeness in Closeness.values)
-                          Pill(
-                            text: closeness.title,
-                            isChosen: closeness == now.closeness,
-                            onTap: () => save(closeness: closeness),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    Text(now.closeness.about, style: text.bodySmall),
-                  ],
-                ],
-              ),
+            ActionGroup(
+              title: 'Look',
+              rows: [
+                ActionRow(
+                  icon: Icons.translate,
+                  title: 'Plant names',
+                  about: switch (names) {
+                    PlantNames(language: final language?, isInScript: true) =>
+                      '${language.title}, in its own letters',
+                    PlantNames(language: final language?) =>
+                      '${language.title}, in English letters',
+                    _ => 'English only',
+                  },
+                  onTap: () => context.push('/names'),
+                ),
+              ],
             ),
-            const _RemindersCard(),
-            const _NamesCard(),
             const _YourData(),
-            const _UpdatesCard(),
-            SoftCard(
-              onTap: () => showLicensePage(
-                context: context,
-                applicationName: 'PlantCare',
-                useRootNavigator: true,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('Licences', style: text.titleSmall),
-                        Text(
-                          'The free work of others inside PlantCare',
-                          style: text.bodySmall,
-                        ),
-                      ],
-                    ),
+            ActionGroup(
+              title: 'About',
+              rows: [
+                ActionRow(
+                  icon: Icons.system_update_outlined,
+                  title: updates.isAvailable ? 'Updates' : 'Version',
+                  about: version == null
+                      ? 'PlantCare $appVersion'
+                      : 'PlantCare $version is here. You have $appVersion.',
+                  onTap: updates.isAvailable
+                      ? () => context.push('/updates')
+                      : null,
+                ),
+                ActionRow(
+                  icon: Icons.favorite_border,
+                  title: 'Licences',
+                  about: 'The free work of others inside PlantCare',
+                  onTap: () => showLicensePage(
+                    context: context,
+                    applicationName: 'PlantCare',
+                    useRootNavigator: true,
                   ),
-                  Icon(Icons.chevron_right, color: c.quietText),
-                ],
-              ),
+                ),
+              ],
             ),
           ],
         ),
@@ -144,69 +124,134 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-class _RemindersCard extends ConsumerWidget {
-  const _RemindersCard();
+/// Keeps [change] of the preferences.
+void _save(
+  BuildContext context,
+  WidgetRef ref, {
+  Closeness? closeness,
+  Set<int>? blocked,
+  bool? isGrouped,
+}) {
+  final now = ref.read(preferencesProvider).value;
+  if (now == null) return;
+  final store = ref.read(storeProvider);
+  tryTo(
+    ScaffoldMessenger.of(context),
+    () => store.savePreferences(
+      PlanPreferences(
+        closeness: closeness ?? now.closeness,
+        blockedWeekdays: blocked ?? now.blockedWeekdays,
+        isGrouped: isGrouped ?? now.isGrouped,
+      ),
+    ),
+  );
+}
+
+class _Sheet extends StatelessWidget {
+  const _Sheet({required this.title, required this.children});
+
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+          ),
+          const SizedBox(height: 10),
+          ...children,
+        ],
+      ),
+    ),
+  );
+}
+
+class _DaysSheet extends ConsumerWidget {
+  const _DaysSheet();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(reminderSettingsProvider).value;
-    final text = Theme.of(context).textTheme;
-    final minute = settings?.minuteOfDay ?? 0;
-    return SoftCard(
-      onTap: () => context.push('/reminders'),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Reminders', style: text.titleSmall),
-                Text(
-                  settings?.isOn ?? false
-                      ? 'Every day at ${TimeOfDay(hour: minute ~/ 60, minute: minute % 60).format(context)}, when plants need you'
-                      : 'Off',
-                  style: text.bodySmall,
+    final blocked =
+        ref.watch(preferencesProvider).value?.blockedWeekdays ?? const <int>{};
+    return _Sheet(
+      title: 'Your plant days',
+      children: [
+        Text(
+          'On which days do you have time? Plants that cannot wait still come '
+          'up on other days, and Today says which ones.',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (var day = 1; day <= 7; day++)
+              Pill(
+                text: shortWeekday(day),
+                tooltip: weekdayName(day),
+                isChosen: !blocked.contains(day),
+                onTap: () => _save(
+                  context,
+                  ref,
+                  blocked: blocked.contains(day)
+                      ? ({...blocked}..remove(day))
+                      : {...blocked, day},
                 ),
-              ],
-            ),
-          ),
-          Icon(Icons.chevron_right, color: PlantColours.of(context).quietText),
-        ],
-      ),
+              ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-/// The language of the names of plants.
-class _NamesCard extends ConsumerWidget {
-  const _NamesCard();
+class _RoundsSheet extends ConsumerWidget {
+  const _RoundsSheet();
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final text = Theme.of(context).textTheme;
-    final names = ref.watch(plantNamesProvider).value;
-    return SoftCard(
-      onTap: () => context.push('/names'),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Plant names', style: text.titleSmall),
-                Text(switch (names) {
-                  PlantNames(language: final language?, isInScript: true) =>
-                    '${language.title}, in its own letters',
-                  PlantNames(language: final language?) =>
-                    '${language.title}, in English letters',
-                  _ => 'English only',
-                }, style: text.bodySmall),
-              ],
-            ),
+    final now = ref.watch(preferencesProvider).value;
+    if (now == null) return const SizedBox();
+    return _Sheet(
+      title: 'Water plants together',
+      children: [
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Group plants into rounds'),
+          subtitle: const Text(
+            'Fewer trips with the can. Never outside the days that are fine '
+            'for a plant.',
           ),
-          Icon(Icons.chevron_right, color: PlantColours.of(context).quietText),
+          value: now.isGrouped,
+          onChanged: (value) => _save(context, ref, isGrouped: value),
+        ),
+        if (now.isGrouped) ...[
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final closeness in Closeness.values)
+                Pill(
+                  text: closeness.title,
+                  isChosen: closeness == now.closeness,
+                  onTap: () => _save(context, ref, closeness: closeness),
+                ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            now.closeness.about,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ],
-      ),
+      ],
     );
   }
 }
@@ -220,7 +265,6 @@ class _YourData extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final madeAt = ref.watch(backupMemoryProvider).value?.madeAt;
     final replacedAt = ref.watch(replacedAtProvider).value;
-    final text = Theme.of(context).textTheme;
 
     Future<void> export() async {
       final messenger = ScaffoldMessenger.of(context);
@@ -272,93 +316,48 @@ class _YourData extends ConsumerWidget {
       say(context, 'Everything is deleted');
     }
 
-    return TitledCard(
-      title: 'Your data',
-      children: [
-        Text(
-          'Everything stays on this phone. '
-          '${madeAt == null ? 'There is no backup yet.' : 'Last backup: ${dayInside(CalendarDay.of(madeAt), today)}.'}',
+    return ActionGroup(
+      title: 'Your data, only on this phone',
+      rows: [
+        ActionRow(
+          icon: Icons.shield_outlined,
+          title: 'Make a backup',
+          about: madeAt == null
+              ? 'There is no backup yet'
+              : 'Last backup: ${dayInside(CalendarDay.of(madeAt), today)}',
+          onTap: () => context.push('/backup'),
         ),
-        const SizedBox(height: 12),
-        FilledButton(
-          onPressed: () => context.push('/backup'),
-          child: const Text('Make a backup'),
+        ActionRow(
+          icon: Icons.settings_backup_restore,
+          title: 'Restore a backup',
+          onTap: () => context.push('/restore'),
         ),
-        const SizedBox(height: 8),
-        OutlinedButton(
-          onPressed: () => context.push('/restore'),
-          child: const Text('Restore a backup'),
-        ),
-        if (replacedAt != null) ...[
-          const SizedBox(height: 8),
-          OutlinedButton(
-            onPressed: bringBack,
-            child: Text(
-              'Back to the plants from before '
-              '${dayInside(CalendarDay.of(replacedAt), today)}',
-            ),
+        if (replacedAt != null)
+          ActionRow(
+            icon: Icons.undo,
+            title:
+                'Back to the plants from before '
+                '${dayInside(CalendarDay.of(replacedAt), today)}',
+            isOpening: false,
+            onTap: bringBack,
           ),
-        ],
-        const SizedBox(height: 8),
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          children: [
-            TextButton(onPressed: export, child: const Text('Export')),
-            TextButton(
-              onPressed: erase,
-              style: TextButton.styleFrom(
-                foregroundColor: PlantColours.of(context).problem,
-              ),
-              child: const Text('Delete everything'),
-            ),
-          ],
+        ActionRow(
+          icon: Icons.ios_share,
+          title: 'Export',
+          about:
+              'Tables and photos for any computer. Not locked, and PlantCare '
+              'cannot read it back',
+          isOpening: false,
+          onTap: export,
         ),
-        Text(
-          'An export has tables and photos that any computer can read. It is '
-          'not locked, and PlantCare cannot read it back.',
-          style: text.bodySmall,
+        ActionRow(
+          icon: Icons.delete_outline,
+          title: 'Delete everything',
+          isDanger: true,
+          isOpening: false,
+          onTap: erase,
         ),
       ],
-    );
-  }
-}
-
-class _UpdatesCard extends ConsumerWidget {
-  const _UpdatesCard();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final updates = ref.watch(updatesProvider);
-    final text = Theme.of(context).textTheme;
-    final version = updates.release?.version;
-    return SoftCard(
-      onTap: updates.isAvailable ? () => context.push('/updates') : null,
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  updates.isAvailable ? 'Updates' : 'Version',
-                  style: text.titleSmall,
-                ),
-                Text(
-                  version == null
-                      ? 'PlantCare $appVersion'
-                      : 'PlantCare $version is here. You have $appVersion.',
-                  style: text.bodySmall,
-                ),
-              ],
-            ),
-          ),
-          if (updates.isAvailable)
-            Icon(
-              Icons.chevron_right,
-              color: PlantColours.of(context).quietText,
-            ),
-        ],
-      ),
     );
   }
 }

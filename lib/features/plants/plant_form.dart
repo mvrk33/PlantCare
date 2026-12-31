@@ -9,6 +9,7 @@ import '../../domain/garden.dart';
 import '../../domain/species.dart';
 import '../../state/providers.dart';
 import '../../state/species.dart';
+import '../../ui/care_facts.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/space_dialog.dart';
@@ -279,9 +280,23 @@ class _PlantFormState extends ConsumerState<PlantForm> {
     final isTyping = MediaQuery.viewInsetsOf(context).bottom > 0;
     final today = ref.watch(todayProvider);
     final isNew = _before == null;
+    // Spaces that most homes have, and that suit the plant. They are only made
+    // once the plant is saved.
+    final offers = [
+      for (final (place, kind) in const [
+        (PlantPlace.indoor, SpaceKind.indoor),
+        (PlantPlace.balcony, SpaceKind.covered),
+        (PlantPlace.terrace, SpaceKind.outdoor),
+        (PlantPlace.garden, SpaceKind.outdoor),
+      ])
+        if ((known == null || known.places.contains(place)) &&
+            !garden.spaces.any(
+              (space) => space.name.toLowerCase() == place.title.toLowerCase(),
+            ))
+          (place.title, kind),
+    ];
     final isPicking = isTyping && _nameFocus.hasFocus && known == null;
     final c = PlantColours.of(context);
-    const gap = SizedBox(height: 16);
     Widget pills(List<Widget> children) =>
         Wrap(spacing: 8, runSpacing: 0, children: children);
 
@@ -402,198 +417,216 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                     },
                   ],
                 ),
-              TitledCard(
-                title: 'Where it stands',
-                children: [
-                  pills([
-                    for (final space in garden.spaces)
-                      Pill(
-                        text: space.name,
-                        isChosen: _spaceId == space.id,
-                        onTap: () => setState(() {
-                          _spaceId = _spaceId == space.id ? null : space.id;
-                          _newSpace = null;
-                        }),
-                      ),
-                    if (garden.spaces.isEmpty)
-                      for (final (place, kind) in const [
-                        (PlantPlace.indoor, SpaceKind.indoor),
-                        (PlantPlace.balcony, SpaceKind.covered),
-                        (PlantPlace.terrace, SpaceKind.outdoor),
-                        (PlantPlace.garden, SpaceKind.outdoor),
-                      ])
-                        if (known == null || known.places.contains(place))
-                          Pill(
-                            text: place.title,
-                            isChosen: _newSpace == (place.title, kind),
-                            onTap: () => setState(
-                              () => _newSpace = _newSpace == (place.title, kind)
-                                  ? null
-                                  : (place.title, kind),
-                            ),
-                          ),
-                    Pill(
-                      text: garden.spaces.isEmpty ? 'Other' : 'New space',
-                      icon: Icons.add,
-                      isChosen: false,
-                      onTap: _addSpace,
-                    ),
-                  ]),
-                  const _Question('It grows in'),
-                  ChoiceRow([
-                    for (final (growsIn, icon) in const [
-                      (GrowsIn.pot, Icons.local_florist_outlined),
-                      (GrowsIn.hanging, Icons.filter_vintage_outlined),
-                      (GrowsIn.ground, Icons.grass),
-                      (GrowsIn.water, Icons.water_drop_outlined),
-                    ])
-                      (
-                        text: growsIn.shortTitle,
-                        tooltip: growsIn.formTitle,
-                        icon: icon,
-                        isChosen: _growsIn == growsIn,
-                        onTap: () => setState(() => _growsIn = growsIn),
-                      ),
-                  ]),
-                  if (_growsIn != GrowsIn.pot) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      _growsIn.about,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                  ],
-                  if (isNew) ...[
-                    const _Question('Last watered'),
-                    ChoiceRow([
-                      for (final (words, day) in [
-                        ('Not sure', null),
-                        ('Today', today),
-                        ('Yesterday', today + -1),
-                      ])
-                        (
-                          text: words,
-                          tooltip: null,
-                          icon: null,
-                          isChosen: _lastWatered == day,
-                          onTap: () => setState(() => _lastWatered = day),
-                        ),
-                      (
-                        text: _isEarlier(today)
-                            ? dayWords(_lastWatered!, today)
-                            : 'Earlier',
-                        tooltip: null,
-                        icon: null,
-                        isChosen: _isEarlier(today),
-                        onTap: () async {
-                          final day = await _pickDay(
-                            'When was it watered?',
-                            _lastWatered,
-                          );
-                          if (day != null && mounted) {
-                            setState(() => _lastWatered = day);
+              SoftCard(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _Pair(
+                      PickBox<String>(
+                        icon: Icons.place_outlined,
+                        title: 'Place',
+                        value:
+                            _newSpace?.$1 ??
+                            garden.space(_spaceId)?.name ??
+                            'Choose',
+                        items: [
+                          for (final space in garden.spaces)
+                            (space.id, space.name),
+                          for (final (index, (name, _)) in offers.indexed)
+                            ('+$index', name),
+                          ('new', 'New space …'),
+                          if (_spaceId != null || _newSpace != null)
+                            ('none', 'Not said'),
+                        ],
+                        onSelected: (choice) {
+                          if (choice == 'new') {
+                            _addSpace();
+                            return;
                           }
+                          setState(() {
+                            _newSpace = choice.startsWith('+')
+                                ? offers[int.parse(choice.substring(1))]
+                                : null;
+                            _spaceId = garden.space(choice)?.id;
+                          });
                         },
                       ),
+                      PickBox<String>(
+                        icon: Icons.calendar_today_outlined,
+                        title: 'With you since',
+                        value: _acquiredOn == null
+                            ? 'Choose'
+                            : dayWords(_acquiredOn!, today),
+                        items: [
+                          ('today', 'Today'),
+                          ('day', 'Pick a day …'),
+                          if (_acquiredOn != null) ('none', 'Not said'),
+                        ],
+                        onSelected: (choice) async {
+                          final day = switch (choice) {
+                            'today' => today,
+                            'none' => null,
+                            _ =>
+                              await _pickDay(
+                                    'Since when do you have it?',
+                                    _acquiredOn,
+                                  ) ??
+                                  _acquiredOn,
+                          };
+                          if (mounted) setState(() => _acquiredOn = day);
+                        },
+                      ),
+                    ),
+                    const _Question('It grows in'),
+                    ChoiceRow([
+                      for (final (growsIn, icon) in const [
+                        (GrowsIn.pot, Icons.local_florist_outlined),
+                        (GrowsIn.hanging, Icons.filter_vintage_outlined),
+                        (GrowsIn.ground, Icons.grass),
+                        (GrowsIn.water, Icons.water_drop_outlined),
+                      ])
+                        (
+                          text: growsIn.shortTitle,
+                          tooltip: growsIn.formTitle,
+                          icon: icon,
+                          isChosen: _growsIn == growsIn,
+                          onTap: () => setState(() => _growsIn = growsIn),
+                        ),
                     ]),
+                    if (_growsIn != GrowsIn.pot) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        _growsIn.about,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                    if (isNew) ...[
+                      const _Question('Last watered'),
+                      ChoiceRow([
+                        for (final (words, day) in [
+                          ('Not sure', null),
+                          ('Today', today),
+                          ('Yesterday', today + -1),
+                        ])
+                          (
+                            text: words,
+                            tooltip: null,
+                            icon: null,
+                            isChosen: _lastWatered == day,
+                            onTap: () => setState(() => _lastWatered = day),
+                          ),
+                        (
+                          text: _isEarlier(today)
+                              ? dayWords(_lastWatered!, today)
+                              : 'Earlier',
+                          tooltip: null,
+                          icon: null,
+                          isChosen: _isEarlier(today),
+                          onTap: () async {
+                            final day = await _pickDay(
+                              'When was it watered?',
+                              _lastWatered,
+                            );
+                            if (day != null && mounted) {
+                              setState(() => _lastWatered = day);
+                            }
+                          },
+                        ),
+                      ]),
+                    ],
                   ],
-                ],
+                ),
               ),
-              if (!_isMoreOpen)
-                SoftCard(
-                  onTap: () => setState(() => _isMoreOpen = true),
-                  child: Row(
-                    children: [
-                      Expanded(
+              SoftCard(
+                padding: EdgeInsets.zero,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Semantics(
+                      button: true,
+                      expanded: _isMoreOpen,
+                      child: InkWell(
+                        onTap: () => setState(() => _isMoreOpen = !_isMoreOpen),
+                        child: Padding(
+                          padding: const EdgeInsets.all(14),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'More',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium,
+                                    ),
+                                    Text(
+                                      'Fertiliser, notes, scientific name',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                _isMoreOpen
+                                    ? Icons.expand_less
+                                    : Icons.expand_more,
+                                color: c.quietText,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    if (_isMoreOpen)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              'More',
-                              style: Theme.of(context).textTheme.titleMedium,
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text('Fertiliser'),
+                              subtitle: const Text(
+                                'Joins a watering. Follow the label.',
+                              ),
+                              value: _isFed,
+                              onChanged: (isOn) =>
+                                  setState(() => _isFed = isOn),
                             ),
-                            Text(
-                              'Fertiliser, notes, since when you have it',
-                              style: Theme.of(context).textTheme.bodySmall,
+                            if (_isFed)
+                              _NumberField(
+                                controller: _weeks,
+                                label: 'Weeks between',
+                              ),
+                            const SizedBox(height: 8),
+                            TextField(
+                              controller: _notes,
+                              maxLines: null,
+                              minLines: 2,
+                              textCapitalization: TextCapitalization.sentences,
+                              decoration: const InputDecoration(
+                                labelText: 'Notes',
+                              ),
+                            ),
+                            const SizedBox(height: 12),
+                            TextField(
+                              controller: _scientific,
+                              autocorrect: false,
+                              onChanged: (_) => setState(() {}),
+                              decoration: const InputDecoration(
+                                labelText: 'Scientific name',
+                                hintText: 'Ocimum tenuiflorum',
+                              ),
                             ),
                           ],
                         ),
                       ),
-                      Icon(Icons.expand_more, color: c.quietText),
-                    ],
-                  ),
-                )
-              else ...[
-                SoftCard(
-                  child: Column(
-                    children: [
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(
-                          'Fertiliser',
-                          style: Theme.of(context).textTheme.titleMedium,
-                        ),
-                        subtitle: const Text(
-                          'Joins a watering. Follow the label.',
-                        ),
-                        value: _isFed,
-                        onChanged: (isOn) => setState(() => _isFed = isOn),
-                      ),
-                      if (_isFed)
-                        _NumberField(
-                          controller: _weeks,
-                          label: 'Weeks between',
-                        ),
-                    ],
-                  ),
-                ),
-                TitledCard(
-                  title: 'More',
-                  children: [
-                    TextField(
-                      controller: _scientific,
-                      autocorrect: false,
-                      onChanged: (_) => setState(() {}),
-                      decoration: const InputDecoration(
-                        labelText: 'Scientific name',
-                        hintText: 'Ocimum tenuiflorum',
-                      ),
-                    ),
-                    gap,
-                    TextField(
-                      controller: _notes,
-                      maxLines: null,
-                      minLines: 3,
-                      textCapitalization: TextCapitalization.sentences,
-                      decoration: const InputDecoration(labelText: 'Notes'),
-                    ),
-                    gap,
-                    pills([
-                      Pill(
-                        text: _acquiredOn == null
-                            ? 'With you since …'
-                            : 'With you since '
-                                  '${dayInside(_acquiredOn!, today)}',
-                        icon: Icons.calendar_today_outlined,
-                        isChosen: _acquiredOn != null,
-                        onTap: () async {
-                          final day = await _pickDay(
-                            'Since when do you have it?',
-                            _acquiredOn,
-                          );
-                          if (day != null && mounted) {
-                            setState(() => _acquiredOn = day);
-                          }
-                        },
-                      ),
-                      if (_acquiredOn != null)
-                        TextButton(
-                          onPressed: () => setState(() => _acquiredOn = null),
-                          child: const Text('Clear'),
-                        ),
-                    ]),
                   ],
                 ),
-              ],
+              ),
             ],
           ],
         ),
@@ -665,49 +698,8 @@ class _PlantFormState extends ConsumerState<PlantForm> {
 
   /// What a known plant needs, at a glance and without a question.
   Widget _care(Species one, CalendarDay today) {
-    final text = Theme.of(context).textTheme;
-    final c = PlantColours.of(context);
     final days = _growsIn.firstRule(_dryness).startDays.round();
     final isAdvised = !_isOwnWatering && _growsIn != GrowsIn.water;
-    final facts = <(IconData, String, String)>[
-      if (isAdvised)
-        (
-          Icons.water_drop_outlined,
-          'Water',
-          'About every ${days == 1 ? 'day' : '$days days'}',
-        ),
-      if (one.light case final light?)
-        (Icons.wb_sunny_outlined, 'Light', light.title),
-      if (one.places.isNotEmpty)
-        (
-          Icons.place_outlined,
-          'Good places',
-          one.places.map((place) => place.title).join(', '),
-        ),
-      if (one.heightCm case final height?)
-        (Icons.height, 'Grows up to', sizeWords(height)),
-      if (one.feedEveryWeeks case final weeks?)
-        (
-          Icons.eco_outlined,
-          'Fertiliser',
-          weeks == 1 ? 'Every week' : 'Every $weeks weeks',
-        ),
-      if (one.lowestTemperature case final lowest?)
-        (Icons.ac_unit, 'Not colder than', '$lowest °C'),
-    ];
-    Widget note(IconData icon, String words, Color colour) => Padding(
-      padding: const EdgeInsets.only(top: 10),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: colour),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(words, style: text.bodySmall!.copyWith(color: c.text)),
-          ),
-        ],
-      ),
-    );
     return TitledCard(
       title: 'What it needs',
       trailing: isAdvised
@@ -717,65 +709,23 @@ class _PlantFormState extends ConsumerState<PlantForm> {
             )
           : null,
       children: [
-        LayoutBuilder(
-          builder: (context, box) {
-            final isWide = textScaleOf(context) <= 1.3;
-            return Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final (icon, name, value) in facts)
-                  SizedBox(
-                    width: isWide ? (box.maxWidth - 8) / 2 : box.maxWidth,
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Icon(
-                          icon,
-                          size: 20,
-                          color: name == 'Water' ? c.water : c.leaf,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(name, style: text.bodySmall),
-                              Text(
-                                value,
-                                style: text.bodySmall!.copyWith(
-                                  color: c.text,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
+        FactGrid([
+          if (isAdvised)
+            (
+              icon: Icons.water_drop_outlined,
+              name: 'Water',
+              value: 'About every ${days == 1 ? 'day' : '$days days'}',
+            ),
+          ...factsOf(one),
+        ]),
         if (isAdvised)
-          note(
+          CareNote(
             Icons.touch_app_outlined,
             '${_dryness.advice}. PlantCare reminds you to look, and learns '
             'from your answers.',
-            c.water,
+            colour: PlantColours.of(context).water,
           ),
-        if (one.hasWarning)
-          note(
-            Icons.warning_amber_rounded,
-            one.dangerNote ?? 'Some parts are poisonous.',
-            c.problem,
-          ),
-        // The monsoon, in most of India.
-        if (today.month >= 6 && today.month <= 9 && one.monsoon != null)
-          note(Icons.umbrella_outlined, one.monsoon!, c.leaf)
-        else if (one.tip != null)
-          note(Icons.lightbulb_outline, one.tip!, c.leaf),
+        ...notesOf(context, one, today),
       ],
     );
   }
@@ -829,6 +779,31 @@ class _PlantFormState extends ConsumerState<PlantForm> {
       ],
     );
   }
+}
+
+/// Side by side, or below each other for large words.
+class _Pair extends StatelessWidget {
+  const _Pair(this.first, this.second);
+
+  final Widget first;
+  final Widget second;
+
+  @override
+  Widget build(BuildContext context) => textScaleOf(context) > 1.2
+      ? Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [first, const SizedBox(height: 8), second],
+        )
+      : IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: first),
+              const SizedBox(width: 8),
+              Expanded(child: second),
+            ],
+          ),
+        );
 }
 
 /// A question inside a card.

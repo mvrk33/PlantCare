@@ -4,11 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/calendar_day.dart';
 import '../../domain/care_history.dart';
+import '../../domain/care_rule.dart';
 import '../../domain/garden.dart';
 import '../../domain/species.dart';
 import '../../state/providers.dart';
 import '../../state/species.dart';
+import '../../ui/care_facts.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -28,6 +31,7 @@ class PlantScreen extends ConsumerStatefulWidget {
 
 class _PlantScreenState extends ConsumerState<PlantScreen> {
   var _isBusy = false;
+  var _isAllShown = false;
 
   /// One change at a time.
   Future<bool> _change(Future<void> Function() change) async {
@@ -38,22 +42,17 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
     return isDone;
   }
 
-  Future<void> _water(Plant plant) async {
+  Future<void> _answer(Plant plant, CareEvent event, String words) async {
     final store = ref.read(storeProvider);
-    final today = ref.read(todayProvider);
     final messenger = ScaffoldMessenger.of(context);
     var ids = <String>[];
     final isDone = await _change(() async {
       ids = await store.record([
-        (plantId: plant.id, care: CareKind.water, event: CareEvent.done(today)),
+        (plantId: plant.id, care: CareKind.water, event: event),
       ]);
     });
     if (!isDone || !mounted) return;
-    say(
-      context,
-      '${plant.name} watered',
-      onUndo: () => tryTo(messenger, () => store.undo(ids)),
-    );
+    say(context, words, onUndo: () => tryTo(messenger, () => store.undo(ids)));
   }
 
   Future<void> _addPhoto(Plant plant) async {
@@ -129,9 +128,6 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final today = view.today;
     final text = Theme.of(context).textTheme;
-    final water = plant.currentRule(CareKind.water);
-    final feed = plant.currentRule(CareKind.feed);
-    final last = plant.lastDone(CareKind.water);
     final species = ref.watch(speciesProvider).value?.of(plant);
 
     return Scaffold(
@@ -171,34 +167,8 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
                   : files.pathOf(plant.cover!.file),
               example: species?.photo?.asset,
             ),
-            if (isAlive)
-              TitledCard(
-                title: 'Water',
-                children: [
-                  Text(
-                    water == null
-                        ? 'No watering planned.'
-                        : '${ruleWords(water)}.',
-                  ),
-                  if (last != null)
-                    Text('Last watered ${dayAfter(last, today)}.'),
-                  if (feed != null)
-                    Text(
-                      'Fertiliser ${ruleWords(feed).toLowerCase()}, with the '
-                      'water.',
-                    ),
-                  const SizedBox(height: 12),
-                  FilledButton(
-                    onPressed: _isBusy ? null : () => _water(plant),
-                    child: Text(
-                      plant.growsIn == GrowsIn.water
-                          ? 'Fresh water now'
-                          : 'Watered now',
-                    ),
-                  ),
-                ],
-              ),
-            if (species != null) _AboutSpecies(species),
+            if (isAlive) _careCard(plant, view, species),
+            if (species != null) _AboutSpecies(species, today),
             TitledCard(
               title: 'Photos',
               trailing: TextButton.icon(
@@ -255,7 +225,9 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
                 if (plant.history.isEmpty)
                   const Text('What you do will appear here.'),
                 for (final (index, entry)
-                    in plant.history.reversed.take(50).indexed) ...[
+                    in plant.history.reversed
+                        .take(_isAllShown ? 200 : 4)
+                        .indexed) ...[
                   if (index > 0) const Divider(),
                   Row(
                     children: [
@@ -301,12 +273,120 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
                     ],
                   ),
                 ],
+                if (plant.history.length > 4)
+                  TextButton(
+                    onPressed: () => setState(() => _isAllShown = !_isAllShown),
+                    child: Text(
+                      _isAllShown
+                          ? 'Show less'
+                          : 'Show all ${plant.history.length}',
+                    ),
+                  ),
               ],
             ),
           ],
         ),
       ),
     );
+  }
+
+  /// When it was watered and fed, and when again.
+  Widget _careCard(Plant plant, TodayView view, Species? species) {
+    final c = PlantColours.of(context);
+    final today = view.today;
+    final water = plant.currentRule(CareKind.water);
+    final last = plant.lastDone(CareKind.water);
+    final next = view.nextWater(plant);
+    final fed = plant.lastDone(CareKind.feed);
+    final isInWater = plant.growsIn == GrowsIn.water;
+    final isCheck = water is CheckRule && !isInWater;
+    final feedDay = plant.nextFeed;
+    final advised = species?.feedEveryWeeks;
+    return TitledCard(
+      title: 'Care',
+      children: [
+        FactGrid([
+          (
+            icon: Icons.water_drop_outlined,
+            name: isInWater ? 'Last fresh water' : 'Last watered',
+            value: last == null ? 'Not yet' : _ago(last, today),
+          ),
+          (
+            icon: Icons.event_outlined,
+            name: isInWater
+                ? 'Next fresh water'
+                : isCheck
+                ? 'Next soil check'
+                : 'Next watering',
+            value: next == null ? 'Not planned' : dayWords(next, today),
+          ),
+          if (water != null)
+            (icon: Icons.repeat, name: 'Rhythm', value: ruleWords(water)),
+          (
+            icon: Icons.eco_outlined,
+            name: 'Fertiliser',
+            value: feedDay == null
+                ? advised == null
+                      ? 'Not planned'
+                      : 'Not planned. Advised: every '
+                            '${advised == 1 ? 'week' : '$advised weeks'}'
+                : [
+                    if (fed != null) 'Last ${dayInside(fed, today)}',
+                    if (feedDay.since(next ?? today) <= 0)
+                      'With the next water'
+                    else
+                      'Next ${dayInside(feedDay, today)}',
+                  ].join('. '),
+          ),
+        ]),
+        if (isCheck)
+          CareNote(
+            Icons.touch_app_outlined,
+            '${water.dryness.advice}.',
+            colour: c.water,
+          ),
+        const SizedBox(height: 12),
+        Row(
+          children: [
+            if (isCheck && next == today) ...[
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: _isBusy
+                      ? null
+                      : () => _answer(
+                          plant,
+                          CareEvent.stillMoist(today),
+                          '${plant.name} needs no water yet',
+                        ),
+                  child: const Text('Still moist'),
+                ),
+              ),
+              const SizedBox(width: 8),
+            ],
+            Expanded(
+              child: FilledButton(
+                onPressed: _isBusy
+                    ? null
+                    : () => _answer(
+                        plant,
+                        CareEvent.done(today),
+                        '${plant.name} watered',
+                      ),
+                child: Text(isInWater ? 'Fresh water now' : 'Watered now'),
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  /// "Yesterday" or "12 March, 5 days ago".
+  static String _ago(CalendarDay day, CalendarDay today) {
+    final days = today.since(day);
+    return days < 2
+        ? dayWords(day, today)
+        : '$days days ago, ${dayWords(day, today)}';
   }
 
   Future<void> _showPhoto(Plant plant, PlantPhoto photo) async {
@@ -378,6 +458,9 @@ class _PlantHero extends StatelessWidget {
     final next = view.nextWater(plant);
     final days = next?.since(view.today);
     final isLarge = textScaleOf(context) > 1.4;
+    final isCheck =
+        plant.growsIn != GrowsIn.water &&
+        plant.currentRule(CareKind.water) is CheckRule;
     final place = switch (plant.status) {
       PlantStatus.alive => [
         view.garden.space(plant.spaceId)?.name ?? 'No space yet',
@@ -394,7 +477,7 @@ class _PlantHero extends StatelessWidget {
       color: Colors.white,
     );
     final words = Padding(
-      padding: const EdgeInsets.all(22),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -409,28 +492,29 @@ class _PlantHero extends StatelessWidget {
                       child: Text(
                         '$days',
                         style: white(
-                          72,
+                          56,
                           FontWeight.w700,
                         ).copyWith(height: 1.05),
                       ),
                     ),
                   Text(
                     days == 0
-                        ? 'Look today'
-                        : days == 1
-                        ? 'day to the next look'
-                        : 'days to the next look',
+                        ? isCheck
+                              ? 'Check the soil today'
+                              : 'Water today'
+                        : '${days == 1 ? 'day' : 'days'} to the next '
+                              '${isCheck ? 'soil check' : 'water'}',
                     style: days == 0
-                        ? white(28, FontWeight.w700)
+                        ? white(22, FontWeight.w700)
                         : white(16, FontWeight.w600),
                   ),
                 ],
               ),
             ),
-          SizedBox(height: hasPhoto ? 70 : 26),
+          SizedBox(height: hasPhoto ? 44 : 20),
           Semantics(
             header: true,
-            child: Text(plant.name, style: white(24, FontWeight.w700)),
+            child: Text(plant.name, style: white(21, FontWeight.w700)),
           ),
           if (plant.scientificName != null)
             Text(
@@ -497,7 +581,7 @@ class _PlantHero extends StatelessWidget {
                 right: 14,
                 top: 0,
                 bottom: 36,
-                child: Center(child: Picture(Pictures.of(plant), size: 136)),
+                child: Center(child: Picture(Pictures.of(plant), size: 112)),
               ),
             SizedBox(width: double.infinity, child: words),
           ],
@@ -509,59 +593,41 @@ class _PlantHero extends StatelessWidget {
 
 /// The most important things about this kind of plant. The rest is a tap away.
 class _AboutSpecies extends ConsumerWidget {
-  const _AboutSpecies(this.species);
+  const _AboutSpecies(this.species, this.today);
 
   final Species species;
+  final CalendarDay today;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final names = ref.watch(plantNamesProvider).value ?? const PlantNames();
-    final c = PlantColours.of(context);
-    final text = Theme.of(context).textTheme;
-    Widget row(IconData icon, String words, {Color? colour}) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Icon(icon, size: 20, color: colour ?? c.quietText),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Text(words, style: TextStyle(color: colour)),
-          ),
-        ],
-      ),
-    );
-    return SoftCard(
-      onTap: () => context.push('/guide/${species.id}'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'About ${names.of(species)}',
-                  style: text.titleMedium,
-                ),
-              ),
-              Icon(Icons.chevron_right, color: c.quietText),
-            ],
-          ),
-          const SizedBox(height: 6),
-          if (species.light case final light?)
-            row(Icons.wb_sunny_outlined, light.title),
-          row(
+    final water = PlantColours.of(context).water;
+    return TitledCard(
+      title: 'What ${names.of(species)} likes',
+      children: [
+        FactGrid(factsOf(species, isWithFeed: false)),
+        ...notesOf(context, species, today),
+        if (species.tooLittleWater case final sign?)
+          CareNote(
             Icons.water_drop_outlined,
-            'Water again: ${species.dryness.title.toLowerCase()}',
+            sign,
+            title: 'Thirsty?',
+            colour: water,
           ),
-          if (species.hasWarning)
-            row(
-              Icons.warning_amber_rounded,
-              species.dangerNote ?? 'Some parts are poisonous.',
-              colour: c.problem,
-            ),
-        ],
-      ),
+        if (species.tooMuchWater case final sign?)
+          CareNote(
+            Icons.water_damage_outlined,
+            sign,
+            title: 'Too wet?',
+            colour: water,
+          ),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          onPressed: () => context.push('/guide/${species.id}'),
+          icon: const Icon(Icons.menu_book_outlined, size: 20),
+          label: const Text('Full care guide'),
+        ),
+      ],
     );
   }
 }

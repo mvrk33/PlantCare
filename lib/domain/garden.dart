@@ -142,6 +142,12 @@ final class Plant {
     return last;
   }
 
+  /// The best day to feed it again. Null without a plan.
+  CalendarDay? get nextFeed {
+    final feed = _replay(CareKind.feed);
+    return feed?.state.window(feed.rule).ideal;
+  }
+
   ({CareRule rule, CareState state})? _replay(
     CareKind care, {
     CalendarDay? until,

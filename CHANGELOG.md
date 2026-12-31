@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.3
+
+- The page of a plant tells when it was watered, when to look again, its rhythm and its fertiliser, then what it likes and how to see that it is thirsty or too wet. A clear button opens the full care guide
+- "Still moist" can be answered there too
+- Adding a plant is shorter: where it stands and since when you have it are two small lists side by side, and "More" folds again
+- Settings in four tidy groups
+
 ## 0.5.2
 
 - The app asks once which language you name plants in. It can be changed in the settings, and no longer takes room elsewhere

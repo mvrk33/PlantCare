@@ -183,8 +183,27 @@ void main() {
     );
     await tap(tester, find.text('Plants'));
     await tap(tester, find.text(plant.name));
-    expect(find.textContaining('About '), findsOneWidget);
+    expect(find.textContaining(' likes'), findsOneWidget);
+    expect(find.text('Full care guide'), findsOneWidget);
     expect(find.textContaining('upsets the stomach'), findsOneWidget);
+  });
+
+  testWidgets('the page of a plant tells when it was and will be cared for', (
+    tester,
+  ) async {
+    final id = await add('Fern', wateredAgo: 4, isFed: true);
+    await start(tester);
+    GoRouterFinder.of(tester).go('/plant/$id');
+    await settle(tester);
+    expect(find.text('Check the soil today'), findsOneWidget);
+    expect(find.textContaining('4 days ago'), findsOneWidget);
+    expect(find.text('With the next water'), findsOneWidget);
+    await tap(tester, find.text('Still moist'));
+    expect((await history(id)).last.event.action, CareAction.stillMoist);
+    expect(find.text('Still moist'), findsNothing);
+    await tap(tester, find.text('Watered now'));
+    expect((await history(id)).last.event.action, CareAction.done);
+    expect(find.text('Check the soil today'), findsNothing);
   });
 
   testWidgets('asks once for the language, and then uses it', (tester) async {
@@ -217,11 +236,21 @@ void main() {
     await tap(tester, find.text('Change watering'));
     await tap(tester, find.text('Every few days'));
     // Made together with the plant.
+    await tap(tester, find.text('Place'));
     await tap(tester, find.text('Balcony'));
+    await tap(tester, find.text('With you since'));
+    await tap(tester, find.text('Today').last);
+    // It opens and folds.
+    expect(find.text('Notes'), findsNothing);
+    await tap(tester, find.text('More'));
+    expect(find.text('Notes'), findsOneWidget);
+    await tap(tester, find.text('More'));
+    expect(find.text('Notes'), findsNothing);
     expect((await store.readGarden()).spaces, isEmpty);
     await tap(tester, find.text('Save'));
     final garden = await store.readGarden();
     expect(garden.plants.single.name, 'Tulasi');
+    expect(garden.plants.single.acquiredOn, monday);
     expect(garden.plants.single.spaceId, garden.spaces.single.id);
     final rule = garden.plants.single.rules[CareKind.water]!.rule;
     expect((rule as IntervalRule).ideal, 4);
@@ -337,7 +366,10 @@ void main() {
     await add('Fern', wateredAgo: 2, rule: IntervalRule(2, 2, 2));
     await start(tester);
     await tap(tester, find.text('Settings'));
+    await tap(tester, find.text('Your plant days'));
     await tap(tester, find.text('Mon'));
+    await tester.tapAt(const Offset(20, 20));
+    await settle(tester);
     await tap(tester, find.text('Today'));
     expect(
       find.text('Fern needs care today. Your days do not cover it.'),
@@ -354,7 +386,7 @@ void main() {
     await settle(tester);
     expect(find.text('Aloe'), findsNothing);
     await tap(tester, find.text('Fern'));
-    expect(find.textContaining('to the next look'), findsOneWidget);
+    expect(find.textContaining('to the next soil check'), findsOneWidget);
     await tap(tester, find.byTooltip('Change'));
     await tester.enterText(find.byType(TextField).first, 'Big fern');
     await tap(tester, find.text('Save'));
