@@ -46,10 +46,9 @@ jobs:
           cache: true
       - run: flutter pub get --enforce-lockfile
       - run: flutter build apk --release
-      # A package could bring the permission along without anybody noticing.
-      - name: The app must not ask for the internet
+      # A package could bring one along without anybody noticing.
+      - name: The app must not ask for more than it needs
         run: |
           apkanalyzer="$(find "$ANDROID_HOME/cmdline-tools" -name apkanalyzer | head -1)"
-          permissions="$("$apkanalyzer" manifest permissions build/app/outputs/flutter-apk/app-release.apk)"
-          echo "$permissions"
-          ! grep -q android.permission.INTERNET <<< "$permissions"
+          "$apkanalyzer" manifest permissions build/app/outputs/flutter-apk/app-release.apk | sort | tee found.txt
+          printf '%s\n' android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES io.github.mvrk33.plantcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | diff - found.txt

@@ -83,10 +83,7 @@ To add with the first code: `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`
 | Channel | Order | What it needs |
 |---|---|---|
 | GitHub Releases | 1 | Nothing more |
-| Google Play | 2 | [25 USD once](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en). A personal account created after 13 November 2023 needs a [closed test with 12 people for 14 days](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en). Target [API 36](https://support.google.com/googleplay/android-developer/answer/11926878?hl=en) |
-| F-Droid | 3 | [No Google Play Services or Firebase](https://f-droid.org/docs/Inclusion_Policy/) in that build |
-| TestFlight, App Store | Skipped for now | See [IOS_DEVELOPMENT.md](IOS_DEVELOPMENT.md) |
 
-The default build contains no Google libraries. If Drive backup is added, it lives in a separate Play flavour.
+**Decided on 31 December 2026:** PlantCare is released on GitHub only, and updates itself in the app. There is no Google Play and no F-Droid version. How a release is made stands in [RELEASE.md](RELEASE.md).
 
-**Watch:** Android [developer verification](https://developer.android.com/developer-verification/guides) began in four countries in September 2026 and is planned to go global in 2027. No date for India was found. Register the package name and signing keys with a Play Console account before then, including the key F-Droid would use.
+**Watch:** Android [developer verification](https://developer.android.com/developer-verification/guides) began in four countries in September 2026 and is planned to go global in 2027. No date for India was found. Apps that are not registered would then need [extra steps to install](https://developer.android.com/developer-verification/guides/faq). As PlantCare is only on GitHub, this matters: look into registering the package name and the key early in 2027.

@@ -90,7 +90,6 @@ Versions and licences are fixed when the project is created, with the licence ch
 
 | Item | Cost |
 |---|---|
-| Development, CI, GitHub releases, F-Droid | Free |
-| Google Play | [25 USD once](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en), if no account exists yet |
+| Development, CI, GitHub releases | Free |
 | Apple | [99 USD a year](https://developer.apple.com/programs/enroll/), only when iOS is released, plus access to an iPhone |
 | Servers | None planned |

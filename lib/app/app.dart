@@ -7,22 +7,38 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../data/backup/backups.dart';
 import '../data/db/app_database.dart';
+import '../data/device_memory.dart';
 import '../data/photo_files.dart';
 import '../state/providers.dart';
+import '../state/updates.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
 import 'router.dart';
 
-typedef AppData = ({PlantStore store, PhotoFiles photos});
+typedef AppData = ({
+  PlantStore store,
+  PhotoFiles photos,
+  Backups backups,
+  DeviceMemory memory,
+});
 
 /// Opens the data, and reads it once to be sure that it can be read.
 Future<AppData> openData() async {
   final folder = await getApplicationSupportDirectory();
   final database = AppDatabase.file(File(p.join(folder.path, 'plants.sqlite')));
+  final photos = PhotoFiles(Directory(p.join(folder.path, 'photos')));
   final data = (
     store: PlantStore(database),
-    photos: PhotoFiles(Directory(p.join(folder.path, 'photos'))),
+    photos: photos,
+    backups: Backups(
+      database,
+      photos,
+      work: Directory(p.join((await getTemporaryDirectory()).path, 'work')),
+      home: folder,
+    ),
+    memory: DeviceMemory(database),
   );
   try {
     await data.store.readGarden();
@@ -37,7 +53,11 @@ Future<AppData> openData() async {
 /// Not worth a word to the user when it fails. It is tried again next time.
 Future<void> _tidy(AppData data) async {
   try {
-    await data.photos.tidy(await data.store.tidy());
+    await data.backups.clearWork();
+    await data.photos.tidy({
+      ...await data.store.tidy(),
+      ...await data.backups.neededPhotos(),
+    });
   } on Object catch (error) {
     debugPrint('Tidying up failed: $error');
   }
@@ -78,12 +98,14 @@ class _PlantCareAppState extends State<PlantCareApp> {
           ),
         );
       }
-      final (:store, :photos) = data.requireData;
+      final (:store, :photos, :backups, :memory) = data.requireData;
       return ProviderScope(
         retry: (_, _) => null,
         overrides: [
           storeProvider.overrideWithValue(store),
           photoFilesProvider.overrideWithValue(photos),
+          backupsProvider.overrideWithValue(backups),
+          deviceMemoryProvider.overrideWithValue(memory),
         ],
         child: const PlantCarePages(),
       );
@@ -133,7 +155,10 @@ class _PlantCarePagesState extends ConsumerState<PlantCarePages> {
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onResume: () => ref.read(todayProvider.notifier).refresh(),
+      onResume: () {
+        ref.read(todayProvider.notifier).refresh();
+        ref.read(updatesProvider.notifier).lookIfDue();
+      },
     );
   }
 

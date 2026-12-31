@@ -2,7 +2,7 @@
 
 Research and plan, 31 December 2026.
 
-**State:** version 0.2.0 has plants, spaces, photos and the daily round. Backup comes next.
+**State:** version 0.3.0 has plants, spaces, photos, the daily round, backup and updates in the app. Reminders come next.
 
 **Decided:** PlantCare is its own open-source app. Android only for now. The package name is `io.github.mvrk33.plantcare`.
 
@@ -19,6 +19,6 @@ Research and plan, 31 December 2026.
 | How does it work offline? | [LOCAL_FIRST_ARCHITECTURE](LOCAL_FIRST_ARCHITECTURE.md) |
 | What about AI, maps and AR? | [AI_AND_AR_RESEARCH](AI_AND_AR_RESEARCH.md), [SPATIAL_INTELLIGENCE](SPATIAL_INTELLIGENCE.md) |
 | How does it reach iPhones without a Mac? | [IOS_DEVELOPMENT](IOS_DEVELOPMENT.md) |
-| How is it run as open source? | [OPEN_SOURCE_STRATEGY](OPEN_SOURCE_STRATEGY.md) |
+| How is it run as open source, and released? | [OPEN_SOURCE_STRATEGY](OPEN_SOURCE_STRATEGY.md), [RELEASE](RELEASE.md) |
 
 The numbers in the scheduling document come from [research/](research/). Both scripts need only Python and finish in seconds.

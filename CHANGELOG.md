@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0
+
+- Backup into one encrypted file, with all plants, photos and history
+- Restore, which checks the whole file first. What was here before can be brought back for 30 days
+- Export as tables and photos that any computer can read
+- Delete everything
+- Updates in the app: it asks once whether it may look, once a day, at GitHub. Each file is checked before Android asks you to install it
+- A reminder of the backup, once there is something to lose
+- Half the size to download
+- Screen readers find each field and button on its own
+
 ## 0.2.0
 
 The first version to install.

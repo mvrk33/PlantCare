@@ -2,6 +2,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/backup/backups.dart';
+import '../data/device_memory.dart';
+import '../data/phone_files.dart';
 import '../data/photo_files.dart';
 import '../data/plant_store.dart';
 import '../domain/calendar_day.dart';
@@ -17,6 +20,16 @@ final storeProvider = Provider<PlantStore>(
 );
 final photoFilesProvider = Provider<PhotoFiles>(
   (ref) => throw StateError('The data is not open'),
+);
+
+final backupsProvider = Provider<Backups>(
+  (ref) => throw StateError('The data is not open'),
+);
+final deviceMemoryProvider = Provider<DeviceMemory>(
+  (ref) => throw StateError('The data is not open'),
+);
+final phoneFilesProvider = Provider<PhoneFiles>(
+  (ref) => const PlatformPhoneFiles(),
 );
 
 /// Replaced in tests.

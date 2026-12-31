@@ -52,9 +52,9 @@ flowchart LR
 
 ## Backup and restore (MVP)
 
-- One `.plantcare` file: a ZIP with a manifest, the data as JSON, and photos, sealed with XChaCha20-Poly1305. The key comes from the password through Argon2id. Spendlight's `sealed_box.dart` is a tested starting point.
+- One `.plantcare` file with the data as JSON and the photos, encrypted with XChaCha20-Poly1305. The key comes from the password through Argon2id (64 MiB, 3 passes). It is written and read in pieces of 1 MiB, so photos may be larger than the memory. Pieces cannot be changed, swapped, left out or cut off without notice. The layout stands in `lib/data/backup/sealed_file.dart` and `backups.dart`.
 - Saved and opened through the system file picker. This already reaches Drive, iCloud Drive and similar without any of their code in the app.
-- Restore checks the whole file in memory or a temporary folder before it touches anything, shows what is inside, then swaps in one step. The previous data is kept for 30 days.
+- Restore checks the whole file in a temporary folder, tries the data in a database of its own, shows what is inside, then swaps in one step. The previous data is kept for 30 days.
 - The app reminds the user when the last backup is old and much has changed. This can be turned off.
 - **Plain export:** ZIP with CSV for plants, spaces and care history, plus photos. Documented and versioned.
 
@@ -64,11 +64,11 @@ Backup and sync are different things. A backup restores one phone; sync merges s
 
 | Option | Cost and licence | Verdict |
 |---|---|---|
-| WebDAV (Nextcloud and others) | Free, self-hosted | **First automatic backup.** Suits F-Droid |
+| WebDAV (Nextcloud and others) | Free, self-hosted | **First automatic backup** |
 | Google Drive app folder | Free. [Hidden folder, cannot be shared](https://developers.google.com/workspace/drive/api/guides/appdata) | Second, only in the Play build |
 | **PowerSync** | [SDK Apache-2.0](https://pub.dev/packages/powersync), self-hosting free, [cloud from $49 a month after the free tier](https://www.powersync.com/pricing). [Drift bridge](https://pub.dev/packages/drift_sqlite_async) at 0.3.1 | Best candidate for a household. Test before choosing |
 | Supabase | [Free tier pauses after an idle week; $25 a month after](https://supabase.com/pricing) | A backend, not an offline sync engine |
-| Firebase | [Photo storage needs the paid plan](https://firebase.google.com/pricing). [Not allowed on F-Droid](https://f-droid.org/docs/Inclusion_Policy/) | No |
+| Firebase | [Photo storage needs the paid plan](https://firebase.google.com/pricing). | No |
 | ElectricSQL | [Reads only; writes are yours to build](https://electric.ax/docs/guides/writes). [Dart client discontinued](https://pub.dev/packages/electricsql) | No |
 | CRDT packages | [`drift_crdt`](https://pub.dev/packages/drift_crdt), small community | Watch only |
 

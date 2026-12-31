@@ -1,10 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/about.dart';
+import '../../domain/calendar_day.dart';
 import '../../domain/care_planner.dart';
+import '../../state/backup.dart';
 import '../../state/providers.dart';
+import '../../state/updates.dart';
 import '../../ui/parts.dart';
-import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
 import '../../ui/words.dart';
 
@@ -102,21 +106,8 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            SoftCard(
-              child: Row(
-                children: [
-                  const Picture('sparkles', size: 40),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Text(
-                      'Everything stays on this phone. There is no backup '
-                      'yet, so uninstalling the app deletes your plants.',
-                      style: text.bodySmall,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+            const _YourData(),
+            const _UpdatesCard(),
             SoftCard(
               onTap: () => showLicensePage(
                 context: context,
@@ -143,6 +134,158 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Backup, restore, export and erase.
+class _YourData extends ConsumerWidget {
+  const _YourData();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final today = ref.watch(todayProvider);
+    final madeAt = ref.watch(backupMemoryProvider).value?.madeAt;
+    final replacedAt = ref.watch(replacedAtProvider).value;
+    final text = Theme.of(context).textTheme;
+
+    Future<void> export() async {
+      final messenger = ScaffoldMessenger.of(context);
+      var isSaved = false;
+      final isDone = await tryTo(messenger, () async {
+        isSaved = await ref.read(backupMemoryProvider.notifier).export();
+      });
+      if (isDone && isSaved && context.mounted) {
+        say(context, 'The export is saved');
+      }
+    }
+
+    Future<void> bringBack() async {
+      final backups = ref.read(backupsProvider);
+      final messenger = ScaffoldMessenger.of(context);
+      final isDone = await tryTo(messenger, backups.bringBack);
+      if (!isDone || !context.mounted) return;
+      ref.invalidate(replacedAtProvider);
+      say(context, 'The earlier plants are here again');
+    }
+
+    Future<void> erase() async {
+      final isSure = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Delete everything?'),
+          content: const Text(
+            'All plants, photos and history on this phone go. This cannot be '
+            'undone. Backups that you have saved elsewhere stay.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Delete everything'),
+            ),
+          ],
+        ),
+      );
+      if (isSure != true || !context.mounted) return;
+      final backups = ref.read(backupsProvider);
+      final messenger = ScaffoldMessenger.of(context);
+      final isDone = await tryTo(messenger, backups.eraseEverything);
+      if (!isDone || !context.mounted) return;
+      ref.invalidate(replacedAtProvider);
+      say(context, 'Everything is deleted');
+    }
+
+    return TitledCard(
+      title: 'Your data',
+      children: [
+        Text(
+          'Everything stays on this phone. '
+          '${madeAt == null ? 'There is no backup yet.' : 'Last backup: ${dayInside(CalendarDay.of(madeAt), today)}.'}',
+        ),
+        const SizedBox(height: 12),
+        FilledButton(
+          onPressed: () => context.push('/backup'),
+          child: const Text('Make a backup'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton(
+          onPressed: () => context.push('/restore'),
+          child: const Text('Restore a backup'),
+        ),
+        if (replacedAt != null) ...[
+          const SizedBox(height: 8),
+          OutlinedButton(
+            onPressed: bringBack,
+            child: Text(
+              'Back to the plants from before '
+              '${dayInside(CalendarDay.of(replacedAt), today)}',
+            ),
+          ),
+        ],
+        const SizedBox(height: 8),
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          children: [
+            TextButton(onPressed: export, child: const Text('Export')),
+            TextButton(
+              onPressed: erase,
+              style: TextButton.styleFrom(
+                foregroundColor: PlantColours.of(context).problem,
+              ),
+              child: const Text('Delete everything'),
+            ),
+          ],
+        ),
+        Text(
+          'An export has tables and photos that any computer can read. It is '
+          'not locked, and PlantCare cannot read it back.',
+          style: text.bodySmall,
+        ),
+      ],
+    );
+  }
+}
+
+class _UpdatesCard extends ConsumerWidget {
+  const _UpdatesCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final updates = ref.watch(updatesProvider);
+    final text = Theme.of(context).textTheme;
+    final version = updates.release?.version;
+    return SoftCard(
+      onTap: updates.isAvailable ? () => context.push('/updates') : null,
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  updates.isAvailable ? 'Updates' : 'Version',
+                  style: text.titleSmall,
+                ),
+                Text(
+                  version == null
+                      ? 'PlantCare $appVersion'
+                      : 'PlantCare $version is here. You have $appVersion.',
+                  style: text.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          if (updates.isAvailable)
+            Icon(
+              Icons.chevron_right,
+              color: PlantColours.of(context).quietText,
+            ),
+        ],
       ),
     );
   }

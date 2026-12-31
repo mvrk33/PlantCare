@@ -15,7 +15,7 @@ A person with many plants adds them, gets a small number of care rounds, enters 
 | Rules, planner, soil checks, seasons by month | Maps, 3D, AR, QR labels |
 | Care round, calendar, history | Sync, accounts, household |
 | One daily reminder | Home screen widget |
-| Encrypted backup, plain export | Sensors |
+| Encrypted backup, plain export | Sensors, Google Play, F-Droid |
 | English, prepared for other languages | Translations |
 
 ## Requirements
@@ -71,7 +71,7 @@ A person with many plants adds them, gets a small number of care rounds, enters 
 | D1 | Everything works in flight mode, with no account | Must |
 | D2 | Encrypted backup to a file, and restore that checks first | Must |
 | D3 | Plain export with CSV and photos | Must |
-| D4 | The release app does not ask for the internet permission in the MVP | Must |
+| D4 | The internet is only used to look for updates, and only after a yes | Must |
 | D5 | Delete all data, after offering a backup | Must |
 
 ## Quality

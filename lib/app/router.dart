@@ -1,12 +1,15 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/data/backup_screen.dart';
+import '../features/data/restore_screen.dart';
 import '../features/plants/plant_form.dart';
 import '../features/plants/plant_screen.dart';
 import '../features/plants/plants_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/spaces/spaces_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/updates/updates_screen.dart';
 import '../ui/bar.dart';
 
 GoRouter createRouter() => GoRouter(
@@ -45,6 +48,9 @@ GoRouter createRouter() => GoRouter(
       ],
     ),
     GoRoute(path: '/plant/new', builder: (_, _) => const PlantForm()),
+    GoRoute(path: '/backup', builder: (_, _) => const BackupScreen()),
+    GoRoute(path: '/restore', builder: (_, _) => const RestoreScreen()),
+    GoRoute(path: '/updates', builder: (_, _) => const UpdatesScreen()),
     GoRoute(
       path: '/plant/:id',
       builder: (_, state) => PlantScreen(state.pathParameters['id']!),

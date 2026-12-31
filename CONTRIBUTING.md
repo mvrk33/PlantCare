@@ -12,7 +12,7 @@ dart analyze --fatal-infos lib test
 flutter test
 ```
 
-**Changing the tables?** Raise `schemaVersion`, add an upgrade step, then run `dart run build_runner build` and `dart run drift_dev schema dump lib/data/db/app_database.dart test/data/schemas/`. Never edit the layout of a published version.
+**Changing the tables?** Raise `schemaVersion`, add an upgrade step, then run `dart run build_runner build` and `dart run drift_dev schema dump lib/data/db/app_database.dart test/data/schemas/`. Never edit the layout of a published version. A backup says which layout it has, so `checkedTables` must then learn to read the older one as well.
 
 **Changing the planner?** Plants come first: nothing before the earliest day, nothing after the latest. `test/domain` tries this with 10,000 random homes.
 

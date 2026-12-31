@@ -91,7 +91,7 @@ They are added when first needed, not before. Everything else is a plain class.
 
 ## Network
 
-The MVP does not use the internet. The release build does not ask for the Android internet permission, and a test checks this. When online features arrive, only `lib/data/online/` may use the network, each part behind its own switch in Settings.
+The internet is only used to look for updates and download them, and only after the user said yes. Only `lib/data/updates` may use it, which a test checks. Online features that come later get a folder of their own, and a switch of their own in the settings.
 
 ## Photos
 

@@ -2,6 +2,23 @@
 
 Phases end when their acceptance criteria are met, not on a date. Each step is usable and can be released.
 
+## Versions
+
+| Version | Contents | Ready when |
+|---|---|---|
+| 0.1.0 | Planner and groundwork | Released |
+| 0.2.0 | Plants, spaces, photos, Today, how a plant grows | Released |
+| **0.3.0** | Encrypted backup and restore, export, erase, updates in the app | Released |
+| 0.4.0 | One daily reminder, a test whether reminders arrive, calendar | They arrive for 7 days on 3 phone brands |
+| 0.5.0 | First 50 plant profiles with sources, offline search | A second person has checked each |
+| 0.6.0 | Holiday mode, several plants at once, accessibility | 6 weeks of use with at least 15 real plants |
+| 1.0.0 | What the trial at home and other users showed | No lost data |
+| 1.1 | Growth charts, journal, home screen widget, QR labels | |
+| 1.2 | Weather and monsoon mode, automatic backup to WebDAV | |
+| 1.3 | 150 or more profiles, local names, warnings for pets and children | |
+| 1.4 | Identification, helper for sick plants | |
+| 2.0 | 2D map | |
+
 ## Phase 1: research and foundation
 
 **State:** done on 31 December 2026.
@@ -25,7 +42,7 @@ Built in slices, each complete from database to screen:
 | 2.2 Plants and spaces, **done** | Database, photos, lists, profile | Medium | 50 plants can be entered and found, offline |
 | 2.3 Today and round, **done** | Rules, answers, undo, reasons | High | The round stories in [PRD.md](PRD.md) pass |
 | 2.4 **Own use begins** | | | You use it at home with at least 15 plants |
-| 2.5 Safety | Backup, restore, export, upgrade tests | Medium | Restore works on another phone |
+| 2.5 Safety, **done** | Backup, restore, export, erase, updates in the app | Medium | Restore works on another phone. An update keeps all plants |
 | 2.6 Reminders and calendar | | Medium | Arrive for 7 days on 3 phone brands, one of them known to stop apps |
 | 2.7 Species | 50 reviewed profiles, sources page | Medium, slow | Each has two sources and a second reader |
 | 2.8 Polish and release | Accessibility, texts, privacy page | Medium | 12 testers for 14 days, no data loss |
@@ -34,7 +51,7 @@ Built in slices, each complete from database to screen:
 |---|---|
 | Depends on | Phase 1. Java and Android tools on this computer |
 | Risks | Species writing drags on, reminders on some phones |
-| Deliverables | GitHub release, Google Play, then F-Droid |
+| Deliverables | GitHub releases, with updates in the app |
 | Tests | Unit, random input, upgrade, widget, integration, 6 weeks at home |
 
 The engine comes first because it is the main difference and the largest uncertainty. Backup comes before other people get the app.
@@ -50,7 +67,7 @@ The engine comes first because it is the main difference and the largest uncerta
 | Symptom helper | High | Reviewed content |
 | Pl@ntNet with own key | Medium | Test with 50 photos |
 | Identification on the phone | Medium | Test of Iris |
-| WebDAV backup | Medium | |
+| Automatic backup to WebDAV | Medium | |
 | Local names, first translations | Medium | Native speakers |
 
 | | |

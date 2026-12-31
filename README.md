@@ -2,7 +2,7 @@
 
 **Turns many plants into a few calm care rounds.** Free, open source, offline, no account.
 
-> **Early development.** You can install it and use it every day, but **there is no backup and there are no reminders yet**. If you uninstall the app or lose the phone, your entries are gone.
+> **Early development.** You can use it every day. There are no reminders yet. Make a backup now and then, under Settings.
 
 <img src="docs/images/today.png" width="240" alt="Today: 2 plants to look after, over a drawn garden, then the week and the plants of the balcony"> <img src="docs/images/new-plant.png" width="240" alt="Adding a plant: its space, and how dry the soil should get"> <img src="docs/images/dark.png" width="240" alt="The spaces in dark colours">
 
@@ -16,7 +16,7 @@ PlantCare
 - **asks about the soil** instead of telling you to water, and learns how fast each plant dries,
 - **knows how a plant grows**: in a pot, hanging, in the ground or in a glass of water,
 - **says why** a plant is planned for a day, and how long it can wait,
-- **keeps everything on your phone.** The app does not even ask for internet access.
+- **keeps everything on your phone.** There is no account. The internet is only used to look for updates, if you say yes. [Privacy](PRIVACY.md)
 
 In a simulated year with 25 plants, separate reminders needed 6.9 care days a week. The planner needed 2.8, with slightly less water. Real homes will differ. [How it works](docs/SCHEDULING_ENGINE.md)
 
@@ -24,15 +24,15 @@ In a simulated year with 25 plants, separate reminders needed 6.9 care days a we
 
 | Done | Next |
 |---|---|
-| Planner that learns from the soil | Backup and export |
-| Plants, spaces, photos, history | Reminders and calendar |
-| Today and the care round | Plant profiles with sources |
+| Planner that learns from the soil | Reminders and calendar |
+| Plants, spaces, photos, history | Plant profiles with sources |
+| Backup, export, updates in the app | Holiday mode |
 
 Android only for now. The whole plan is in [docs](docs/README.md).
 
 ## Install it
 
-Download the newest APK from [Releases](https://github.com/mvrk33/PlantCare/releases) and open it on your phone. Most phones need the file with `arm64-v8a` in its name. Android 7 or later.
+Download the newest APK from [Releases](https://github.com/mvrk33/PlantCare/releases) and open it on your phone. Most phones need the file with `arm64` in its name. Android 7 or later. From version 0.3.0 on, PlantCare can update itself, if you allow it.
 
 ## Build it
 

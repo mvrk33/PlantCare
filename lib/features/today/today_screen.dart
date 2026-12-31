@@ -9,6 +9,7 @@ import '../../ui/parts.dart';
 import '../../ui/theme.dart';
 import '../../ui/words.dart';
 import 'care_row.dart';
+import 'notices.dart';
 import 'today_hero.dart';
 import 'week_strip.dart';
 
@@ -130,16 +131,26 @@ class _BodyState extends State<_Body> {
                         for (final round in view.next.take(3))
                           _NextRound(round: round, view: view),
                       ],
+                      Notices(view),
                     ]
                   : [
                       EmptyPage(
                         picture: 'seedling',
                         title: 'Add your first plant',
                         text: 'A name is enough. Your plan appears here.',
-                        action: FilledButton.icon(
-                          onPressed: () => context.push('/plant/new'),
-                          icon: const Icon(Icons.add),
-                          label: const Text('Add a plant'),
+                        action: Column(
+                          children: [
+                            FilledButton.icon(
+                              onPressed: () => context.push('/plant/new'),
+                              icon: const Icon(Icons.add),
+                              label: const Text('Add a plant'),
+                            ),
+                            const SizedBox(height: 8),
+                            TextButton(
+                              onPressed: () => context.push('/restore'),
+                              child: const Text('Restore a backup'),
+                            ),
+                          ],
                         ),
                       ),
                     ],

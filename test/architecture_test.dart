@@ -76,17 +76,22 @@ void main() {
     ], isEmpty);
   });
 
-  test('nothing can reach the internet', () {
+  test('only the updater can reach the internet', () {
     final manifest = File('android/app/src/main/AndroidManifest.xml');
     final text = manifest.readAsStringSync();
-    expect(text, isNot(contains('android.permission.INTERNET')));
+    expect(
+      RegExp('android.permission.([A-Z_]+)').allMatches(text).map((m) => m[1]),
+      ['INTERNET', 'REQUEST_INSTALL_PACKAGES'],
+    );
     expect(text, contains('android:allowBackup="false"'));
     final network = RegExp(
       r'\b(HttpClient|WebSocket|RawSocket|SecureSocket|Socket|NetworkImage)\b|Image\.network',
     );
     expect([
       for (final file in files)
-        if (network.hasMatch(file.readAsStringSync())) pathOf(file),
+        if (!pathOf(file).startsWith('lib/data/updates/') &&
+            network.hasMatch(file.readAsStringSync()))
+          pathOf(file),
     ], isEmpty);
   });
 }

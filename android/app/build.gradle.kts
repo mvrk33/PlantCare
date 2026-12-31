@@ -13,6 +13,9 @@ val releaseKey = Properties().apply {
     if (file.exists()) file.inputStream().use(::load)
 }
 
+// A copy for trying things out, beside the real app and apart from its data.
+val isCheckApp = project.hasProperty("checkApp")
+
 // An app for others must have the real key, or it could never be updated:
 // flutter build apk --release --android-project-arg=publicRelease=true
 if (project.hasProperty("publicRelease")) {
@@ -32,6 +35,8 @@ android {
     defaultConfig {
         // Can never change, or phones would see a different app.
         applicationId = "io.github.mvrk33.plantcare"
+        if (isCheckApp) applicationIdSuffix = ".check"
+        manifestPlaceholders["appLabel"] = if (isCheckApp) "PlantCare check" else "PlantCare"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -43,6 +48,9 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
+
+    // Compressed, as everybody downloads the file itself.
+    packaging { jniLibs { useLegacyPackaging = true } }
 
     signingConfigs {
         if (!releaseKey.isEmpty) {
@@ -57,7 +65,7 @@ android {
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName(if (releaseKey.isEmpty) "debug" else "release")
+            signingConfig = signingConfigs.getByName(if (releaseKey.isEmpty || isCheckApp) "debug" else "release")
         }
     }
 }
@@ -70,4 +78,9 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // For IntentCompat, see Updates.kt.
+    implementation("androidx.core:core:1.18.0")
 }

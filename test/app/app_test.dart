@@ -7,23 +7,36 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:plantcare/app/app.dart';
 import 'package:plantcare/data/db/app_database.dart';
+import 'package:plantcare/data/backup/backups.dart';
+import 'package:plantcare/data/backup/sealed_file.dart';
+import 'package:plantcare/data/device_memory.dart';
+import 'package:plantcare/data/phone_files.dart';
 import 'package:plantcare/data/photo_files.dart';
 import 'package:plantcare/domain/calendar_day.dart';
 import 'package:plantcare/domain/care_history.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
 import 'package:plantcare/state/providers.dart';
+import 'package:plantcare/state/updates.dart';
+
+import '../data/updates/fake_installer.dart';
+import '../data/updates/fake_updates.dart';
 
 void main() {
   final monday = CalendarDay(2027, 1, 4);
   late AppDatabase db;
   late PlantStore store;
   late DateTime now;
+  late Directory folder;
+  late FakePhoneFiles phone;
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
     store = PlantStore(db);
     now = DateTime(2027, 1, 4, 9);
+    folder = Directory.systemTemp.createTempSync('plantcare');
+    phone = FakePhoneFiles(folder);
+    addTearDown(() => folder.deleteSync(recursive: true));
   });
 
   Future<void> settle(WidgetTester tester) async {
@@ -40,14 +53,29 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
     }
+    final photos = PhotoFiles(Directory('${folder.path}/photos'));
     await tester.pumpWidget(
       ProviderScope(
         retry: (_, _) => null,
         overrides: [
           storeProvider.overrideWithValue(store),
-          photoFilesProvider.overrideWithValue(
-            PhotoFiles(Directory('no-such-folder')),
+          photoFilesProvider.overrideWithValue(photos),
+          backupsProvider.overrideWithValue(
+            Backups(
+              db,
+              photos,
+              work: Directory('${folder.path}/work'),
+              home: folder,
+              cost: const PasswordCost(memoryKib: 64, passes: 1),
+            ),
           ),
+          deviceMemoryProvider.overrideWithValue(DeviceMemory(db)),
+          phoneFilesProvider.overrideWithValue(phone),
+          updateInstallerProvider.overrideWithValue(FakeInstaller(folder)),
+          updateFeedProvider.overrideWithValue(
+            FakeUpdateFeed([releaseOf('9.0.0')]),
+          ),
+          updateDownloadProvider.overrideWithValue(FakeUpdateDownload()),
           clockProvider.overrideWithValue(() => now),
         ],
         child: const PlantCarePages(),
@@ -215,6 +243,114 @@ void main() {
     expect((await store.readGarden()).plants, hasLength(2));
   });
 
+  /// Lets files and isolates do their work, for which time must really pass.
+  Future<void> work(WidgetTester tester, bool Function() isDone) async {
+    for (var i = 0; i < 200 && !isDone(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 25)),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await settle(tester);
+    expect(isDone(), isTrue);
+  }
+
+  bool sees(String text) => find.text(text).evaluate().isNotEmpty;
+
+  testWidgets('a backup is made, and brings everything back', (tester) async {
+    await add('Fern', wateredAgo: 1);
+    await start(tester);
+    await tap(tester, find.text('Settings'));
+    await tap(tester, find.text('Make a backup'));
+    await tester.enterText(find.byType(TextField).first, 'monsoon');
+    await tap(tester, find.text('Make the backup'));
+    expect(find.textContaining('Use at least'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).first, 'monsoon garden');
+    await tester.enterText(find.byType(TextField).last, 'monsoon gardem');
+    await tap(tester, find.text('Make the backup'));
+    expect(find.text('The two passwords are not the same.'), findsOneWidget);
+    expect(phone.saved, isNull);
+    await tester.enterText(find.byType(TextField).last, 'monsoon garden');
+    await tap(tester, find.text('Make the backup'));
+    await work(tester, () => phone.saved != null && sees('Restore a backup'));
+    expect(phone.name, 'plantcare-2027-01-04.plantcare');
+    expect(find.textContaining('Last backup: today'), findsOneWidget);
+
+    await tap(tester, find.text('Delete everything'));
+    await tap(tester, find.widgetWithText(FilledButton, 'Delete everything'));
+    await work(tester, () => sees('Everything is deleted'));
+    expect((await store.readGarden()).plants, isEmpty);
+
+    await tap(tester, find.text('Restore a backup'));
+    await tap(tester, find.text('Choose the file'));
+    await work(tester, () => sees('Open'));
+    await tester.enterText(find.byType(TextField), 'wrong one');
+    await tap(tester, find.text('Open'));
+    await work(
+      tester,
+      () => find.textContaining('does not open the file').evaluate().isNotEmpty,
+    );
+    await tester.enterText(find.byType(TextField), 'monsoon garden');
+    await tap(tester, find.text('Open'));
+    await work(tester, () => sees('Restore'));
+    expect(
+      find.text('1 plant, 0 photos and 1 entry in the history.'),
+      findsOneWidget,
+    );
+    await tap(tester, find.text('Restore'));
+    await work(tester, () => sees('Your plants are here again'));
+    expect((await store.readGarden()).plants.single.name, 'Fern');
+  });
+
+  testWidgets('a screen reader finds each field on its own', (tester) async {
+    final handle = tester.ensureSemantics();
+    await start(tester);
+    for (final path in ['/backup', '/plant/new']) {
+      GoRouterFinder.of(tester).go(path);
+      await settle(tester);
+      for (final field in find.byType(EditableText).evaluate()) {
+        final node = tester.getSemantics(find.byWidget(field.widget));
+        expect(node.rect.height, lessThan(130), reason: '$path, $node');
+      }
+    }
+    handle.dispose();
+  });
+
+  testWidgets('asks once about updates, and offers a new version', (
+    tester,
+  ) async {
+    await add('Fern', wateredAgo: 1);
+    await start(tester);
+    expect(find.text('May PlantCare look for updates?'), findsOneWidget);
+    await tap(tester, find.text('Yes'));
+    expect(find.text('PlantCare 9.0.0 is here'), findsOneWidget);
+    await tap(tester, find.text('Look'));
+    expect(find.text('• Good news'), findsOneWidget);
+    // There is something to lose, and no backup.
+    expect(find.text('Make a backup first'), findsOneWidget);
+    await tap(tester, find.byTooltip('Back'));
+    await tap(tester, find.text('Not now'));
+    expect(find.text('PlantCare 9.0.0 is here'), findsNothing);
+  });
+
+  testWidgets('reminds of a backup once there is something to lose', (
+    tester,
+  ) async {
+    final id = await add('Fern', wateredAgo: 1);
+    await store.record([
+      for (var i = 2; i < 20; i++)
+        (
+          plantId: id,
+          care: CareKind.water,
+          event: CareEvent.done(monday + -i * 3),
+        ),
+    ]);
+    await start(tester);
+    expect(find.text('Keep your plants safe'), findsOneWidget);
+    await tap(tester, find.text('Later'));
+    expect(find.text('Keep your plants safe'), findsNothing);
+  });
+
   testWidgets('data that cannot be opened is explained, not replaced', (
     tester,
   ) async {
@@ -265,6 +401,9 @@ void main() {
         '/plant/${(await store.readGarden()).plants.first.id}/edit',
         '/spaces',
         '/settings',
+        '/backup',
+        '/restore',
+        '/updates',
       ]) {
         router.go(path);
         await settle(tester);
@@ -286,4 +425,26 @@ abstract final class GoRouterFinder {
   static GoRouter of(WidgetTester tester) =>
       tester.widget<MaterialApp>(find.byType(MaterialApp)).routerConfig!
           as GoRouter;
+}
+
+class FakePhoneFiles implements PhoneFiles {
+  FakePhoneFiles(this.folder);
+
+  final Directory folder;
+  File? saved;
+  String? name;
+
+  @override
+  Future<bool> save(
+    String path, {
+    required String name,
+    required String type,
+  }) async {
+    this.name = name;
+    saved = File(path).copySync('${folder.path}/saved');
+    return true;
+  }
+
+  @override
+  Future<String?> open() async => saved?.path;
 }
