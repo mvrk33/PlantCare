@@ -27,6 +27,9 @@ def published():
         tag = release["tag_name"]
         if release["draft"] or not re.fullmatch(r"v\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?", tag):
             continue
+        # The first one had nothing to install.
+        if not release["assets"]:
+            continue
         assets = {asset["name"]: asset for asset in release["assets"]}
         files = []
         for kind in KINDS:
