@@ -4,7 +4,15 @@ import 'garden.dart';
 import 'outlook.dart';
 
 /// What a plant says in a reminder.
-typedef PlantWords = ({Plant plant, String title, String text});
+///
+/// `text` names the [others] as well, and `line` leaves them out.
+typedef PlantWords = ({
+  Plant plant,
+  String title,
+  String line,
+  String text,
+  List<Plant> others,
+});
 
 typedef _Line = ({String title, String text});
 
@@ -43,14 +51,25 @@ PlantWords plantWords(
       : lines[day.day.number % lines.length];
   final others = [
     for (final plant in plants)
-      if (plant != speaker) plant.name,
+      if (plant != speaker) plant,
   ];
   return (
     plant: speaker,
-    title: line.title,
-    text: others.isEmpty ? line.text : '${line.text} ${_andOthers(others)}',
+    title: _keepTogether(line.title),
+    line: line.text,
+    text: others.isEmpty
+        ? line.text
+        : '${line.text} '
+              '${_andOthers([for (final plant in others) plant.name])}',
+    others: others,
   );
 }
+
+/// A picture at the end stays on the line of the last word.
+String _keepTogether(String title) => title.replaceFirstMapped(
+  RegExp(r' ([^\p{L}\p{N}\p{P}\s]\S*)$', unicode: true),
+  (match) => '\u00A0${match[1]}',
+);
 
 String _andOthers(List<String> names) {
   const most = 3;

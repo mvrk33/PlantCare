@@ -1,0 +1,6 @@
+<resources>
+    <!-- From Android 12 on, it lies in a frame that Android draws. -->
+    <dimen name="care_corner">16dp</dimen>
+    <dimen name="care_folded">48dp</dimen>
+    <dimen name="care_face">36dp</dimen>
+</resources>

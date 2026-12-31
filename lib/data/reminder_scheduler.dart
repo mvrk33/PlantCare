@@ -4,29 +4,48 @@ import 'package:flutter/services.dart';
 
 import '../domain/calendar_day.dart';
 
+/// The path of a photo, or one of `assets/pictures`.
+typedef ReminderFace = ({String? photo, String picture});
+
 /// One notification, ready to be shown while the app is closed.
 final class ReminderNote {
   const ReminderNote({
     required this.day,
     required this.title,
     required this.text,
+    this.line,
     this.photo,
     this.picture,
+    this.others = const [],
+    this.more,
   });
 
   final CalendarDay day;
   final String title;
   final String text;
 
+  /// What stands on the coloured card, where the others are seen and not named.
+  /// Null for a plain reminder without a card.
+  final String? line;
+
   /// Who speaks: the path of a photo, or one of `assets/pictures`.
   final String? photo;
   final String? picture;
 
+  /// The faces of the others, and the words beside them.
+  final List<ReminderFace> others;
+  final String? more;
+
   Map<String, Object?> get _said => {
     'title': title,
     'text': text,
+    'line': line,
     'photo': photo,
     'picture': picture,
+    'others': [
+      for (final face in others) {'photo': face.photo, 'picture': face.picture},
+    ],
+    'more': more,
   };
 }
 

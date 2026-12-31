@@ -3,6 +3,7 @@
 ## 0.4.0
 
 - Your plants write to you: once a day at most, at the time you choose, and only when they need you. Each day another one, with its own photo and other words
+- The reminder is a card in the colours of the app: the plant stands in the garden, and the others are small faces beside it
 - "In 3 hours" on the reminder brings it back later. Who likes it plain can turn the voices off
 - Reminders come with the app closed and after a restart
 - A test that shows whether reminders arrive on your phone, with help if they do not

@@ -161,6 +161,8 @@ A reminder is a message from one of the plants, with its photo. `lib/domain/plan
 - **One a day at most.** Too many is what [people dislike even in apps they love](https://slate.com/technology/2026/09/finch-app-self-care-wellness-review.html).
 - **Show who speaks**, as in a chat, which is what Android [recommends the large picture for](https://developer.android.com/design/ui/mobile/guides/home-screen/notifications).
 
+**The card** follows the one of Event Counter and is drawn in `CareCard.kt`: the garden of the Today page, the plant on the hill or its photo in a white frame, large white words, and the faces of up to four others. From Android 12 on it lies in a frame that Android draws, 48 dp high when folded. Large text takes the place of the plant. Who prefers plain reminders gets an ordinary one.
+
 "In 3 hours" brings the same reminder back once more that day. There is no button that says "watered", because the soil should be looked at first.
 
 ## To test before building everything

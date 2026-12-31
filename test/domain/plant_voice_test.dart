@@ -61,6 +61,11 @@ void main() {
           final words = say(home, day, waited: waited, isMorning: day.isEven);
           final all = '${words.title} ${words.text}';
           expect(all, isNot(matches(bad)));
+          // No picture alone on a line.
+          expect(
+            words.title,
+            isNot(matches(RegExp(r' [\u2600-\u27BF\uD800-\uDFFF]'))),
+          );
           expect(all, contains(words.plant.name));
           expect(words.title.length, lessThan(40), reason: words.title);
         }

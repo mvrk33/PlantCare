@@ -162,6 +162,7 @@ final reminderPlanProvider = FutureProvider<ReminderPlan?>((ref) async {
         day: today + reminderDays,
         title: 'How is everyone? 🌿',
         text: 'Open PlantCare once, so that your plants can keep in touch.',
+        line: 'Open PlantCare once, so that your plants can keep in touch.',
         picture: Pictures.pot,
       ),
     ],
@@ -188,12 +189,39 @@ List<ReminderNote> _spoken(
       waitingSince: since!,
       isMorning: isMorning,
     );
-    notes.add(noteFrom(words.plant, photos, day.day, words.title, words.text));
+    final speaker = _faceOf(words.plant, photos);
+    notes.add(
+      ReminderNote(
+        day: day.day,
+        title: words.title,
+        text: words.text,
+        line: words.line,
+        photo: speaker.photo,
+        picture: speaker.picture,
+        others: [
+          for (final plant in words.others.take(4)) _faceOf(plant, photos),
+        ],
+        more: switch (words.others.length) {
+          0 => null,
+          1 => '${words.others.single.name}, too',
+          <= 4 => 'too, please',
+          final count => 'and ${count - 4} more',
+        },
+      ),
+    );
   }
   return notes;
 }
 
-/// With the face of [plant].
+ReminderFace _faceOf(Plant plant, PhotoFiles photos) => (
+  photo: switch (plant.cover) {
+    final cover? => photos.pathOf(cover.thumbnail),
+    null => null,
+  },
+  picture: Pictures.of(plant),
+);
+
+/// A single one, with the face of [plant].
 ReminderNote noteFrom(
   Plant plant,
   PhotoFiles photos,
@@ -204,10 +232,8 @@ ReminderNote noteFrom(
   day: day,
   title: title,
   text: text,
-  photo: switch (plant.cover) {
-    final cover? => photos.pathOf(cover.thumbnail),
-    null => null,
-  },
+  line: text,
+  photo: _faceOf(plant, photos).photo,
   picture: Pictures.of(plant),
 );
 
@@ -250,7 +276,7 @@ final reminderKeeperProvider = Provider<void>((ref) {
             plan.minuteOfDay,
             for (final note in plan.notes)
               '${note.day} ${note.title} ${note.text} ${note.photo} '
-                  '${note.picture}',
+                  '${note.picture} ${note.others}',
           ].join('\n');
     if (all == told) return;
     told = all;

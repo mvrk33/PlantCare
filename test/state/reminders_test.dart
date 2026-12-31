@@ -106,6 +106,12 @@ void main() {
         (note.picture, note.photo != null),
     };
     expect(faces, {('herb', true), ('rose', false)});
+    // On the card, the other one is seen and not named in the words.
+    for (final note in phone.notes!.take(4)) {
+      expect(note.line, isNot(contains('would like')));
+      expect(note.others.single.picture, isNot(note.picture));
+      expect(note.more, endsWith(', too'));
+    }
     expect(
       {for (final note in phone.notes!) '${note.title} ${note.text}'}.length,
       greaterThan(7),

@@ -9,11 +9,6 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -40,7 +35,7 @@ class Reminders(private val context: Context) {
             momentOf(json.getString("day"), minute),
             moved?.optLong(id.toString()) ?: 0,
         )
-        val face = Face(json)
+        val card = CareCard(json)
         /** The first moment at which it is no longer of use. */
         val end = momentOf(json.getString("until"), 24 * 60)
         val title: String = json.getString("title")
@@ -104,7 +99,7 @@ class Reminders(private val context: Context) {
         for (item in items(plan)) {
             if (item.at > now || item.end <= now || item.id in passed) continue
             if (!shown.add(item.id)) continue
-            show(item.id, item.title, item.text, item.face, plan.getString("hidden"), item.end - now, plan.optString("later"))
+            show(item.id, item.title, item.text, item.card, plan.getString("hidden"), item.end - now, plan.optString("later"))
         }
         plan.put(SHOWN, JSONArray(shown.toList()))
         try {
@@ -128,7 +123,7 @@ class Reminders(private val context: Context) {
 
     fun showTest(intent: Intent) {
         val note = JSONObject(intent.getStringExtra("note") ?: return)
-        show(ID_TEST, note.getString("title"), note.getString("text"), Face(note), "", 60 * 60_000, "")
+        show(ID_TEST, note.getString("title"), note.getString("text"), CareCard(note), "", 60 * 60_000, "")
     }
 
     /** Takes it off the screen and shows it once more in a few hours. */
@@ -191,17 +186,19 @@ class Reminders(private val context: Context) {
     )
 
     private fun show(
-        id: Int, title: String, text: String, face: Face, hidden: String, millis: Long, later: String,
+        id: Int, title: String, text: String, card: CareCard, hidden: String, millis: Long, later: String,
     ) {
         // The same as the icon does, so that the app never runs twice.
         val tap = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
+        // Not when the day would be over by then.
+        val press = if (later.isEmpty() || millis <= PAUSE) null else PendingIntent.getBroadcast(
+            context, id, alarmIntent(ACTION_LATER).putExtra("id", id), FLAGS,
+        )
         val builder = builder()
             .setSmallIcon(R.drawable.ic_reminder)
             .setColor(GREEN)
-            .setLargeIcon(face.draw(context))
             .setContentTitle(title)
             .setContentText(text)
-            .setStyle(Notification.BigTextStyle().bigText(text))
             .setContentIntent(PendingIntent.getActivity(context, id, tap, FLAGS))
             .setAutoCancel(true)
             .setLocalOnly(true)
@@ -209,14 +206,23 @@ class Reminders(private val context: Context) {
             .setVisibility(Notification.VISIBILITY_PRIVATE)
             // For lock screens that hide private content.
             .setPublicVersion(
-                builder().setSmallIcon(R.drawable.ic_reminder)
+                builder().setSmallIcon(R.drawable.ic_reminder).setColor(GREEN)
                     .setContentTitle(hidden.ifEmpty { title }).build(),
             )
-        // Not when the day would be over by then.
-        if (later.isNotEmpty() && millis > PAUSE) {
-            val press = PendingIntent.getBroadcast(
-                context, id, alarmIntent(ACTION_LATER).putExtra("id", id), FLAGS,
+        val isDrawn = card.isDrawn && try {
+            builder.setCustomContentView(card.folded(context, title))
+            builder.setCustomBigContentView(
+                card.opened(context, title, text, if (CareCard.isFramed) null else press, later),
             )
+            if (CareCard.isFramed) builder.setStyle(Notification.DecoratedCustomViewStyle())
+            true
+        } catch (_: Exception) {
+            // A reminder must come without its picture as well.
+            builder.setCustomContentView(null).setCustomBigContentView(null)
+            false
+        }
+        if (!isDrawn) builder.setStyle(Notification.BigTextStyle().bigText(text))
+        if (press != null && (CareCard.isFramed || !isDrawn)) {
             builder.addAction(Notification.Action.Builder(null, later, press).build())
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) builder.setTimeoutAfter(millis)
@@ -302,46 +308,6 @@ class Reminders(private val context: Context) {
                 set(year, month - 1, date, minute / 60, minute % 60)
             }.timeInMillis
         }
-    }
-}
-
-/** The plant that speaks: its own photo, or the picture that the app gives it. */
-private class Face(json: JSONObject) {
-    private val photo: String? = json.optString("photo").takeIf { it.isNotEmpty() && it != "null" }
-    private val picture: String? =
-        json.optString("picture").takeIf { it.matches(Regex("[a-z_]+")) && it != "null" }
-
-    /** Null when there is none. A reminder must come without a face as well. */
-    fun draw(context: Context): Bitmap? = try {
-        fromPhoto() ?: fromPicture(context)
-    } catch (_: Exception) {
-        null
-    }
-
-    private fun fromPhoto(): Bitmap? {
-        // A thumbnail of the app, so it is small.
-        val whole = photo?.let(BitmapFactory::decodeFile) ?: return null
-        val side = minOf(whole.width, whole.height)
-        return Bitmap.createBitmap(
-            whole, (whole.width - side) / 2, (whole.height - side) / 2, side, side,
-        )
-    }
-
-    private fun fromPicture(context: Context): Bitmap? {
-        val drawn = context.assets.open("flutter_assets/assets/pictures/${picture ?: return null}.webp")
-            .use(BitmapFactory::decodeStream) ?: return null
-        val face = Bitmap.createBitmap(SIDE, SIDE, Bitmap.Config.ARGB_8888)
-        Canvas(face).apply {
-            drawColor(GROUND)
-            val edge = SIDE / 7
-            drawBitmap(drawn, null, Rect(edge, edge, SIDE - edge, SIDE - edge), Paint(Paint.FILTER_BITMAP_FLAG))
-        }
-        return face
-    }
-
-    private companion object {
-        const val SIDE = 256
-        const val GROUND = 0xFFDDEEDC.toInt()
     }
 }
 
