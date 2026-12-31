@@ -76,8 +76,9 @@ To add with the first code: `README.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`
 ## Releases
 
 1. Semantic versions, a changelog written for users, and a signed tag.
-2. CI builds and attaches APKs with SHA-256 sums.
-3. A test build with its own application ID can be installed next to the real one, as in Spendlight.
+2. The APK is built on the maintainer's computer, because the release key is not on GitHub: `flutter build apk --release --android-project-arg=publicRelease=true`. It stops if the key is missing.
+3. The signature must show this SHA-256 fingerprint: `cd0b948fd48b5a327748c2943ba090c510bf41cdfc99b3f56424361610199acc`. APKs are attached with their SHA-256 sums.
+4. A test build with its own application ID can be installed next to the real one, as in Spendlight.
 
 | Channel | Order | What it needs |
 |---|---|---|
