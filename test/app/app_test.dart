@@ -16,6 +16,7 @@ import 'package:plantcare/domain/calendar_day.dart';
 import 'package:plantcare/domain/care_history.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
+import 'package:plantcare/ui/pictures.dart';
 import 'package:plantcare/state/outlook.dart';
 import 'package:plantcare/state/providers.dart';
 import 'package:plantcare/state/reminders.dart';
@@ -182,6 +183,41 @@ void main() {
     await tap(tester, find.text(plant.name));
     expect(find.textContaining('About '), findsOneWidget);
     expect(find.textContaining('upsets the stomach'), findsOneWidget);
+  });
+
+  testWidgets('a known plant gets advice, its photo and the own language', (
+    tester,
+  ) async {
+    await start(tester);
+    await tap(tester, find.text('Add a plant'));
+    await tester.enterText(find.byType(TextField).first, 'Tul');
+    await settle(tester);
+    // Nobody is taken for a speaker of Hindi.
+    expect(find.textContaining('तुलसी'), findsNothing);
+    await tap(tester, find.text('Language'));
+    await tap(tester, find.textContaining('Telugu'));
+    expect(find.textContaining('తులసి'), findsOneWidget);
+    await tap(tester, find.textContaining('Ocimum tenuiflorum'));
+    expect(find.text('Tulasi'), findsOneWidget);
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(
+      find.byWidgetPredicate(
+        (one) => one is PlantPicture && (one.example ?? '').contains('ocimum'),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('About every 4 days'), findsOneWidget);
+    expect(find.text('When the soil is dry'), findsNothing);
+    await tap(tester, find.text('Change'));
+    await tap(tester, find.text('Every few days'));
+    await tap(tester, find.text('Save'));
+    final plant = (await store.readGarden()).plants.single;
+    expect((plant.rules[CareKind.water]!.rule as IntervalRule).ideal, 4);
+    // It is kept, and can be changed in the settings.
+    await tap(tester, find.text('Settings'));
+    await tap(tester, find.text('తెలుగు'));
+    await tap(tester, find.text('English only'));
+    expect(find.text('Language'), findsOneWidget);
   });
 
   testWidgets('own words in a name are kept', (tester) async {

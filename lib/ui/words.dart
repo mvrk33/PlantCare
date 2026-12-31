@@ -136,6 +136,13 @@ String eventWords(
 };
 
 extension DrynessWords on Dryness {
+  String get advice => switch (this) {
+    Dryness.moist => 'Water before the soil dries out',
+    Dryness.surface => 'Water when the top 2 to 3 cm of soil are dry',
+    Dryness.half => 'Water when the soil is dry half way down',
+    Dryness.full => 'Water when the soil is dry all the way',
+  };
+
   String get title => switch (this) {
     Dryness.moist => 'Always slightly moist',
     Dryness.surface => 'Top 2 to 3 cm dry',

@@ -7,7 +7,7 @@ import 'theme.dart';
 class SoftCard extends StatelessWidget {
   const SoftCard({
     required this.child,
-    this.padding = const EdgeInsets.all(16),
+    this.padding = const EdgeInsets.all(14),
     this.onTap,
     super.key,
   });
@@ -24,7 +24,7 @@ class SoftCard extends StatelessWidget {
     return Semantics(
       container: true,
       child: Container(
-        margin: const EdgeInsets.fromLTRB(Shapes.side, 0, Shapes.side, 17),
+        margin: const EdgeInsets.fromLTRB(Shapes.side, 0, Shapes.side, 12),
         decoration: BoxDecoration(borderRadius: corners, boxShadow: c.edge),
         child: Material(
           color: c.card,
@@ -92,7 +92,7 @@ class SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(24, 4, 16, 6),
+    padding: const EdgeInsets.fromLTRB(20, 2, 16, 2),
     // The button moves below when both do not fit.
     child: Wrap(
       alignment: WrapAlignment.spaceBetween,
@@ -119,7 +119,7 @@ class PageTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+    padding: const EdgeInsets.fromLTRB(20, 12, 20, 10),
     child: Semantics(
       header: true,
       child: Text(text, style: Theme.of(context).textTheme.headlineMedium),
@@ -211,7 +211,7 @@ class TopRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+    padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
     child: Row(
       children: [
         RoundButton(
@@ -255,37 +255,46 @@ class Pill extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = PlantColours.of(context);
     final front = isChosen ? c.onLeaf : c.text;
+    final corners = BorderRadius.circular(14);
+    // Looks 40 high, and can be pressed on 48.
     final pill = Material(
-      color: isChosen ? c.leaf : c.card,
-      clipBehavior: Clip.antiAlias,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Shapes.button),
-        side: isChosen
-            ? BorderSide.none
-            : BorderSide(color: c.line, width: 1.5),
-      ),
+      type: MaterialType.transparency,
       child: InkWell(
+        borderRadius: corners,
         onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 20, color: front),
-                  const SizedBox(width: 6),
-                ],
-                Flexible(
-                  child: Text(
-                    text,
-                    style: Theme.of(context).textTheme.labelLarge!
-                        .copyWith(color: front),
-                  ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: Ink(
+            decoration: BoxDecoration(
+              color: isChosen ? c.leaf : c.card,
+              borderRadius: corners,
+              border: Border.all(color: isChosen ? c.leaf : c.line, width: 1.5),
+            ),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 40, minWidth: 48),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
                 ),
-              ],
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (icon != null) ...[
+                      Icon(icon, size: 18, color: front),
+                      const SizedBox(width: 6),
+                    ],
+                    Flexible(
+                      child: Text(
+                        text,
+                        style: Theme.of(context).textTheme.labelLarge!
+                            .copyWith(color: front),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
         ),
@@ -322,7 +331,7 @@ class NewCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(Shapes.card),
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.all(18),
+              padding: const EdgeInsets.all(14),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

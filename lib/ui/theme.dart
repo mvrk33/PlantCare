@@ -107,8 +107,8 @@ final class PlantColours {
 }
 
 abstract final class Shapes {
-  static const card = 24.0;
-  static const button = 18.0;
+  static const card = 20.0;
+  static const button = 16.0;
   static const side = 16.0;
 }
 
@@ -156,21 +156,21 @@ ThemeData plantTheme(Brightness brightness) {
   final button = RoundedRectangleBorder(
     borderRadius: BorderRadius.circular(Shapes.button),
   );
-  final buttonText = style(15, FontWeight.w600);
+  final buttonText = style(14, FontWeight.w600);
   OutlineInputBorder field(Color colour, double width) => OutlineInputBorder(
     borderRadius: BorderRadius.circular(Shapes.button),
     borderSide: BorderSide(color: colour, width: width),
   );
   return base.copyWith(
     textTheme: base.textTheme.copyWith(
-      displayLarge: style(88, FontWeight.w700, height: 1),
-      headlineMedium: style(28, FontWeight.w700, height: 1.2),
-      titleLarge: style(20, FontWeight.w700),
-      titleMedium: style(17, FontWeight.w700),
-      titleSmall: style(16, FontWeight.w600),
-      bodyLarge: style(16, FontWeight.w400),
-      bodyMedium: style(15, FontWeight.w400, height: 1.45),
-      bodySmall: style(13.5, FontWeight.w400).copyWith(color: c.quietText),
+      displayLarge: style(68, FontWeight.w700, height: 1),
+      headlineMedium: style(23, FontWeight.w700, height: 1.2),
+      titleLarge: style(17.5, FontWeight.w700),
+      titleMedium: style(15.5, FontWeight.w700),
+      titleSmall: style(14.5, FontWeight.w600),
+      bodyLarge: style(15, FontWeight.w400),
+      bodyMedium: style(14, FontWeight.w400, height: 1.4),
+      bodySmall: style(12.5, FontWeight.w400).copyWith(color: c.quietText),
       labelLarge: buttonText,
     ),
     filledButtonTheme: FilledButtonThemeData(
@@ -199,16 +199,16 @@ ThemeData plantTheme(Brightness brightness) {
       ),
     ),
     listTileTheme: ListTileThemeData(
-      titleTextStyle: style(16, FontWeight.w500),
+      titleTextStyle: style(14.5, FontWeight.w500),
       subtitleTextStyle: style(
-        13.5,
+        12.5,
         FontWeight.w400,
       ).copyWith(color: c.quietText),
       iconColor: c.quietText,
     ),
     inputDecorationTheme: InputDecorationTheme(
-      hintStyle: style(16, FontWeight.w400).copyWith(color: c.quietText),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      hintStyle: style(15, FontWeight.w400).copyWith(color: c.quietText),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       enabledBorder: field(c.quietText, 1),
       focusedBorder: field(c.text, 2),
       border: field(c.quietText, 1),

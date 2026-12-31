@@ -269,6 +269,17 @@ final class Species {
 
   bool get hasWarning => people.isWarning || cats.isWarning || dogs.isWarning;
 
+  /// Its name in any language, in English letters, that begins with [text].
+  String? nameLike(String text) {
+    final asked = text.trim().toLowerCase();
+    if (asked.isEmpty) return null;
+    return [
+      ...englishNames,
+      for (final names in localNames.values)
+        for (final name in names) name.latin,
+    ].where((name) => name.toLowerCase().startsWith(asked)).firstOrNull;
+  }
+
   LocalName? nameIn(NameLanguage? language) =>
       localNames[language]?.firstOrNull;
 }

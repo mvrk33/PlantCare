@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/garden.dart';
 import '../../domain/species.dart';
 import '../../state/species.dart';
+import '../../ui/language_menu.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -105,7 +106,12 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
         children: [
           TopRow(
             title: 'Plant guide',
-            actions: [_Language(language: language)],
+            actions: [
+              LanguageMenu(
+                language: language,
+                onChosen: ref.read(nameLanguageProvider.notifier).choose,
+              ),
+            ],
           ),
           if (library.hasError)
             const SoftCard(child: Text('The guide could not be opened.')),
@@ -153,46 +159,6 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
       );
 }
 
-class _Language extends ConsumerWidget {
-  const _Language({required this.language});
-
-  final NameLanguage? language;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final c = PlantColours.of(context);
-    return PopupMenuButton<NameLanguage>(
-      tooltip: 'Names in another language',
-      initialValue: language,
-      onSelected: ref.read(nameLanguageProvider.notifier).choose,
-      itemBuilder: (_) => [
-        for (final one in NameLanguage.values)
-          PopupMenuItem(value: one, child: Text('${one.own}  ${one.title}')),
-      ],
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 48),
-        padding: const EdgeInsets.symmetric(horizontal: 14),
-        decoration: BoxDecoration(
-          color: c.card,
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: c.edge,
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.translate, size: 18, color: c.text),
-            const SizedBox(width: 6),
-            Text(
-              language?.own ?? '',
-              style: Theme.of(context).textTheme.titleSmall,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _SpeciesRow extends StatelessWidget {
   const _SpeciesRow({required this.species, required this.language});
 
@@ -204,7 +170,7 @@ class _SpeciesRow extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final local = species.nameIn(language);
     return SoftCard(
-      padding: const EdgeInsets.all(12),
+      padding: const EdgeInsets.all(10),
       onTap: () => context.push('/guide/${species.id}'),
       child: Row(
         children: [
@@ -212,7 +178,7 @@ class _SpeciesRow extends StatelessWidget {
             name: species.name,
             picture: species.picture,
             example: species.photo?.asset,
-            size: 68,
+            size: 56,
           ),
           const SizedBox(width: 14),
           Expanded(

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1
+
+- Smaller words, buttons and cards, so that more fits on the screen
+- A new plant takes one short page. Fertiliser, notes and dates wait under "More"
+- Choose a plant, and the form shows its photo, closes the keyboard and says how often to water it. "Change" is there for who knows better
+- Names in your language: the app no longer takes everybody for a speaker of Hindi. Choose it while adding a plant, in the guide or in the settings, or keep English only
+
 ## 0.5.0
 
 - Plant guide with 167 plants of Indian homes: care, light, monsoon, problems, and what is poisonous for people, cats and dogs

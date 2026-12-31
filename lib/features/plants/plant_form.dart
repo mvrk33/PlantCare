@@ -9,6 +9,7 @@ import '../../domain/garden.dart';
 import '../../domain/species.dart';
 import '../../state/providers.dart';
 import '../../state/species.dart';
+import '../../ui/language_menu.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/space_dialog.dart';
@@ -53,6 +54,10 @@ class _PlantFormState extends ConsumerState<PlantForm> {
   Plant? _before;
   var _isReady = false;
   var _isTaken = false;
+
+  /// Whether the watering of a known plant is being changed by hand.
+  var _isOwnWatering = false;
+  var _isMoreOpen = false;
   var _isSaving = false;
   String? _problem;
 
@@ -81,6 +86,8 @@ class _PlantFormState extends ConsumerState<PlantForm> {
   void _fill(Plant plant) {
     _before = plant;
     _isReady = true;
+    _isOwnWatering = true;
+    _isMoreOpen = true;
     _name.text = plant.name;
     _scientific.text = plant.scientificName ?? '';
     _notes.text = plant.notes;
@@ -199,6 +206,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
       _scientific.clear();
       _notes.clear();
       _photo = null;
+      _isOwnWatering = false;
     });
     _nameFocus.requestFocus();
   }
@@ -255,12 +263,16 @@ class _PlantFormState extends ConsumerState<PlantForm> {
         _take(one, withName: true);
       }
     }
+    final known = library?.of(
+      Plant(id: '', name: '', scientificName: _scientific.text),
+    );
+    final isTyping = MediaQuery.viewInsetsOf(context).bottom > 0;
     final today = ref.watch(todayProvider);
     final isNew = _before == null;
     final c = PlantColours.of(context);
     const gap = SizedBox(height: 16);
     Widget pills(List<Widget> children) =>
-        Wrap(spacing: 8, runSpacing: 8, children: children);
+        Wrap(spacing: 8, runSpacing: 0, children: children);
 
     return Scaffold(
       body: SafeArea(
@@ -269,93 +281,64 @@ class _PlantFormState extends ConsumerState<PlantForm> {
           padding: const EdgeInsets.only(bottom: 16),
           children: [
             TopRow(isForm: true, title: isNew ? 'New plant' : 'Change plant'),
-            ValueListenableBuilder(
-              valueListenable: _name,
-              builder: (_, name, _) => _Preview(
-                name: name.text.trim(),
-                scientificName: _scientific.text,
-                space: garden.space(_spaceId)?.name,
-                growsIn: _growsIn,
-                photo: _photo,
-                onPhoto: isNew
-                    ? () async {
-                        final path = await pickPhoto(context);
-                        if (path != null && mounted) {
-                          setState(() => _photo = path);
-                        }
-                      }
-                    : null,
-              ),
-            ),
-            TitledCard(
-              title: 'Name',
-              children: [
-                TextField(
-                  controller: _name,
-                  focusNode: _nameFocus,
-                  autofocus: isNew,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(
-                    hintText: 'Tulsi by the window',
+            SoftCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      ValueListenableBuilder(
+                        valueListenable: _name,
+                        builder: (_, name, _) => _FormPicture(
+                          name: name.text.trim(),
+                          scientificName: _scientific.text,
+                          growsIn: _growsIn,
+                          photo: _photo,
+                          example: known?.photo?.asset,
+                          onPhoto: isNew
+                              ? () async {
+                                  final path = await pickPhoto(context);
+                                  if (path != null && mounted) {
+                                    setState(() => _photo = path);
+                                  }
+                                }
+                              : null,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextField(
+                          controller: _name,
+                          focusNode: _nameFocus,
+                          autofocus: isNew && widget.speciesId == null,
+                          textCapitalization: TextCapitalization.sentences,
+                          decoration: const InputDecoration(
+                            labelText: 'Name',
+                            hintText: 'Tulsi',
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                if (library != null)
-                  ListenableBuilder(
-                    listenable: Listenable.merge([_name, _scientific]),
-                    builder: (_, _) => _Suggestions(
-                      library: library,
-                      name: _name.text,
-                      scientificName: _scientific.text,
-                      onOther: _scientific.clear,
-                      onTaken: (one) => setState(
-                        () => _take(
-                          one,
-                          // More words than its name are the user's own.
-                          withName: !_name.text.trim().contains(' '),
+                  if (library != null)
+                    ListenableBuilder(
+                      listenable: Listenable.merge([_name, _scientific]),
+                      builder: (_, _) => _Suggestions(
+                        library: library,
+                        name: _name.text,
+                        scientificName: _scientific.text,
+                        onOther: () => setState(_scientific.clear),
+                        onTaken: (one) => setState(
+                          () => _take(
+                            one,
+                            // More words than its name are the user's own.
+                            withName: !_name.text.trim().contains(' '),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-              ],
-            ),
-            TitledCard(
-              title: 'Space',
-              children: [
-                pills([
-                  for (final space in garden.spaces)
-                    Pill(
-                      text: space.name,
-                      isChosen: _spaceId == space.id,
-                      onTap: () => setState(
-                        () => _spaceId = _spaceId == space.id ? null : space.id,
-                      ),
-                    ),
-                  Pill(
-                    text: 'New space',
-                    icon: Icons.add,
-                    isChosen: false,
-                    onTap: _addSpace,
-                  ),
-                ]),
-              ],
-            ),
-            TitledCard(
-              title: 'It grows',
-              children: [
-                pills([
-                  for (final growsIn in GrowsIn.values)
-                    Pill(
-                      text: growsIn.formTitle,
-                      isChosen: _growsIn == growsIn,
-                      onTap: () => setState(() => _growsIn = growsIn),
-                    ),
-                ]),
-                const SizedBox(height: 10),
-                Text(
-                  _growsIn.about,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-              ],
+                ],
+              ),
             ),
             if (_growsIn == GrowsIn.water)
               TitledCard(
@@ -364,15 +347,17 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                   _NumberField(controller: _waterDays, label: 'Days between'),
                 ],
               )
+            else if (known != null && !_isOwnWatering)
+              _advice(known)
             else
               TitledCard(
                 title: 'When to water',
                 children: [
                   pills([
                     for (final (mode, words) in const [
-                      (_Mode.check, 'By the soil'),
+                      (_Mode.check, 'When the soil is dry'),
                       (_Mode.interval, 'Every few days'),
-                      (_Mode.weekdays, 'On weekdays'),
+                      (_Mode.weekdays, 'Fixed weekdays'),
                     ])
                       Pill(
                         text: words,
@@ -403,6 +388,51 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                   },
                 ],
               ),
+            TitledCard(
+              title: 'Space',
+              children: [
+                pills([
+                  for (final space in garden.spaces)
+                    Pill(
+                      text: space.name,
+                      isChosen: _spaceId == space.id,
+                      onTap: () => setState(
+                        () => _spaceId = _spaceId == space.id ? null : space.id,
+                      ),
+                    ),
+                  Pill(
+                    text: 'New space',
+                    icon: Icons.add,
+                    isChosen: false,
+                    onTap: _addSpace,
+                  ),
+                ]),
+                const SizedBox(height: 10),
+                Semantics(
+                  header: true,
+                  child: Text(
+                    'It grows',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                pills([
+                  for (final growsIn in GrowsIn.values)
+                    Pill(
+                      text: growsIn.formTitle,
+                      isChosen: _growsIn == growsIn,
+                      onTap: () => setState(() => _growsIn = growsIn),
+                    ),
+                ]),
+                if (_growsIn != GrowsIn.pot) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    _growsIn.about,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                ],
+              ],
+            ),
             if (isNew)
               TitledCard(
                 title: 'Last watered',
@@ -436,70 +466,99 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                   ]),
                 ],
               ),
-            SoftCard(
-              child: Column(
-                children: [
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      'Fertiliser',
-                      style: Theme.of(context).textTheme.titleMedium,
+            if (!_isMoreOpen)
+              SoftCard(
+                onTap: () => setState(() => _isMoreOpen = true),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'More',
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          Text(
+                            'Fertiliser, notes, since when you have it',
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ],
+                      ),
                     ),
-                    subtitle: const Text('Joins a watering. Follow the label.'),
-                    value: _isFed,
-                    onChanged: (isOn) => setState(() => _isFed = isOn),
+                    Icon(Icons.expand_more, color: c.quietText),
+                  ],
+                ),
+              )
+            else ...[
+              SoftCard(
+                child: Column(
+                  children: [
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        'Fertiliser',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      subtitle: const Text(
+                        'Joins a watering. Follow the label.',
+                      ),
+                      value: _isFed,
+                      onChanged: (isOn) => setState(() => _isFed = isOn),
+                    ),
+                    if (_isFed)
+                      _NumberField(controller: _weeks, label: 'Weeks between'),
+                  ],
+                ),
+              ),
+              TitledCard(
+                title: 'More',
+                children: [
+                  TextField(
+                    controller: _scientific,
+                    autocorrect: false,
+                    onChanged: (_) => setState(() {}),
+                    decoration: const InputDecoration(
+                      labelText: 'Scientific name',
+                      hintText: 'Ocimum tenuiflorum',
+                    ),
                   ),
-                  if (_isFed)
-                    _NumberField(controller: _weeks, label: 'Weeks between'),
+                  gap,
+                  TextField(
+                    controller: _notes,
+                    maxLines: null,
+                    minLines: 3,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: const InputDecoration(labelText: 'Notes'),
+                  ),
+                  gap,
+                  pills([
+                    Pill(
+                      text: _acquiredOn == null
+                          ? 'With you since …'
+                          : 'With you since '
+                                '${dayInside(_acquiredOn!, today)}',
+                      icon: Icons.calendar_today_outlined,
+                      isChosen: _acquiredOn != null,
+                      onTap: () async {
+                        final day = await _pickDay(
+                          'Since when do you have it?',
+                          _acquiredOn,
+                        );
+                        if (day != null && mounted) {
+                          setState(() => _acquiredOn = day);
+                        }
+                      },
+                    ),
+                    if (_acquiredOn != null)
+                      TextButton(
+                        onPressed: () => setState(() => _acquiredOn = null),
+                        child: const Text('Clear'),
+                      ),
+                  ]),
                 ],
               ),
-            ),
-            TitledCard(
-              title: 'More',
-              children: [
-                TextField(
-                  controller: _scientific,
-                  autocorrect: false,
-                  decoration: const InputDecoration(
-                    labelText: 'Scientific name',
-                    hintText: 'Ocimum tenuiflorum',
-                  ),
-                ),
-                gap,
-                TextField(
-                  controller: _notes,
-                  maxLines: null,
-                  minLines: 3,
-                  textCapitalization: TextCapitalization.sentences,
-                  decoration: const InputDecoration(labelText: 'Notes'),
-                ),
-                gap,
-                pills([
-                  Pill(
-                    text: _acquiredOn == null
-                        ? 'With you since …'
-                        : 'With you since '
-                              '${dayInside(_acquiredOn!, today)}',
-                    icon: Icons.calendar_today_outlined,
-                    isChosen: _acquiredOn != null,
-                    onTap: () async {
-                      final day = await _pickDay(
-                        'Since when do you have it?',
-                        _acquiredOn,
-                      );
-                      if (day != null && mounted) {
-                        setState(() => _acquiredOn = day);
-                      }
-                    },
-                  ),
-                  if (_acquiredOn != null)
-                    TextButton(
-                      onPressed: () => setState(() => _acquiredOn = null),
-                      child: const Text('Clear'),
-                    ),
-                ]),
-              ],
-            ),
+            ],
           ],
         ),
       ),
@@ -530,12 +589,12 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                   ),
                 FilledButton(
                   style: FilledButton.styleFrom(
-                    minimumSize: const Size.fromHeight(54),
+                    minimumSize: const Size.fromHeight(48),
                   ),
                   onPressed: _isSaving ? null : _save,
                   child: const Text('Save'),
                 ),
-                if (isNew)
+                if (isNew && !isTyping)
                   TextButton(
                     onPressed: _isSaving ? null : () => _save(andAnother: true),
                     child: const Text('Save and add another'),
@@ -552,14 +611,59 @@ class _PlantFormState extends ConsumerState<PlantForm> {
   void _take(Species one, {required bool withName}) {
     final language = ref.read(nameLanguageProvider).value;
     if (withName) {
-      _name.text = one.nameIn(language)?.latin ?? one.name;
+      _name.text =
+          one.nameIn(language)?.latin ?? one.nameLike(_name.text) ?? one.name;
       _name.selection = TextSelection.collapsed(offset: _name.text.length);
     }
     _scientific.text = one.scientificName;
     _dryness = one.dryness;
     _mode = _Mode.check;
     if (!one.growsIn.contains(_growsIn)) _growsIn = one.growsIn.first;
+    // In case somebody rather wants fixed days.
+    _days.text = '${_growsIn.firstRule(one.dryness).startDays.round()}';
+    _isOwnWatering = false;
+    FocusManager.instance.primaryFocus?.unfocus();
     if (one.feedEveryWeeks case final weeks?) _weeks.text = '$weeks';
+  }
+
+  /// What is best for a known plant, without a question.
+  Widget _advice(Species one) {
+    final text = Theme.of(context).textTheme;
+    final days = _growsIn.firstRule(_dryness).startDays.round();
+    return TitledCard(
+      title: 'Watering',
+      trailing: TextButton(
+        onPressed: () => setState(() => _isOwnWatering = true),
+        child: const Text('Change'),
+      ),
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(Icons.water_drop, color: PlantColours.of(context).water),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'About every ${days == 1 ? 'day' : '$days days'}',
+                    style: text.titleSmall,
+                  ),
+                  Text('${_dryness.advice}.'),
+                  const SizedBox(height: 4),
+                  Text(
+                    'A first guess for ${one.name}. PlantCare reminds you to '
+                    'look, and learns from your answers.',
+                    style: text.bodySmall,
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
   }
 
   bool _isEarlier(CalendarDay today) =>
@@ -572,7 +676,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
       children: [
         for (final dryness in Dryness.values)
           Padding(
-            padding: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.only(bottom: 6),
             child: Semantics(
               button: true,
               selected: dryness == _dryness,
@@ -594,7 +698,8 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(dryness.title, style: text.titleSmall),
-                              Text(dryness.example, style: text.bodySmall),
+                              if (dryness == _dryness)
+                                Text(dryness.example, style: text.bodySmall),
                             ],
                           ),
                         ),
@@ -645,7 +750,7 @@ class _Suggestions extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                '${chosen.name}. Its care is filled in below.',
+                '${chosen.name}. Its care is filled in.',
                 style: text.bodySmall,
               ),
             ),
@@ -702,92 +807,80 @@ class _Suggestions extends ConsumerWidget {
               ),
             ),
           ),
+        if (found.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: LanguageMenu(
+              language: language,
+              onChosen: ref.read(nameLanguageProvider.notifier).choose,
+            ),
+          ),
+        ],
       ],
     );
   }
 }
 
 /// How the plant will look in the app, and where its photo goes.
-class _Preview extends StatelessWidget {
-  const _Preview({
+class _FormPicture extends StatelessWidget {
+  const _FormPicture({
     required this.name,
     required this.scientificName,
-    required this.space,
     required this.growsIn,
     required this.photo,
+    required this.example,
     required this.onPhoto,
   });
 
   final String name;
   final String scientificName;
-  final String? space;
   final GrowsIn growsIn;
   final String? photo;
+  final String? example;
   final VoidCallback? onPhoto;
 
   @override
   Widget build(BuildContext context) {
     final c = PlantColours.of(context);
-    TextStyle white(double size, FontWeight weight) => TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: size,
-      fontWeight: weight,
-      height: 1.25,
-      color: Colors.white,
+    final picture = PlantPicture(
+      name: name,
+      picture: Pictures.forPlant(name, scientificName, growsIn),
+      photo: photo,
+      example: example,
+      size: 68,
     );
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 17),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Shapes.card),
-        boxShadow: c.edge,
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: CustomPaint(
-        painter: GardenPainter(c.hero, c.heroLow),
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      name.isEmpty ? 'Your plant' : name,
-                      style: white(22, FontWeight.w700),
-                    ),
-                    if (space != null)
-                      Text(space!, style: white(15, FontWeight.w400)),
-                    if (onPhoto != null) ...[
-                      const SizedBox(height: 12),
-                      FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: Colors.white,
-                          foregroundColor: PlantColours.light.text,
-                        ),
-                        onPressed: onPhoto,
-                        icon: const Icon(Icons.add_a_photo_outlined, size: 20),
-                        label: Text(photo == null ? 'Photo' : 'Other photo'),
-                      ),
-                    ],
-                  ],
+    if (onPhoto == null) return picture;
+    return Semantics(
+      button: true,
+      label: photo == null ? 'Photo' : 'Other photo',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(Shapes.button),
+        onTap: onPhoto,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            picture,
+            Positioned(
+              right: -4,
+              bottom: -4,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: c.leaf,
+                  shape: BoxShape.circle,
+                  border: Border.all(color: c.card, width: 2),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(5),
+                  child: Icon(
+                    Icons.add_a_photo_outlined,
+                    size: 14,
+                    color: c.onLeaf,
+                  ),
                 ),
               ),
-              const SizedBox(width: 12),
-              if (photo == null)
-                Picture(
-                  Pictures.forPlant(name, scientificName, growsIn),
-                  size: 92,
-                )
-              else
-                PlantPicture(
-                  name: name,
-                  picture: Pictures.pot,
-                  photo: photo,
-                  size: 92,
-                ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

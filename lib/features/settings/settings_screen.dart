@@ -8,7 +8,9 @@ import '../../domain/care_planner.dart';
 import '../../state/backup.dart';
 import '../../state/providers.dart';
 import '../../state/reminders.dart';
+import '../../state/species.dart';
 import '../../state/updates.dart';
+import '../../ui/language_menu.dart';
 import '../../ui/parts.dart';
 import '../../ui/theme.dart';
 import '../../ui/words.dart';
@@ -48,7 +50,7 @@ class SettingsScreen extends ConsumerWidget {
               children: [
                 Wrap(
                   spacing: 8,
-                  runSpacing: 8,
+                  runSpacing: 0,
                   children: [
                     for (var day = 1; day <= 7; day++)
                       Pill(
@@ -91,7 +93,7 @@ class SettingsScreen extends ConsumerWidget {
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 8,
-                      runSpacing: 8,
+                      runSpacing: 0,
                       children: [
                         for (final closeness in Closeness.values)
                           Pill(
@@ -108,6 +110,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
             const _RemindersCard(),
+            const _NamesCard(),
             const _YourData(),
             const _UpdatesCard(),
             SoftCard(
@@ -168,6 +171,38 @@ class _RemindersCard extends ConsumerWidget {
             ),
           ),
           Icon(Icons.chevron_right, color: PlantColours.of(context).quietText),
+        ],
+      ),
+    );
+  }
+}
+
+/// The language of the names of plants.
+class _NamesCard extends ConsumerWidget {
+  const _NamesCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    return SoftCard(
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Plant names', style: text.titleSmall),
+                Text('Beside the English ones', style: text.bodySmall),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          Flexible(
+            child: LanguageMenu(
+              language: ref.watch(nameLanguageProvider).value,
+              onChosen: ref.read(nameLanguageProvider.notifier).choose,
+            ),
+          ),
         ],
       ),
     );
