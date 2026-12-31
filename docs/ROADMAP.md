@@ -9,7 +9,7 @@ Phases end when their acceptance criteria are met, not on a date. Each step is u
 | 0.1.0 | Planner and groundwork | Released |
 | 0.2.0 | Plants, spaces, photos, Today, how a plant grows | Released |
 | **0.3.0** | Encrypted backup and restore, export, erase, updates in the app | Released |
-| 0.4.0 | One daily reminder, a test whether reminders arrive, calendar | They arrive for 7 days on 3 phone brands |
+| **0.4.0** | One daily reminder, a test whether reminders arrive, calendar | Released. Still to show: that they arrive for 7 days on 3 phone brands |
 | 0.5.0 | First 50 plant profiles with sources, offline search | A second person has checked each |
 | 0.6.0 | Holiday mode, several plants at once, accessibility | 6 weeks of use with at least 15 real plants |
 | 1.0.0 | What the trial at home and other users showed | No lost data |
@@ -43,7 +43,7 @@ Built in slices, each complete from database to screen:
 | 2.3 Today and round, **done** | Rules, answers, undo, reasons | High | The round stories in [PRD.md](PRD.md) pass |
 | 2.4 **Own use begins** | | | You use it at home with at least 15 plants |
 | 2.5 Safety, **done** | Backup, restore, export, erase, updates in the app | Medium | Restore works on another phone. An update keeps all plants |
-| 2.6 Reminders and calendar | | Medium | Arrive for 7 days on 3 phone brands, one of them known to stop apps |
+| 2.6 Reminders and calendar, **built** | | Medium | Arrive for 7 days on 3 phone brands, one of them known to stop apps |
 | 2.7 Species | 50 reviewed profiles, sources page | Medium, slow | Each has two sources and a second reader |
 | 2.8 Polish and release | Accessibility, texts, privacy page | Medium | 12 testers for 14 days, no data loss |
 

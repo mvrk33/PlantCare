@@ -7,6 +7,7 @@ import '../../domain/calendar_day.dart';
 import '../../domain/care_planner.dart';
 import '../../state/backup.dart';
 import '../../state/providers.dart';
+import '../../state/reminders.dart';
 import '../../state/updates.dart';
 import '../../ui/parts.dart';
 import '../../ui/theme.dart';
@@ -106,6 +107,7 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ),
             ),
+            const _RemindersCard(),
             const _YourData(),
             const _UpdatesCard(),
             SoftCard(
@@ -134,6 +136,39 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _RemindersCard extends ConsumerWidget {
+  const _RemindersCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(reminderSettingsProvider).value;
+    final text = Theme.of(context).textTheme;
+    final minute = settings?.minuteOfDay ?? 0;
+    return SoftCard(
+      onTap: () => context.push('/reminders'),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text('Reminders', style: text.titleSmall),
+                Text(
+                  settings?.isOn ?? false
+                      ? 'Every day at ${TimeOfDay(hour: minute ~/ 60, minute: minute % 60).format(context)}, when plants need you'
+                      : 'Off',
+                  style: text.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          Icon(Icons.chevron_right, color: PlantColours.of(context).quietText),
+        ],
       ),
     );
   }

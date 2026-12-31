@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- One reminder a day, at the time you choose, and only when plants need you. It says which ones, and also comes with the app closed and after a restart
+- A test that shows whether reminders arrive on your phone, with help if they do not
+- Calendar: what you did, what is planned, and what is likely in the next two months
+
 ## 0.3.0
 
 - Backup into one encrypted file, with all plants, photos and history

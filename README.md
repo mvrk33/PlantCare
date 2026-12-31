@@ -2,7 +2,7 @@
 
 **Turns many plants into a few calm care rounds.** Free, open source, offline, no account.
 
-> **Early development.** You can use it every day. There are no reminders yet. Make a backup now and then, under Settings.
+> **Early development.** You can use it every day. Make a backup now and then, under Settings.
 
 <img src="docs/images/today.png" width="240" alt="Today: 2 plants to look after, over a drawn garden, then the week and the plants of the balcony"> <img src="docs/images/new-plant.png" width="240" alt="Adding a plant: its space, and how dry the soil should get"> <img src="docs/images/dark.png" width="240" alt="The spaces in dark colours">
 
@@ -24,9 +24,10 @@ In a simulated year with 25 plants, separate reminders needed 6.9 care days a we
 
 | Done | Next |
 |---|---|
-| Planner that learns from the soil | Reminders and calendar |
-| Plants, spaces, photos, history | Plant profiles with sources |
-| Backup, export, updates in the app | Holiday mode |
+| Planner that learns from the soil | Plant profiles with sources |
+| Plants, spaces, photos, history | Holiday mode |
+| Backup, export, updates in the app | |
+| Daily reminder and calendar | |
 
 Android only for now. The whole plan is in [docs](docs/README.md).
 

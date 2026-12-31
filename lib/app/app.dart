@@ -12,6 +12,7 @@ import '../data/db/app_database.dart';
 import '../data/device_memory.dart';
 import '../data/photo_files.dart';
 import '../state/providers.dart';
+import '../state/reminders.dart';
 import '../state/updates.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
@@ -170,12 +171,15 @@ class _PlantCarePagesState extends ConsumerState<PlantCarePages> {
   }
 
   @override
-  Widget build(BuildContext context) => MaterialApp.router(
-    title: 'PlantCare',
-    debugShowCheckedModeBanner: false,
-    theme: plantTheme(Brightness.light),
-    darkTheme: plantTheme(Brightness.dark),
-    builder: _withStatusBar,
-    routerConfig: _router,
-  );
+  Widget build(BuildContext context) {
+    ref.watch(reminderKeeperProvider);
+    return MaterialApp.router(
+      title: 'PlantCare',
+      debugShowCheckedModeBanner: false,
+      theme: plantTheme(Brightness.light),
+      darkTheme: plantTheme(Brightness.dark),
+      builder: _withStatusBar,
+      routerConfig: _router,
+    );
+  }
 }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../state/backup.dart';
 import '../../state/providers.dart';
+import '../../state/reminders.dart';
 import '../../state/updates.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
@@ -23,6 +24,21 @@ class Notices extends ConsumerWidget {
       0,
       (sum, plant) => sum + plant.history.length,
     );
+    final reminders = ref.watch(reminderSettingsProvider).value;
+    if (reminders != null && reminders.isOn == null) {
+      final settings = ref.read(reminderSettingsProvider.notifier);
+      return _Notice(
+        picture: 'droplet',
+        title: 'Shall PlantCare remind you?',
+        text:
+            'Once a day at most, at 8 in the morning, and only when plants '
+            'need you. You can change the time in the settings.',
+        yes: 'Yes',
+        onYes: () => settings.turn(isOn: true),
+        no: 'No',
+        onNo: () => settings.turn(isOn: false),
+      );
+    }
     if (backup != null && backup.shouldRemind(now, entries: entries)) {
       return _Notice(
         picture: 'sparkles',
@@ -47,7 +63,8 @@ class Notices extends ConsumerWidget {
         onNo: ref.read(updatesProvider.notifier).notNow,
       );
     }
-    if (updates.shouldAsk) {
+    // One question a day is enough.
+    if (updates.shouldAsk && reminders?.answeredOn != view.today) {
       return _Notice(
         picture: 'bouquet',
         title: 'May PlantCare look for updates?',

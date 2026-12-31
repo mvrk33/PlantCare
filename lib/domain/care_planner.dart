@@ -138,7 +138,8 @@ final class CarePlan {
   final List<CareConflict> conflicts;
 }
 
-const _horizon = 8;
+/// How many days are really planned.
+const planHorizon = 8;
 const _sessionCost = 1.5;
 const _roomCost = 0.6;
 const _blockedCost = 1e6;
@@ -178,7 +179,7 @@ CarePlan planCare({
     }
   }
 
-  final end = today.number + _horizon;
+  final end = today.number + planHorizon;
   final search = _Search(preferences);
   final morning = [for (final item in grouped) _Task(item, item.morning)];
   var days = search.run(morning, today.number, end);

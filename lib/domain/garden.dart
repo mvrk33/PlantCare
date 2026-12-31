@@ -211,14 +211,22 @@ final class Garden {
     return (plant, CareKind.values.byName(careId.substring(cut + 1)));
   }
 
+  List<CareItem> careItems(CalendarDay today) => [
+    for (final plant in plants) ...plant.careItems(today),
+  ];
+
+  /// With the walking order of the spaces.
+  PlanPreferences preferencesFor(PlanPreferences preferences) =>
+      PlanPreferences(
+        closeness: preferences.closeness,
+        blockedWeekdays: preferences.blockedWeekdays,
+        isGrouped: preferences.isGrouped,
+        roomOrder: [for (final space in spaces) space.id],
+      );
+
   CarePlan plan(CalendarDay today, PlanPreferences preferences) => planCare(
     today: today,
-    items: [for (final plant in plants) ...plant.careItems(today)],
-    preferences: PlanPreferences(
-      closeness: preferences.closeness,
-      blockedWeekdays: preferences.blockedWeekdays,
-      isGrouped: preferences.isGrouped,
-      roomOrder: [for (final space in spaces) space.id],
-    ),
+    items: careItems(today),
+    preferences: preferencesFor(preferences),
   );
 }

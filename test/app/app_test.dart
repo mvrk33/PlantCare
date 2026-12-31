@@ -16,11 +16,14 @@ import 'package:plantcare/domain/calendar_day.dart';
 import 'package:plantcare/domain/care_history.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
+import 'package:plantcare/state/outlook.dart';
 import 'package:plantcare/state/providers.dart';
+import 'package:plantcare/state/reminders.dart';
 import 'package:plantcare/state/updates.dart';
 
 import '../data/updates/fake_installer.dart';
 import '../data/updates/fake_updates.dart';
+import '../state/fake_scheduler.dart';
 
 void main() {
   final monday = CalendarDay(2027, 1, 4);
@@ -29,6 +32,7 @@ void main() {
   late DateTime now;
   late Directory folder;
   late FakePhoneFiles phone;
+  late FakeScheduler scheduler;
 
   setUp(() {
     db = AppDatabase(NativeDatabase.memory());
@@ -36,6 +40,7 @@ void main() {
     now = DateTime(2027, 1, 4, 9);
     folder = Directory.systemTemp.createTempSync('plantcare');
     phone = FakePhoneFiles(folder);
+    scheduler = FakeScheduler();
     addTearDown(() => folder.deleteSync(recursive: true));
   });
 
@@ -45,8 +50,15 @@ void main() {
     }
   }
 
-  Future<void> start(WidgetTester tester, {bool isTall = true}) async {
+  Future<void> start(
+    WidgetTester tester, {
+    bool isTall = true,
+    bool isAskedAlready = true,
+  }) async {
     addTearDown(db.close);
+    if (isAskedAlready) {
+      await DeviceMemory(db).write('reminders', {'on': false});
+    }
     if (isTall) {
       // Lists only build what is in sight.
       tester.view.physicalSize = const Size(500, 2400);
@@ -71,6 +83,8 @@ void main() {
           ),
           deviceMemoryProvider.overrideWithValue(DeviceMemory(db)),
           phoneFilesProvider.overrideWithValue(phone),
+          reminderSchedulerProvider.overrideWithValue(scheduler),
+          runApartProvider.overrideWithValue(<T>(work) async => work()),
           updateInstallerProvider.overrideWithValue(FakeInstaller(folder)),
           updateFeedProvider.overrideWithValue(
             FakeUpdateFeed([releaseOf('9.0.0')]),
@@ -316,6 +330,69 @@ void main() {
     handle.dispose();
   });
 
+  testWidgets('asks about reminders first, and nothing more that day', (
+    tester,
+  ) async {
+    await add('Fern', wateredAgo: 1);
+    await start(tester, isAskedAlready: false);
+    expect(find.text('Shall PlantCare remind you?'), findsOneWidget);
+    expect(find.text('May PlantCare look for updates?'), findsNothing);
+    await tap(tester, find.text('Yes'));
+    expect(scheduler.calls, contains('ask'));
+    expect(scheduler.notes, isNotEmpty);
+    expect(find.text('Shall PlantCare remind you?'), findsNothing);
+    expect(find.text('May PlantCare look for updates?'), findsNothing);
+  });
+
+  testWidgets('the page about reminders tells what is in the way', (
+    tester,
+  ) async {
+    await add('Fern', wateredAgo: 1);
+    scheduler
+      ..allowed = false
+      ..maker = 'Xiaomi';
+    await start(tester);
+    await tap(tester, find.text('Settings'));
+    await tap(tester, find.text('Reminders'));
+    await tap(tester, find.byType(Switch));
+    expect(find.text('Your phone blocks them'), findsOneWidget);
+    await tap(tester, find.text('Open the settings'));
+    expect(scheduler.calls.last, 'settings false');
+    scheduler.allowed = true;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await settle(tester);
+    await tap(tester, find.text('Send a test'));
+    expect(scheduler.calls.last, 'test');
+    await tap(tester, find.text('No'));
+    expect(find.textContaining('Autostart'), findsOneWidget);
+  });
+
+  testWidgets(
+    'the calendar shows what was, what is planned and what is likely',
+    (tester) async {
+      await add('Fern', wateredAgo: 1, rule: IntervalRule(5, 5, 5));
+      await start(tester);
+      await tap(tester, find.text('Calendar'));
+      expect(find.text('January 2027'), findsOneWidget);
+      // Yesterday, a Sunday.
+      await tap(tester, find.text('3'));
+      expect(find.text('Watered'), findsOneWidget);
+      await tap(tester, find.text('8'));
+      expect(find.text('Fern'), findsOneWidget);
+      expect(find.textContaining('Likely, if'), findsNothing);
+      await tap(tester, find.text('13'));
+      expect(find.textContaining('Likely, if'), findsOneWidget);
+      await tap(tester, find.text('14'));
+      expect(find.text('Nothing is planned.'), findsOneWidget);
+      // Nothing happened before this month, so there is nowhere to go back to.
+      await tap(tester, find.byTooltip('Next month'));
+      expect(find.text('February 2027'), findsOneWidget);
+      await tap(tester, find.byTooltip('Month before'));
+      expect(find.text('January 2027'), findsOneWidget);
+    },
+  );
+
   testWidgets('asks once about updates, and offers a new version', (
     tester,
   ) async {
@@ -404,6 +481,8 @@ void main() {
         '/backup',
         '/restore',
         '/updates',
+        '/calendar',
+        '/reminders',
       ]) {
         router.go(path);
         await settle(tester);

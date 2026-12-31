@@ -51,4 +51,4 @@ jobs:
         run: |
           apkanalyzer="$(find "$ANDROID_HOME/cmdline-tools" -name apkanalyzer | head -1)"
           "$apkanalyzer" manifest permissions build/app/outputs/flutter-apk/app-release.apk | sort | tee found.txt
-          printf '%s\n' android.permission.INTERNET android.permission.REQUEST_INSTALL_PACKAGES io.github.mvrk33.plantcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | diff - found.txt
+          printf '%s\n' android.permission.INTERNET android.permission.POST_NOTIFICATIONS android.permission.RECEIVE_BOOT_COMPLETED android.permission.REQUEST_INSTALL_PACKAGES io.github.mvrk33.plantcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION | diff - found.txt

@@ -109,7 +109,7 @@ Reminders must work with no server, within the limits of both systems.
 | Some phone makers [stop background apps](https://dontkillmyapp.com/) | A "Do reminders work?" test in Settings, with steps for that brand |
 | Background jobs run when the system likes | Never depend on them for a reminder |
 
-The app plans at most 30 reminders ahead. It rebuilds them on launch, on resume, after a restart, after a time-zone change and after any care entry. The last one says "Open PlantCare to continue reminders", because a phone that is not opened for weeks would otherwise go silent without a word.
+The app plans 14 days ahead, as if nobody did anything until then, and one last reminder after that which asks to open the app. Otherwise a phone would fall silent without a word. It plans anew after every change. Android keeps the list in a small file and sets an alarm for the next one only. After a restart, an update, or a change of time, Android sets it again without the app.
 
 ## Tests this design must pass
 

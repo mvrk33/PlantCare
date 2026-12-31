@@ -81,7 +81,12 @@ void main() {
     final text = manifest.readAsStringSync();
     expect(
       RegExp('android.permission.([A-Z_]+)').allMatches(text).map((m) => m[1]),
-      ['INTERNET', 'REQUEST_INSTALL_PACKAGES'],
+      [
+        'INTERNET',
+        'REQUEST_INSTALL_PACKAGES',
+        'POST_NOTIFICATIONS',
+        'RECEIVE_BOOT_COMPLETED',
+      ],
     );
     expect(text, contains('android:allowBackup="false"'));
     final network = RegExp(

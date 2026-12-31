@@ -28,7 +28,7 @@ flowchart TD
     T --> SE[Settings] --> B[Backup] & RE[Reminders] & W[My days]
 ```
 
-> **Built in 0.2.0:** four tabs and a plus: Today, Plants, Spaces, Settings. Spaces got a tab of its own, as the bar has room for it. The answers are **Still moist** and **Dry, watered**, because "Dry" alone did not say whether the plant got water. The calendar and Journal follow.
+> **Built in 0.2.0:** four tabs and a plus: Today, Plants, Spaces, Settings. Spaces got a tab of its own, as the bar has room for it. The answers are **Still moist** and **Dry, watered**, because "Dry" alone did not say whether the plant got water. The calendar came in 0.4.0, opened from Today. A page for the journal follows.
 
 ## Screens
 

@@ -42,6 +42,33 @@ String dayAfter(CalendarDay day, CalendarDay today) =>
       _ => 'on ${dayInside(day, today)}',
     };
 
+/// "January 2027".
+String monthWords(CalendarDay day) => DateFormat('MMMM y').format(_date(day));
+
+/// Where to look when a phone of this [maker] keeps reminders back. The words
+/// in its settings differ between versions.
+String helpFor(String maker) {
+  const start = 'Open the settings of PlantCare and look under Battery. ';
+  return switch (maker.toLowerCase()) {
+    'samsung' =>
+      '${start}Choose Unrestricted. Then make sure that PlantCare is not in '
+          'the list of sleeping apps, under Battery in the settings of the '
+          'phone.',
+    'xiaomi' ||
+    'redmi' ||
+    'poco' => '${start}Choose No restrictions, and turn on Autostart.',
+    'oppo' ||
+    'realme' ||
+    'oneplus' => '${start}Allow background activity, and turn on Auto launch.',
+    'vivo' ||
+    'iqoo' => '${start}Allow high background power use, and turn on Autostart.',
+    'huawei' || 'honor' =>
+      '${start}Under App launch, manage PlantCare by hand and allow all '
+          'three.',
+    _ => '${start}Choose Unrestricted, and send another test.',
+  };
+}
+
 /// "Thursday 31 December".
 String longDay(CalendarDay day) => DateFormat('EEEE d MMMM').format(_date(day));
 

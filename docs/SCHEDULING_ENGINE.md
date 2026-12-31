@@ -202,7 +202,7 @@ Today's round is always worked out from the state **this morning**. Answers only
 
 `replay` turns the history into the state and the learned rhythm. Nothing learned is stored, so correcting an old entry also corrects what was learned from it.
 
-Beyond 8 days, the calendar shows an estimate, drawn lighter and labelled as such.
+Beyond 8 days, the calendar shows an estimate, drawn lighter and called "likely". `outlook` makes it by planning on, as if every round were done in time.
 
 ## Tests before release
 

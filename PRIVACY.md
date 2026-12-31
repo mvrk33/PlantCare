@@ -18,6 +18,8 @@ It then asks GitHub for the list of versions, at most once a day, and downloads 
 
 | Permission | For |
 |---|---|
+| Notifications | The daily reminder, if you want one. It is planned and shown by your phone, without the internet |
+| Start with the phone | Planning the reminder again after a restart |
 | Internet | Updates, as above |
 | Install apps | Updates of PlantCare itself. You allow this in the settings of your phone, and Android asks again each time |
 

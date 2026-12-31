@@ -25,6 +25,12 @@ void main() {
     expect(shortWeekday(1), 'Mon');
   });
 
+  test('there is help for every phone', () {
+    for (final maker in ['samsung', 'Xiaomi', 'OnePlus', 'vivo', 'HONOR', '']) {
+      expect(helpFor(maker), contains('Battery'));
+    }
+  });
+
   test('rules', () {
     expect(ruleWords(WeekdayRule({4, 1})), 'Every Monday and Thursday');
     expect(

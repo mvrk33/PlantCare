@@ -115,7 +115,13 @@ class _BodyState extends State<_Body> {
                             ],
                           ),
                         ),
-                      const SectionTitle('This week'),
+                      SectionTitle(
+                        'This week',
+                        trailing: TextButton(
+                          onPressed: () => context.push('/calendar'),
+                          child: const Text('Calendar'),
+                        ),
+                      ),
                       WeekStrip(view),
                       if (daily.isNotEmpty)
                         _Room(title: 'Every day', care: daily, view: view),
