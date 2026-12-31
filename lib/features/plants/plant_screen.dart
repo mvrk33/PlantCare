@@ -508,13 +508,14 @@ class _PlantHero extends StatelessWidget {
 }
 
 /// The most important things about this kind of plant. The rest is a tap away.
-class _AboutSpecies extends StatelessWidget {
+class _AboutSpecies extends ConsumerWidget {
   const _AboutSpecies(this.species);
 
   final Species species;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final names = ref.watch(plantNamesProvider).value ?? const PlantNames();
     final c = PlantColours.of(context);
     final text = Theme.of(context).textTheme;
     Widget row(IconData icon, String words, {Color? colour}) => Padding(
@@ -538,7 +539,10 @@ class _AboutSpecies extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text('About ${species.name}', style: text.titleMedium),
+                child: Text(
+                  'About ${names.of(species)}',
+                  style: text.titleMedium,
+                ),
               ),
               Icon(Icons.chevron_right, color: c.quietText),
             ],

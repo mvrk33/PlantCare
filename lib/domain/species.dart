@@ -284,6 +284,35 @@ final class Species {
       localNames[language]?.firstOrNull;
 }
 
+/// Which name of a plant comes first.
+final class PlantNames {
+  const PlantNames({
+    this.language,
+    this.isInScript = false,
+    this.isAsked = true,
+  });
+
+  /// Null for English.
+  final NameLanguage? language;
+
+  /// In the letters of [language], and not in English ones.
+  final bool isInScript;
+
+  /// Whether the user has chosen, so that nobody is asked twice.
+  final bool isAsked;
+
+  String? _own(Species one) {
+    final name = one.nameIn(language);
+    return isInScript ? name?.script : name?.latin;
+  }
+
+  String of(Species one) => _own(one) ?? one.name;
+
+  /// The other names, for below.
+  String others(Species one) =>
+      {if (_own(one) != null) one.name, one.scientificName}.join(' · ');
+}
+
 /// All kinds of plants that the app knows.
 final class SpeciesLibrary {
   SpeciesLibrary(List<Species> species)

@@ -311,6 +311,99 @@ class Pill extends StatelessWidget {
   }
 }
 
+typedef Choice = ({
+  String text,
+  String? tooltip,
+  IconData? icon,
+  bool isChosen,
+  VoidCallback onTap,
+});
+
+/// A few short answers of the same width, in one row.
+class ChoiceRow extends StatelessWidget {
+  const ChoiceRow(this.choices, {super.key});
+
+  final List<Choice> choices;
+
+  @override
+  Widget build(BuildContext context) {
+    // Large words need rows of their own.
+    if (textScaleOf(context) > 1.2) {
+      return Wrap(
+        spacing: 8,
+        children: [
+          for (final one in choices)
+            Pill(
+              text: one.text,
+              tooltip: one.tooltip,
+              icon: one.icon,
+              isChosen: one.isChosen,
+              onTap: one.onTap,
+            ),
+        ],
+      );
+    }
+    final c = PlantColours.of(context);
+    final corners = BorderRadius.circular(14);
+    return Row(
+      children: [
+        for (final (index, one) in choices.indexed) ...[
+          if (index > 0) const SizedBox(width: 6),
+          Expanded(
+            child: Semantics(
+              button: true,
+              selected: one.isChosen,
+              label: one.tooltip,
+              excludeSemantics: one.tooltip != null,
+              onTap: one.tooltip == null ? null : one.onTap,
+              child: Material(
+                color: one.isChosen ? c.leaf : c.soft,
+                borderRadius: corners,
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: one.onTap,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 4,
+                        vertical: 6,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (one.icon != null)
+                            Icon(
+                              one.icon,
+                              size: 20,
+                              color: one.isChosen ? c.onLeaf : c.quietText,
+                            ),
+                          Text(
+                            one.text,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall!
+                                .copyWith(
+                                  color: one.isChosen ? c.onLeaf : c.text,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 /// The dashed place where something new goes.
 class NewCard extends StatelessWidget {
   const NewCard({required this.text, required this.onTap, super.key});

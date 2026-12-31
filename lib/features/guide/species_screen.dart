@@ -18,7 +18,7 @@ class SpeciesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final one = ref.watch(speciesProvider).value?.byId(id);
-    final language = ref.watch(nameLanguageProvider).value;
+    final shown = ref.watch(plantNamesProvider).value ?? const PlantNames();
     if (one == null) {
       return const Scaffold(
         body: SafeArea(
@@ -26,7 +26,6 @@ class SpeciesScreen extends ConsumerWidget {
         ),
       );
     }
-    final local = one.nameIn(language);
     final text = Theme.of(context).textTheme;
     final c = PlantColours.of(context);
     Widget card(String title, List<(String, String?)> facts) {
@@ -62,8 +61,8 @@ class SpeciesScreen extends ConsumerWidget {
           children: [
             const TopRow(),
             if (one.photo case final photo?)
-              _Photo(photo: photo, name: one.name),
-            _Hero(species: one, local: local),
+              _Photo(photo: photo, name: shown.of(one)),
+            _Hero(species: one, names: shown),
             if (!one.isReviewed)
               SoftCard(
                 child: Row(
@@ -320,7 +319,7 @@ class _Photo extends StatelessWidget {
     ),
     clipBehavior: Clip.antiAlias,
     child: AspectRatio(
-      aspectRatio: 4 / 3,
+      aspectRatio: 16 / 10,
       child: Image.asset(
         photo.asset,
         fit: BoxFit.cover,
@@ -331,10 +330,10 @@ class _Photo extends StatelessWidget {
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({required this.species, required this.local});
+  const _Hero({required this.species, required this.names});
 
   final Species species;
-  final LocalName? local;
+  final PlantNames names;
 
   @override
   Widget build(BuildContext context) {
@@ -356,7 +355,7 @@ class _Hero extends StatelessWidget {
       child: CustomPaint(
         painter: GardenPainter(c.hero, c.heroLow),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: [
               Expanded(
@@ -366,22 +365,14 @@ class _Hero extends StatelessWidget {
                     Semantics(
                       header: true,
                       child: Text(
-                        species.name,
-                        style: white(26, FontWeight.w700),
+                        names.of(species),
+                        style: white(22, FontWeight.w700),
                       ),
                     ),
-                    if (local != null)
-                      Text(
-                        '${local!.script}  ${local!.latin}',
-                        style: white(17, FontWeight.w600),
-                      ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 4),
                     Text(
-                      species.scientificName,
-                      style: white(
-                        14.5,
-                        FontWeight.w400,
-                      ).copyWith(fontStyle: FontStyle.italic),
+                      names.others(species),
+                      style: white(14, FontWeight.w400),
                     ),
                   ],
                 ),

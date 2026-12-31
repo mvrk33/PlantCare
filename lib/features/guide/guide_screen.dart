@@ -5,7 +5,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/garden.dart';
 import '../../domain/species.dart';
 import '../../state/species.dart';
-import '../../ui/language_menu.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -63,13 +62,17 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
   @override
   Widget build(BuildContext context) {
     final library = ref.watch(speciesProvider);
-    final language = ref.watch(nameLanguageProvider).value;
+    final names = ref.watch(plantNamesProvider).value ?? const PlantNames();
     final filter = _filter;
     final found = [
       for (final one
           in library.value?.search(_search.text) ?? const <Species>[])
         if (filter == null || filter.fits(one)) one,
     ];
+    // The search has put the best first.
+    if (_search.text.trim().isEmpty) {
+      found.sort((a, b) => names.of(a).compareTo(names.of(b)));
+    }
     return Scaffold(
       body: SafeArea(
         bottom: false,
@@ -79,7 +82,7 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
           ),
           itemCount: found.length + 2,
           itemBuilder: (context, index) {
-            if (index == 0) return _head(library, language);
+            if (index == 0) return _head(library);
             if (index == found.length + 1) {
               return library.isLoading
                   ? const SizedBox()
@@ -93,82 +96,72 @@ class _GuideScreenState extends ConsumerState<GuideScreen> {
                     )
                   : const SizedBox();
             }
-            return _SpeciesRow(species: found[index - 1], language: language);
+            return _SpeciesRow(species: found[index - 1], names: names);
           },
         ),
       ),
     );
   }
 
-  Widget _head(AsyncValue<SpeciesLibrary> library, NameLanguage? language) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          TopRow(
-            title: 'Plant guide',
-            actions: [
-              LanguageMenu(
-                language: language,
-                onChosen: ref.read(nameLanguageProvider.notifier).choose,
-              ),
-            ],
-          ),
-          if (library.hasError)
-            const SoftCard(child: Text('The guide could not be opened.')),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: TextField(
-              controller: _search,
-              autocorrect: false,
-              decoration: InputDecoration(
-                filled: true,
-                fillColor: PlantColours.of(context).card,
-                prefixIcon: const Icon(Icons.search),
-                hintText: 'Tulsi, துளசி, holy basil …',
-                suffixIcon: _search.text.isEmpty
-                    ? null
-                    : IconButton(
-                        tooltip: 'Clear',
-                        icon: const Icon(Icons.close),
-                        onPressed: () => setState(_search.clear),
-                      ),
-              ),
-              onChanged: (_) => setState(() {}),
-            ),
-          ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-            child: Row(
-              children: [
-                for (final filter in _Filter.values)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: Pill(
-                      text: filter.title,
-                      isChosen: _filter == filter,
-                      onTap: () => setState(
-                        () => _filter = _filter == filter ? null : filter,
-                      ),
-                    ),
+  Widget _head(AsyncValue<SpeciesLibrary> library) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      const TopRow(title: 'Plant guide'),
+      if (library.hasError)
+        const SoftCard(child: Text('The guide could not be opened.')),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        child: TextField(
+          controller: _search,
+          autocorrect: false,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: PlantColours.of(context).card,
+            prefixIcon: const Icon(Icons.search),
+            hintText: 'Tulsi, துளசி, holy basil …',
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: 'Clear',
+                    icon: const Icon(Icons.close),
+                    onPressed: () => setState(_search.clear),
                   ),
-              ],
-            ),
           ),
-        ],
-      );
+          onChanged: (_) => setState(() {}),
+        ),
+      ),
+      SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Row(
+          children: [
+            for (final filter in _Filter.values)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Pill(
+                  text: filter.title,
+                  isChosen: _filter == filter,
+                  onTap: () => setState(
+                    () => _filter = _filter == filter ? null : filter,
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ],
+  );
 }
 
 class _SpeciesRow extends StatelessWidget {
-  const _SpeciesRow({required this.species, required this.language});
+  const _SpeciesRow({required this.species, required this.names});
 
   final Species species;
-  final NameLanguage? language;
+  final PlantNames names;
 
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
-    final local = species.nameIn(language);
     return SoftCard(
       padding: const EdgeInsets.all(10),
       onTap: () => context.push('/guide/${species.id}'),
@@ -185,12 +178,8 @@ class _SpeciesRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(species.name, style: text.titleSmall),
-                if (local != null) Text('${local.script}  ${local.latin}'),
-                Text(
-                  species.scientificName,
-                  style: text.bodySmall!.copyWith(fontStyle: FontStyle.italic),
-                ),
+                Text(names.of(species), style: text.titleSmall),
+                Text(names.others(species), style: text.bodySmall),
               ],
             ),
           ),

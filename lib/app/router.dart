@@ -10,6 +10,7 @@ import '../features/plants/plant_form.dart';
 import '../features/plants/plant_screen.dart';
 import '../features/plants/plants_screen.dart';
 import '../features/reminders/reminders_screen.dart';
+import '../features/settings/names_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/spaces/spaces_screen.dart';
 import '../features/today/today_screen.dart';
@@ -56,6 +57,7 @@ GoRouter createRouter() => GoRouter(
       builder: (_, state) =>
           PlantForm(speciesId: state.uri.queryParameters['species']),
     ),
+    GoRoute(path: '/names', builder: (_, _) => const NamesScreen()),
     GoRoute(path: '/guide', builder: (_, _) => const GuideScreen()),
     GoRoute(
       path: '/guide/:id',

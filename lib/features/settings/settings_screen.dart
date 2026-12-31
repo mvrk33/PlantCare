@@ -5,12 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/about.dart';
 import '../../domain/calendar_day.dart';
 import '../../domain/care_planner.dart';
+import '../../domain/species.dart';
 import '../../state/backup.dart';
 import '../../state/providers.dart';
 import '../../state/reminders.dart';
 import '../../state/species.dart';
 import '../../state/updates.dart';
-import '../../ui/language_menu.dart';
 import '../../ui/parts.dart';
 import '../../ui/theme.dart';
 import '../../ui/words.dart';
@@ -184,7 +184,9 @@ class _NamesCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final text = Theme.of(context).textTheme;
+    final names = ref.watch(plantNamesProvider).value;
     return SoftCard(
+      onTap: () => context.push('/names'),
       child: Row(
         children: [
           Expanded(
@@ -192,17 +194,17 @@ class _NamesCard extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text('Plant names', style: text.titleSmall),
-                Text('Beside the English ones', style: text.bodySmall),
+                Text(switch (names) {
+                  PlantNames(language: final language?, isInScript: true) =>
+                    '${language.title}, in its own letters',
+                  PlantNames(language: final language?) =>
+                    '${language.title}, in English letters',
+                  _ => 'English only',
+                }, style: text.bodySmall),
               ],
             ),
           ),
-          const SizedBox(width: 8),
-          Flexible(
-            child: LanguageMenu(
-              language: ref.watch(nameLanguageProvider).value,
-              onChosen: ref.read(nameLanguageProvider.notifier).choose,
-            ),
-          ),
+          Icon(Icons.chevron_right, color: PlantColours.of(context).quietText),
         ],
       ),
     );

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.2
+
+- The app asks once which language you name plants in. It can be changed in the settings, and no longer takes room elsewhere
+- Names in that language come first everywhere, in English letters or its own. The English and the Latin name stand below
+- Adding a plant shows what it needs at a glance: water, light, good places, size, dangers and a tip
+- While you type, the found plants have the page for themselves, beginning with those often grown at home
+- No space yet? Pick balcony, terrace, garden or indoors, and it is made with the plant
+
 ## 0.5.1
 
 - Smaller words, buttons and cards, so that more fits on the screen

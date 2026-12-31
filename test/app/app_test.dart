@@ -57,7 +57,9 @@ void main() {
     WidgetTester tester, {
     bool isTall = true,
     bool isAskedAlready = true,
+    bool isFirst = false,
   }) async {
+    if (!isFirst) await DeviceMemory(db).write('nameLanguage', 'none');
     addTearDown(db.close);
     if (isAskedAlready) {
       await DeviceMemory(db).write('reminders', {'on': false});
@@ -154,7 +156,7 @@ void main() {
     await start(tester);
     await tap(tester, find.text('Add a plant'));
     await tester.enterText(find.byType(TextField).first, 'Money plant');
-    await tap(tester, find.text('In water'));
+    await tap(tester, find.text('Water'));
     expect(find.text('When to water'), findsNothing);
     await tap(tester, find.text('Save'));
     expect(find.text('Still moist'), findsNothing);
@@ -171,7 +173,7 @@ void main() {
     await tester.enterText(find.byType(TextField).first, 'aloe');
     await settle(tester);
     await tap(tester, find.textContaining('Aloe vera'));
-    expect(find.textContaining('Its care is filled in'), findsOneWidget);
+    expect(find.text('What it needs'), findsOneWidget);
     await tap(tester, find.text('Save'));
     final plant = (await store.readGarden()).plants.single;
     expect(plant.scientificName, 'Aloe vera');
@@ -185,20 +187,24 @@ void main() {
     expect(find.textContaining('upsets the stomach'), findsOneWidget);
   });
 
-  testWidgets('a known plant gets advice, its photo and the own language', (
-    tester,
-  ) async {
-    await start(tester);
+  testWidgets('asks once for the language, and then uses it', (tester) async {
+    await start(tester, isFirst: true);
+    expect(find.text('What do you call your plants?'), findsOneWidget);
+    await tap(tester, find.textContaining('Telugu'));
+    expect(find.text('Tulasi'), findsOneWidget);
+    await tap(tester, find.text('Continue'));
     await tap(tester, find.text('Add a plant'));
+    // The names have the page for themselves while the keyboard is open.
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    await settle(tester);
+    expect(find.text('Often grown at home'), findsOneWidget);
+    expect(find.text('When to water'), findsNothing);
     await tester.enterText(find.byType(TextField).first, 'Tul');
     await settle(tester);
-    // Nobody is taken for a speaker of Hindi.
-    expect(find.textContaining('तुलसी'), findsNothing);
-    await tap(tester, find.text('Language'));
-    await tap(tester, find.textContaining('Telugu'));
-    expect(find.textContaining('తులసి'), findsOneWidget);
-    await tap(tester, find.textContaining('Ocimum tenuiflorum'));
-    expect(find.text('Tulasi'), findsOneWidget);
+    expect(find.text('Holy basil · Ocimum tenuiflorum'), findsOneWidget);
+    await tap(tester, find.text('Tulasi'));
+    tester.view.viewInsets = FakeViewPadding.zero;
+    await settle(tester);
     expect(tester.testTextInput.isVisible, isFalse);
     expect(
       find.byWidgetPredicate(
@@ -207,17 +213,29 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('About every 4 days'), findsOneWidget);
-    expect(find.text('When the soil is dry'), findsNothing);
-    await tap(tester, find.text('Change'));
+    expect(find.text('When to water'), findsNothing);
+    await tap(tester, find.text('Change watering'));
     await tap(tester, find.text('Every few days'));
+    // Made together with the plant.
+    await tap(tester, find.text('Balcony'));
+    expect((await store.readGarden()).spaces, isEmpty);
     await tap(tester, find.text('Save'));
-    final plant = (await store.readGarden()).plants.single;
-    expect((plant.rules[CareKind.water]!.rule as IntervalRule).ideal, 4);
-    // It is kept, and can be changed in the settings.
+    final garden = await store.readGarden();
+    expect(garden.plants.single.name, 'Tulasi');
+    expect(garden.plants.single.spaceId, garden.spaces.single.id);
+    final rule = garden.plants.single.rules[CareKind.water]!.rule;
+    expect((rule as IntervalRule).ideal, 4);
     await tap(tester, find.text('Settings'));
+    expect(find.text('Telugu, in English letters'), findsOneWidget);
+    await tap(tester, find.text('Plant names'));
     await tap(tester, find.text('తెలుగు'));
-    await tap(tester, find.text('English only'));
-    expect(find.text('Language'), findsOneWidget);
+    await tap(tester, find.text('Save'));
+    expect(find.text('Telugu, in its own letters'), findsOneWidget);
+    await tap(tester, find.text('Plants'));
+    await tap(tester, find.byTooltip('Plant guide'));
+    await tester.enterText(find.byType(TextField), 'tulsi');
+    await settle(tester);
+    expect(find.text('తులసి'), findsOneWidget);
   });
 
   testWidgets('own words in a name are kept', (tester) async {
@@ -578,6 +596,8 @@ void main() {
         '/guide/ocimum-tenuiflorum',
         '/guide/adenium-obesum',
         '/reminders',
+        '/names',
+        '/plant/new?species=ocimum-tenuiflorum',
       ]) {
         router.go(path);
         await settle(tester);

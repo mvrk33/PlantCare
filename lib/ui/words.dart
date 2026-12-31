@@ -220,6 +220,14 @@ extension GrowsInWords on GrowsIn {
     GrowsIn.water => 'In water',
   };
 
+  /// Where four stand in a row.
+  String get shortTitle => switch (this) {
+    GrowsIn.pot => 'Pot',
+    GrowsIn.hanging => 'Hanging',
+    GrowsIn.ground => 'Ground',
+    GrowsIn.water => 'Water',
+  };
+
   /// After "It grows".
   String get formTitle => switch (this) {
     GrowsIn.pot => 'In a pot',
