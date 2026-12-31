@@ -294,6 +294,27 @@ class _YourData extends ConsumerWidget {
     final isSynced = ref.watch(cloudEnabledProvider).value ?? false;
 
     Future<void> export() async {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: const Text('Export without a password?'),
+          content: const Text(
+            'Anyone with this file can read your notes and see your photos. '
+            'PlantCare cannot restore an export. For a private copy you can restore, choose Make a backup instead.',
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Export anyway'),
+            ),
+          ],
+        ),
+      );
+      if (confirmed != true || !context.mounted) return;
       final messenger = ScaffoldMessenger.of(context);
       var isSaved = false;
       final isDone = await tryTo(messenger, () async {

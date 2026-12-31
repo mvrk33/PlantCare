@@ -145,12 +145,12 @@ class _BodyState extends State<_Body> {
                       EmptyPage(
                         picture: 'seedling',
                         title: 'Add your first plant',
-                        text: 'A name is enough. Your plan appears here.',
+                        text: 'Start with a name. We’ll help you decide when to water.',
                         action: Column(
                           children: [
                             FilledButton.icon(
                               onPressed: () => context.push('/plant/new'),
-                              icon: const Icon(Icons.add),
+                              icon: const Icon(Icons.local_florist_outlined),
                               label: const Text('Add a plant'),
                             ),
                             const SizedBox(height: 8),

@@ -254,7 +254,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
   Future<void> _signOut(User user) => _run(() async {
     final confirmed = await _confirm(
       'Sign out?',
-      'The garden stays on this phone. Any changes you make here will wait until you turn on sync again.',
+      'Sync stops. Your plants, notes and photos stay on this phone and can still be viewed here.',
       'Sign out',
     );
     if (confirmed && mounted) await _controller.signOut(user);

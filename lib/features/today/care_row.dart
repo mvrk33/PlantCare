@@ -264,7 +264,7 @@ class _CareRowState extends ConsumerState<CareRow> {
               ),
         child: Text(
           isCheck
-              ? 'Dry, watered'
+              ? 'I watered it'
               : plant.growsIn == GrowsIn.water
               ? 'Fresh water given'
               : 'Watered',

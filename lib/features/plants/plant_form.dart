@@ -340,7 +340,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                           textCapitalization: TextCapitalization.sentences,
                           decoration: const InputDecoration(
                             labelText: 'Name',
-                            hintText: 'Tulsi',
+                            hintText: 'e.g. Tulsi, Rose',
                           ),
                         ),
                       ),
@@ -421,61 +421,72 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    _Pair(
-                      PickBox<String>(
-                        icon: Icons.place_outlined,
-                        title: 'Place',
-                        value:
-                            _newSpace?.$1 ??
-                            garden.space(_spaceId)?.name ??
-                            'Choose',
-                        items: [
-                          for (final space in garden.spaces)
-                            (space.id, space.name),
-                          for (final (index, (name, _)) in offers.indexed)
-                            ('+$index', name),
-                          ('new', 'New space …'),
-                          if (_spaceId != null || _newSpace != null)
-                            ('none', 'Not said'),
-                        ],
-                        onSelected: (choice) {
-                          if (choice == 'new') {
-                            _addSpace();
-                            return;
-                          }
-                          setState(() {
-                            _newSpace = choice.startsWith('+')
-                                ? offers[int.parse(choice.substring(1))]
-                                : null;
-                            _spaceId = garden.space(choice)?.id;
-                          });
-                        },
-                      ),
-                      PickBox<String>(
-                        icon: Icons.calendar_today_outlined,
-                        title: 'With you since',
-                        value: _acquiredOn == null
-                            ? 'Choose'
-                            : dayWords(_acquiredOn!, today),
-                        items: [
-                          ('today', 'Today'),
-                          ('day', 'Pick a day …'),
-                          if (_acquiredOn != null) ('none', 'Not said'),
-                        ],
-                        onSelected: (choice) async {
-                          final day = switch (choice) {
-                            'today' => today,
-                            'none' => null,
-                            _ =>
-                              await _pickDay(
-                                    'Since when do you have it?',
-                                    _acquiredOn,
-                                  ) ??
-                                  _acquiredOn,
-                          };
-                          if (mounted) setState(() => _acquiredOn = day);
-                        },
-                      ),
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      initiallyExpanded:
+                          !isNew ||
+                          _spaceId != null ||
+                          _newSpace != null ||
+                          _acquiredOn != null,
+                      title: const Text('Place and date (optional)'),
+                      children: [
+                        _Pair(
+                          PickBox<String>(
+                            icon: Icons.place_outlined,
+                            title: 'Place',
+                            value:
+                                _newSpace?.$1 ??
+                                garden.space(_spaceId)?.name ??
+                                'Choose',
+                            items: [
+                              for (final space in garden.spaces)
+                                (space.id, space.name),
+                              for (final (index, (name, _)) in offers.indexed)
+                                ('+$index', name),
+                              ('new', 'New space …'),
+                              if (_spaceId != null || _newSpace != null)
+                                ('none', 'Not said'),
+                            ],
+                            onSelected: (choice) {
+                              if (choice == 'new') {
+                                _addSpace();
+                                return;
+                              }
+                              setState(() {
+                                _newSpace = choice.startsWith('+')
+                                    ? offers[int.parse(choice.substring(1))]
+                                    : null;
+                                _spaceId = garden.space(choice)?.id;
+                              });
+                            },
+                          ),
+                          PickBox<String>(
+                            icon: Icons.calendar_today_outlined,
+                            title: 'Date acquired',
+                            value: _acquiredOn == null
+                                ? 'Choose'
+                                : dayWords(_acquiredOn!, today),
+                            items: [
+                              ('today', 'Today'),
+                              ('day', 'Pick a day …'),
+                              if (_acquiredOn != null) ('none', 'Not said'),
+                            ],
+                            onSelected: (choice) async {
+                              final day = switch (choice) {
+                                'today' => today,
+                                'none' => null,
+                                _ =>
+                                  await _pickDay(
+                                        'Since when do you have it?',
+                                        _acquiredOn,
+                                      ) ??
+                                      _acquiredOn,
+                              };
+                              if (mounted) setState(() => _acquiredOn = day);
+                            },
+                          ),
+                        ),
+                      ],
                     ),
                     const _Question('It grows in'),
                     ChoiceRow([
@@ -562,7 +573,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                                           .titleMedium,
                                     ),
                                     Text(
-                                      'Fertiliser, notes, scientific name',
+                                      'Optional: fertiliser, notes, scientific name',
                                       style: Theme.of(context)
                                           .textTheme
                                           .bodySmall,
@@ -713,11 +724,11 @@ class _PlantFormState extends ConsumerState<PlantForm> {
           if (isAdvised)
             (
               icon: Icons.water_drop_outlined,
-              name: 'Water',
+              name: 'Check the soil',
               value: 'About every ${days == 1 ? 'day' : '$days days'}',
             ),
-          waterFactOf(one),
-          ...factsOf(one),
+          if (one.light case final light?)
+            (icon: Icons.wb_sunny_outlined, name: 'Light', value: light.title),
         ]),
         if (isAdvised)
           CareNote(
@@ -727,6 +738,17 @@ class _PlantFormState extends ConsumerState<PlantForm> {
             colour: PlantColours.of(context).water,
           ),
         ...notesOf(context, one, today),
+        ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          title: const Text('More care details'),
+          children: [
+            FactGrid([waterFactOf(one), ...factsOf(one, includeLight: false)]),
+            const CareNote(
+              Icons.info_outline,
+              'TDS measures dissolved minerals in water. You can skip this if you do not know it.',
+            ),
+          ],
+        ),
       ],
     );
   }

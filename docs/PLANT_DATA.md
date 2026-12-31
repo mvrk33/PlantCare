@@ -1,5 +1,7 @@
 # Plant data
 
+The catalogue and photos ship in the APK so search and care work offline from first launch. In 0.7.2 the 179 WebP photos were resized and recompressed (448 px target long edge, quality 72, keeping the smaller file). Use original sources rather than repeatedly recompressing these copies for future changes.
+
 An addition to the requested documents, because plant data turned out to be the largest non-technical risk.
 
 **No openly licensed, good-quality database of houseplant care was found.** Names are free. Care advice has to be written by us, with a source for each fact.

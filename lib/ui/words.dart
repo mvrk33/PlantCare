@@ -102,7 +102,8 @@ String reasonWords(PlannedCare care, CareRule rule, CalendarDay today) {
       : '';
   return switch (care.reason) {
     PlanReason.daily => 'Every day.',
-    PlanReason.firstTime => rule is CheckRule ? 'First check.' : 'First time.',
+    PlanReason.firstTime =>
+      rule is CheckRule ? 'Check the soil today' : 'First time.',
     PlanReason.fixedDay => '${ruleWords(rule)}.',
     PlanReason.usualDay => '${ruleWords(rule)}.$wait',
     PlanReason.early =>

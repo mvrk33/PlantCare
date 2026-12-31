@@ -61,6 +61,13 @@ class UpdatesScreen extends ConsumerWidget {
                     style: text.bodySmall,
                   ),
                   const SizedBox(height: 12),
+                  if (isIdle)
+                    const Padding(
+                      padding: EdgeInsets.only(bottom: 12),
+                      child: Text(
+                        'PlantCare updates come from GitHub. Android may ask you to allow installs from this source. You still approve each update.',
+                      ),
+                    ),
                   switch (view.phase) {
                     UpdatePhase.downloading => Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,

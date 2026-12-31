@@ -170,7 +170,7 @@ ThemeData plantTheme(Brightness brightness) {
       titleSmall: style(14.5, FontWeight.w600),
       bodyLarge: style(15, FontWeight.w400),
       bodyMedium: style(14, FontWeight.w400, height: 1.4),
-      bodySmall: style(12.5, FontWeight.w400).copyWith(color: c.quietText),
+      bodySmall: style(14, FontWeight.w400).copyWith(color: c.quietText),
       labelLarge: buttonText,
     ),
     filledButtonTheme: FilledButtonThemeData(

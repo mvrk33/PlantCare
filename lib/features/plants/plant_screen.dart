@@ -350,7 +350,7 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
           CareNote(
             Icons.opacity_outlined,
             waterAdvice(species.waterNeeds, ref.watch(homeWaterProvider).value),
-            title: 'Kind of water:',
+            title: 'Water quality:',
             colour: c.water,
           ),
         const SizedBox(height: 12),

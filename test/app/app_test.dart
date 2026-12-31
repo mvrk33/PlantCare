@@ -155,7 +155,7 @@ void main() {
     await tap(tester, find.text('Save'));
     expect(find.text('plant to look after'), findsOneWidget);
     expect(find.text('Tulsi'), findsWidgets);
-    expect(find.text('First check.'), findsOneWidget);
+    expect(find.text('Check the soil today'), findsOneWidget);
   });
 
   testWidgets('a plant in water is asked for fresh water, not for its soil', (
@@ -182,6 +182,10 @@ void main() {
     await settle(tester);
     await tap(tester, find.textContaining('Aloe vera'));
     expect(find.text('What it needs'), findsOneWidget);
+    expect(find.text('Water quality'), findsNothing);
+    expect(find.textContaining('upsets the stomach'), findsOneWidget);
+    await tap(tester, find.text('More care details'));
+    expect(find.text('Water quality'), findsOneWidget);
     await tap(tester, find.text('Save'));
     final plant = (await store.readGarden()).plants.single;
     expect(plant.scientificName, 'Aloe vera');
@@ -293,9 +297,11 @@ void main() {
       await tap(tester, find.text('Change watering'));
       await tap(tester, find.text('Every few days'));
       // Made together with the plant.
+      expect(find.text('Place'), findsNothing);
+      await tap(tester, find.text('Place and date (optional)'));
       await tap(tester, find.text('Place'));
       await tap(tester, find.text('Balcony'));
-      await tap(tester, find.text('With you since'));
+      await tap(tester, find.text('Date acquired'));
       await tap(tester, find.text('Today').last);
       // It opens and folds.
       expect(find.text('Notes'), findsNothing);
@@ -376,14 +382,14 @@ void main() {
     final b = await add('Basil', wateredAgo: 4, isFed: true);
     await start(tester);
     expect(find.text('plants to look after'), findsOneWidget);
-    await tap(tester, find.text('Dry, watered'));
+    await tap(tester, find.text('I watered it'));
     expect((await history(a)).map((entry) => entry.care), [
       CareKind.water,
       CareKind.water,
       CareKind.feed,
     ]);
     await tap(tester, find.byType(CheckboxListTile));
-    await tap(tester, find.text('Dry, watered'));
+    await tap(tester, find.text('I watered it'));
     expect(
       (await history(b)).map((entry) => entry.care),
       everyElement(CareKind.water),
@@ -539,6 +545,19 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('a private export can be cancelled before saving', (
+    tester,
+  ) async {
+    await add('Fern');
+    await start(tester);
+    await tap(tester, find.text('Settings'));
+    await tap(tester, find.text('Export'));
+    expect(find.textContaining('Anyone with this file'), findsOneWidget);
+    await tap(tester, find.text('Cancel'));
+    expect(find.text('Export anyway'), findsNothing);
+    expect(find.text('The export is saved'), findsNothing);
+  });
 
   testWidgets('a backup is made, and brings everything back', (tester) async {
     await add('Fern', wateredAgo: 1);

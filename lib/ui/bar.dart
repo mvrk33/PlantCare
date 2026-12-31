@@ -1,9 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'pictures.dart';
 import 'theme.dart';
 
-typedef BarItem = ({String picture, String label});
+typedef BarItem = ({IconData icon, String label});
 
 /// Floats above the page, with a plus in the middle.
 class PlantBar extends StatelessWidget {
@@ -39,7 +38,11 @@ class PlantBar extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Picture(items[index].picture, size: 28),
+                  Icon(
+                    items[index].icon,
+                    size: 26,
+                    color: index == chosen ? c.leaf : c.quietText,
+                  ),
                   const SizedBox(height: 3),
                   Text(
                     items[index].label,

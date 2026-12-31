@@ -52,7 +52,7 @@ class TodayHero extends StatelessWidget {
                     header: true,
                     child: Text('Today', style: white(26, FontWeight.w700)),
                   ),
-                  const SizedBox(height: 10),
+                  SizedBox(height: words.number == null ? 10 : 4),
                   MergeSemantics(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -63,7 +63,7 @@ class TodayHero extends StatelessWidget {
                             child: Text(
                               '${words.number}',
                               style: white(
-                                92,
+                                60,
                                 FontWeight.w700,
                               ).copyWith(height: 1.05, letterSpacing: -2),
                             ),
@@ -84,7 +84,7 @@ class TodayHero extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: words.number == null ? 48 : 30),
+                  SizedBox(height: words.number == null ? 32 : 12),
                   Text(longDay(view.today), style: white(20, FontWeight.w700)),
                   if (words.next != null)
                     Text(words.next!, style: white(15, FontWeight.w400)),
@@ -167,7 +167,7 @@ class _Scene extends StatelessWidget {
     builder: (_, box) {
       final h = box.maxHeight;
       final w = box.maxWidth;
-      final pot = (w * 0.36).clamp(96.0, 170.0);
+      final pot = (w * 0.36).clamp(96.0, 170.0).clamp(0.0, h * 0.42);
       Widget at(
         String name,
         double size, {

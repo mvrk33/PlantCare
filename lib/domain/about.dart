@@ -1,4 +1,4 @@
 /// The same as in pubspec.yaml, which a test makes sure of.
-const appVersion = '0.7.1';
+const appVersion = '0.7.2';
 
 const sourceUrl = 'https://github.com/mvrk33/PlantCare';

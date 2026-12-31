@@ -111,13 +111,17 @@ class CareNote extends StatelessWidget {
 /// Which water it takes.
 CareFact waterFactOf(Species one) => (
   icon: Icons.opacity_outlined,
-  name: 'Kind of water',
+  name: 'Water quality',
   value: waterNeedWords(one.waterNeeds),
 );
 
 /// What this kind of plant likes, without water.
-List<CareFact> factsOf(Species one, {bool isWithFeed = true}) => [
-  if (one.light case final light?)
+List<CareFact> factsOf(
+  Species one, {
+  bool isWithFeed = true,
+  bool includeLight = true,
+}) => [
+  if (one.light case final light? when includeLight)
     (icon: Icons.wb_sunny_outlined, name: 'Light', value: light.title),
   if (one.places.isNotEmpty)
     (

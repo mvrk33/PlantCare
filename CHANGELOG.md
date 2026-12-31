@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.2
+
+- Smaller offline plant photos. All 179 photos and care information remain available without a download.
+- See soil checks and light first when adding a plant. Expand extra care facts and optional location and date fields when needed.
+- A more compact Today summary, clearer care actions, consistent navigation icons and larger supporting text.
+- Confirm before exporting unencrypted data. Updates explain why Android asks for installation permission.
+
 ## 0.7.1
 
 - From the welcome screen, open the garden without an account, sign in directly with Google or email, or pick an encrypted backup file.

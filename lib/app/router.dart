@@ -40,10 +40,10 @@ GoRouter createRouter() => GoRouter(
           body: shell,
           bottomNavigationBar: PlantBar(
             items: const [
-              (picture: 'droplet', label: 'Today'),
-              (picture: 'potted_plant', label: 'Plants'),
-              (picture: 'house', label: 'Spaces'),
-              (picture: 'gear', label: 'Settings'),
+              (icon: Icons.water_drop_outlined, label: 'Today'),
+              (icon: Icons.local_florist_outlined, label: 'Plants'),
+              (icon: Icons.home_outlined, label: 'Spaces'),
+              (icon: Icons.settings_outlined, label: 'Settings'),
             ],
             chosen: shell.currentIndex,
             onChosen: (index) => shell.goBranch(

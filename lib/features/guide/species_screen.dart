@@ -108,7 +108,7 @@ class SpeciesScreen extends ConsumerWidget {
             card('Water', [
               ('Water again', one.dryness.title),
               (
-                'Kind of water',
+                'Water quality',
                 waterAdvice(one.waterNeeds, ref.watch(homeWaterProvider).value),
               ),
               ('Tip', one.waterNote),
