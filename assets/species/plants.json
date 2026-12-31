@@ -1014,6 +1014,7 @@
    "monsoonCare": "Shelter the pot from persistent rain and keep drainage holes clear.",
    "soil": "A sandy, well-drained mix; loam with sand is suitable.",
    "feeding": {
+    "everyWeeks": 4,
     "note": "RHS recommends monthly balanced liquid feed during active growth under glass; an India-specific pot schedule was not verified."
    },
    "pruning": "No regular pruning required.",
@@ -1128,7 +1129,8 @@
       "feeding",
       "pruning",
       "propagation",
-      "lifespan"
+      "lifespan",
+      "feeding.everyWeeks"
      ],
      "climate": "UK; temperate, protected greenhouse or indoor cultivation"
     },
@@ -1858,6 +1860,7 @@
    },
    "soil": "Fertile, well-drained loam; slightly acid soil is preferred.",
    "feeding": {
+    "everyWeeks": 2,
     "note": "Use compost and balanced nutrition; avoid excess nitrogen, which can favour leaves over fruits."
    },
    "matureSizeCm": {
@@ -1959,6 +1962,13 @@
       "toxicity"
      ],
      "climate": "USA; toxicity data not climate-specific"
+    },
+    {
+     "url": "https://www.rhs.org.uk/vegetables/tomatoes/grow-your-own",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "feeding.everyWeeks"
+     ]
     }
    ]
   },
@@ -2072,6 +2082,7 @@
    },
    "soil": "Fertile, well-drained sandy loam with mature compost.",
    "feeding": {
+    "everyWeeks": 2,
     "note": "Add compost before planting and feed as the crop develops; no household-pot interval verified."
    },
    "matureSizeCm": {
@@ -2091,8 +2102,8 @@
    ],
    "toxicity": {
     "people": "toxic",
-    "cats": "unknown",
-    "dogs": "unknown",
+    "cats": "toxic",
+    "dogs": "toxic",
     "note": "The cooked fruit is food. Leaves, stems, flowers and roots are poisonous."
    },
    "tip": "Stake the plant if heavy fruits make branches bend.",
@@ -2150,9 +2161,18 @@
       "soil",
       "temperatureC",
       "lifespan",
-      "toxicity"
+      "toxicity",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.rhs.org.uk/vegetables/aubergines/grow-your-own",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "feeding.everyWeeks"
+     ]
     }
    ]
   },
@@ -2256,8 +2276,15 @@
     "note": "Keep the root zone lightly moist with good drainage."
    },
    "monsoonCare": "Protect from strong wind and keep the soil free-draining.",
+   "temperatureC": {
+    "min": 7
+   },
    "humidity": "high",
    "soil": "Rich, moist but well-drained loam.",
+   "feeding": {
+    "everyWeeks": 1,
+    "note": "Start a balanced liquid feed six to eight weeks after repotting. Feed only during active growth."
+   },
    "pruning": "Shape by pruning before new growth begins; buds form on fresh shoots.",
    "matureSizeCm": {
     "height": 300,
@@ -2354,6 +2381,14 @@
       "tip"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.rhs.org.uk/plants/hibiscus/growing-guide",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "feeding",
+      "temperatureC.min"
+     ]
     }
    ]
   },
@@ -2428,6 +2463,12 @@
      {
       "script": "મોગરો",
       "latin": "Mogaro"
+     }
+    ],
+    "pa": [
+     {
+      "script": "ਅਰਬੀਅਨ ਜੈਸਮੀਨ",
+      "latin": "Arabian Jaismeen"
      }
     ]
    },
@@ -2543,6 +2584,13 @@
       "tip"
      ],
      "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q1356614",
+     "publisher": "Wikidata",
+     "supports": [
+      "localNames.pa"
+     ]
     }
    ]
   },
@@ -2859,9 +2907,10 @@
     }
    ],
    "toxicity": {
-    "people": "unknown",
+    "people": "mildly_toxic",
     "cats": "unknown",
-    "dogs": "unknown"
+    "dogs": "unknown",
+    "note": "Sap on broken skin can cause blisters in sunlight. The scent may irritate eyes and nose."
    },
    "difficulty": "easy",
    "tip": "Pinch young plants to get a bushier display.",
@@ -2908,6 +2957,13 @@
       "matureSizeCm"
      ],
      "climate": "India; varied climates"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/tagetes-erecta/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.people"
+     ]
     }
    ]
   },
@@ -3060,8 +3116,8 @@
    ],
    "toxicity": {
     "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
    },
    "difficulty": "easy",
    "tip": "Remove old flower spikes before seed pods mature to encourage more flowers.",
@@ -3130,9 +3186,19 @@
       "lifespan",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/crossandra",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
     }
    ]
   },
@@ -3495,8 +3561,8 @@
    ],
    "toxicity": {
     "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
    },
    "difficulty": "medium",
    "tip": "Avoid alkaline soil; this shrub needs an acidic root zone.",
@@ -3536,7 +3602,9 @@
       "commonPests",
       "commonProblems",
       "difficulty",
-      "tip"
+      "tip",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -3611,6 +3679,12 @@
       "script": "बूगनवेल",
       "latin": "Booganvel"
      }
+    ],
+    "ml": [
+     {
+      "script": "ബോഗൈൻവില്ല ഗ്ലാബ്ര",
+      "latin": "Bogainvilla glabra"
+     }
     ]
    },
    "nativeToIndia": false,
@@ -3638,7 +3712,14 @@
     "note": "Water deeply and let the soil dry between waterings."
    },
    "monsoonCare": "Keep the roots freely drained during wet weather.",
+   "temperatureC": {
+    "min": 10
+   },
    "soil": "Free-draining soil, preferably acidic to neutral.",
+   "feeding": {
+    "everyWeeks": 1,
+    "note": "Feed while shoots grow strongly. Switch to a higher potassium feed when the bracts show colour."
+   },
    "pruning": "Train on a support and trim after flowering.",
    "lifespan": "Long-lived woody perennial.",
    "propagation": [
@@ -3726,6 +3807,21 @@
       "light"
      ],
      "climate": "India; varied climates"
+    },
+    {
+     "url": "https://www.rhs.org.uk/plants/bougainvillea/growing-guide",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "feeding",
+      "temperatureC.min"
+     ]
+    },
+    {
+     "url": "https://www.wikidata.org/wiki/Q159984",
+     "publisher": "Wikidata",
+     "supports": [
+      "localNames.ml"
+     ]
     }
    ]
   },
@@ -4484,6 +4580,10 @@
    },
    "humidity": "low",
    "soil": "Very well-drained sandy or loamy potting mix.",
+   "feeding": {
+    "everyWeeks": 4,
+    "note": "Feed only while the plant is growing."
+   },
    "pruning": "No routine pruning is needed.",
    "matureSizeCm": {
     "height": 122
@@ -4606,6 +4706,13 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://www.rhs.org.uk/plants/sansevieria/growing-guide",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "feeding"
+     ]
     }
    ]
   },
@@ -4828,9 +4935,10 @@
     "spider mites"
    ],
    "toxicity": {
-    "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "people": "mildly_toxic",
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic",
+    "note": "Do not eat the growing tip or young leaf buds. They can cause vomiting."
    },
    "tip": "Do not confuse it with betel nut palm (Areca catechu); this palm produces multiple canes.",
    "isReviewed": false,
@@ -4885,7 +4993,10 @@
       "repotEveryYears",
       "matureSizeCm",
       "lifespan",
-      "toxicity"
+      "toxicity",
+      "toxicity.cats",
+      "toxicity.dogs",
+      "toxicity.people"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -4937,6 +5048,7 @@
    },
    "monsoonCare": "Avoid rain-soaked pots and empty saucers promptly.",
    "temperatureC": {
+    "min": 16,
     "idealFrom": 20,
     "idealTo": 29
    },
@@ -5089,6 +5201,13 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://hgic.clemson.edu/factsheet/peace-lily/",
+     "publisher": "Clemson Cooperative Extension",
+     "supports": [
+      "temperatureC.min"
+     ]
     }
    ]
   },
@@ -5391,8 +5510,8 @@
    ],
    "toxicity": {
     "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
    },
    "difficulty": "easy",
    "tip": "Do not overfeed; long uninterrupted nights help the mother plant form plantlets.",
@@ -5448,7 +5567,9 @@
       "propagation",
       "commonProblems",
       "tip",
-      "difficulty"
+      "difficulty",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -5687,6 +5808,10 @@
    },
    "humidity": "high",
    "soil": "Fertile, well-drained loamy potting mix.",
+   "feeding": {
+    "everyWeeks": 4,
+    "note": "Use half-strength houseplant feed during active growth."
+   },
    "pruning": "Trim and repot as needed in active growth; wipe dust from leaves.",
    "matureSizeCm": {
     "height": 244
@@ -5783,6 +5908,13 @@
       "description"
      ],
      "climate": "India; varied climates"
+    },
+    {
+     "url": "https://libguides.nybg.org/monstera",
+     "publisher": "New York Botanical Garden",
+     "supports": [
+      "feeding"
+     ]
     }
    ]
   },
@@ -6260,6 +6392,11 @@
    },
    "monsoonCare": "Keep pots out of prolonged rain and avoid waterlogged soil.",
    "soil": "Well-draining cactus potting mix or loam with coarse grit.",
+   "feeding": {
+    "everyWeeks": 4,
+    "note": "Use a liquid feed while the plant is growing."
+   },
+   "repotEveryYears": 2,
    "pruning": "No routine pruning is required.",
    "matureSizeCm": {
     "height": 200,
@@ -6361,7 +6498,8 @@
       "pruning",
       "matureSizeCm",
       "growthSpeed",
-      "propagation"
+      "propagation",
+      "feeding"
      ],
      "climate": "United Kingdom; cool temperate, indoor/greenhouse cultivation"
     },
@@ -6381,6 +6519,13 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://hort.extension.wisc.edu/articles/jade-plant-crassula-ovata/",
+     "publisher": "University of Wisconsin Extension",
+     "supports": [
+      "repotEveryYears"
+     ]
     }
    ]
   },
@@ -6786,8 +6931,8 @@
    ],
    "toxicity": {
     "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
    },
    "difficulty": "easy",
    "tip": "Use a very freely draining mix and avoid leaving pots sitting in water.",
@@ -6820,7 +6965,9 @@
       "lifespan",
       "propagation",
       "commonProblems",
-      "difficulty"
+      "difficulty",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -6950,8 +7097,8 @@
    ],
    "toxicity": {
     "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
    },
    "difficulty": "medium",
    "tip": "Avoid letting the root ball dry completely, and keep humidity high.",
@@ -7005,7 +7152,9 @@
       "lifespan",
       "commonProblems",
       "difficulty",
-      "tip"
+      "tip",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -7305,8 +7454,8 @@
    ],
    "toxicity": {
     "people": "mildly_toxic",
-    "cats": "unknown",
-    "dogs": "unknown",
+    "cats": "mildly_toxic",
+    "dogs": "mildly_toxic",
     "note": "The sap can irritate the skin."
    },
    "difficulty": "easy",
@@ -7366,7 +7515,9 @@
       "lifespan",
       "commonPests",
       "commonProblems",
-      "toxicity"
+      "toxicity",
+      "toxicity.cats",
+      "toxicity.dogs"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -8101,11 +8252,28 @@
     "tooMuch": "Root rot or declining fruit production."
    },
    "monsoonCare": "Keep drainage free and never leave the plant standing in water.",
+   "temperatureC": {
+    "min": 10
+   },
    "soil": "Deep free-draining loam, not heavy clay; well-aerated mix for pots.",
    "feeding": {
     "note": "Feed sparingly and regularly during growth; avoid applying orchard fertiliser amounts to pots."
    },
    "pruning": "Remove dead twigs and shape lightly; keep low branches clear of the ground.",
+   "floweringMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "matureSizeCm": {
     "height": 400
    },
@@ -8227,7 +8395,8 @@
      "supports": [
       "englishNames",
       "localNames",
-      "synonyms"
+      "synonyms",
+      "floweringMonths"
      ],
      "climate": "India; varied climates"
     },
@@ -8238,6 +8407,13 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://www.rhs.org.uk/fruit/citrus/grow-your-own",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "temperatureC.min"
+     ]
     }
    ]
   },
@@ -8556,6 +8732,20 @@
    "feeding": {
     "note": "Provide regular fertiliser and organic matter while actively growing; do not directly use TNAU field doses for pots."
    },
+   "floweringMonths": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
    "matureSizeCm": {
     "height": 1000
    },
@@ -8645,7 +8835,8 @@
      "supports": [
       "englishNames",
       "localNames",
-      "description"
+      "description",
+      "floweringMonths"
      ],
      "climate": "India; varied climates"
     },
@@ -10253,9 +10444,10 @@
     "leaf miner"
    ],
    "toxicity": {
-    "people": "unknown",
+    "people": "toxic",
     "cats": "unknown",
-    "dogs": "unknown"
+    "dogs": "unknown",
+    "note": "Large amounts of ripe fruit or seeds can cause stomach pain and vomiting."
    },
    "tip": "Provide a sturdy climbing support early, not after the vine has spread.",
    "isReviewed": false,
@@ -10315,6 +10507,13 @@
       "tip"
      ],
      "climate": "Tamil Nadu, India; tropical monsoon"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/momordica-charantia/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.people"
+     ]
     }
    ]
   },
@@ -10762,6 +10961,7 @@
    "monsoonCare": "Watch for fruit fly during rainy weather and remove damaged fruit.",
    "soil": "Fertile, well-drained sandy loam with organic matter; pH 6.5–7.5.",
    "feeding": {
+    "everyWeeks": 2,
     "note": "Enrich soil before sowing and feed during active cropping."
    },
    "growthSpeed": "medium",
@@ -10791,8 +10991,8 @@
    ],
    "toxicity": {
     "people": "unknown",
-    "cats": "unknown",
-    "dogs": "unknown"
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
    },
    "tip": "Give climbing cultivars a trellis so space is used efficiently.",
    "isReviewed": false,
@@ -10843,6 +11043,29 @@
       "commonProblems"
      ],
      "climate": "Tamil Nadu, India; tropical monsoon"
+    },
+    {
+     "url": "https://www.rhs.org.uk/vegetables/cucumbers/grow-your-own",
+     "publisher": "Royal Horticultural Society",
+     "supports": [
+      "feeding.everyWeeks"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/cucumis-sativus/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/cucumber",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
     }
    ]
   },
@@ -11560,6 +11783,13 @@
       "script": "ટિંડોળી",
       "latin": "Tindoli"
      }
+    ],
+    "or": [
+     {
+      "script": "ବନ-କୁନ୍ଦ୍ରି",
+      "latin": "Ban-kundri",
+      "unchecked": true
+     }
     ]
    },
    "nativeToIndia": true,
@@ -11649,7 +11879,8 @@
       "soil",
       "growthSpeed",
       "lifespan",
-      "tip"
+      "tip",
+      "localNames.or"
      ],
      "climate": "India; varied climates"
     }
@@ -11877,6 +12108,13 @@
       "script": "ପୋଇ",
       "latin": "Peai"
      }
+    ],
+    "gu": [
+     {
+      "script": "વાલચી ભાગી",
+      "latin": "Valchi Bhagi",
+      "unchecked": true
+     }
     ]
    },
    "nativeToIndia": true,
@@ -11962,7 +12200,8 @@
       "englishNames",
       "localNames",
       "synonyms",
-      "description"
+      "description",
+      "localNames.gu"
      ],
      "climate": "India; varied climates"
     }
@@ -12112,9 +12351,10 @@
     }
    ],
    "toxicity": {
-    "people": "unknown",
+    "people": "mildly_toxic",
     "cats": "unknown",
-    "dogs": "unknown"
+    "dogs": "unknown",
+    "note": "Eating large amounts over time can reduce iron and calcium absorption."
    },
    "tip": "Pick outer leaves and leave the central growing point intact.",
    "isReviewed": false,
@@ -12172,6 +12412,13 @@
       "tip"
      ],
      "climate": "Utah, USA; dry temperate, cool-season garden conditions"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/spinacia-oleracea/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.people"
+     ]
     }
    ]
   },
@@ -12485,9 +12732,10 @@
     }
    ],
    "toxicity": {
-    "people": "unknown",
+    "people": "mildly_toxic",
     "cats": "unknown",
-    "dogs": "unknown"
+    "dogs": "unknown",
+    "note": "The sap can irritate skin."
    },
    "tip": "Pick loose-leaf cultivars from the outside and leave the central leaves to continue growing.",
    "isReviewed": false,
@@ -12544,6 +12792,13 @@
       "propagation"
      ],
      "climate": "Utah, USA; dry temperate, cool-season garden conditions"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/lactuca-sativa/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.people"
+     ]
     }
    ]
   },
@@ -12680,9 +12935,10 @@
     }
    ],
    "toxicity": {
-    "people": "unknown",
+    "people": "mildly_toxic",
     "cats": "unknown",
-    "dogs": "unknown"
+    "dogs": "unknown",
+    "note": "Sap on skin can cause irritation in sunlight."
    },
    "tip": "Sow in a deep enough tub for the cultivar's taproot and thin crowded seedlings.",
    "isReviewed": false,
@@ -12746,6 +13002,13 @@
       "localNames"
      ],
      "climate": "Andhra Pradesh, India; language reference, not cultivation"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/daucus-carota/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.people"
+     ]
     }
    ]
   },
@@ -13028,9 +13291,10 @@
     "mustard sawfly"
    ],
    "toxicity": {
-    "people": "unknown",
+    "people": "mildly_toxic",
     "cats": "unknown",
-    "dogs": "unknown"
+    "dogs": "unknown",
+    "note": "Handling the roots or leaves may irritate your hands."
    },
    "tip": "Thin seedlings so each root has room; choose a deep container for long radishes.",
    "isReviewed": false,
@@ -13086,6 +13350,13 @@
       "tip"
      ],
      "climate": "Tamil Nadu, India; hill and tropical plain cultivation"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/raphanus-raphanistrum-subsp-sativus/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "toxicity.people"
+     ]
     }
    ]
   },
@@ -13398,6 +13669,11 @@
     "note": "Avoid excessive nitrogen, particularly as bulbs mature."
    },
    "pruning": "For bulb production, remove the flower scape if present.",
+   "floweringMonths": [
+    5,
+    6,
+    7
+   ],
    "matureSizeCm": {
     "height": 50
    },
@@ -13485,7 +13761,8 @@
      "supports": [
       "synonyms",
       "englishNames",
-      "localNames"
+      "localNames",
+      "floweringMonths"
      ],
      "climate": "India; varied climates"
     },
@@ -14134,6 +14411,13 @@
       "script": "ਗੁਆਰਾ",
       "latin": "Guara"
      }
+    ],
+    "or": [
+     {
+      "script": "ଶିମ୍ବ",
+      "latin": "Shimba",
+      "unchecked": true
+     }
     ]
    },
    "nativeToIndia": true,
@@ -14204,7 +14488,8 @@
       "synonyms",
       "englishNames",
       "localNames",
-      "description"
+      "description",
+      "localNames.or"
      ],
      "climate": "India; varied climates"
     },
@@ -14431,6 +14716,608 @@
       "toxicity"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    }
+   ]
+  },
+  {
+   "id": "ocimum-basilicum",
+   "scientificName": "Ocimum basilicum",
+   "family": "Lamiaceae",
+   "englishNames": [
+    "Sweet basil",
+    "Basil"
+   ],
+   "category": "herb",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A kitchen herb with fragrant leaves used in soups and other dishes.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "dryness": "moist",
+    "note": "Keep the soil moist but let excess rain drain away."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/ocimum-basilicum/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/basil",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "helianthus-annuus",
+   "scientificName": "Helianthus annuus",
+   "family": "Asteraceae",
+   "englishNames": [
+    "Common sunflower"
+   ],
+   "category": "flower",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "Large flower heads grow at the tips of the stems. Birds eat the seeds.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "dryness": "surface",
+    "note": "Keep the soil moist but well drained. Established plants can cope with dry spells."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/helianthus-annuus/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "coleus-scutellarioides",
+   "scientificName": "Coleus scutellarioides",
+   "family": "Lamiaceae",
+   "englishNames": [
+    "Coleus",
+    "Painted nettle"
+   ],
+   "category": "foliage",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "An upright plant with patterned leaves in many colours.",
+   "light": {
+    "best": "some_sun",
+    "note": "Give it partial shade. Strong sun can make it wilt."
+   },
+   "water": {
+    "dryness": "moist",
+    "note": "Keep the soil moist and loose."
+   },
+   "toxicity": {
+    "people": "mildly_toxic",
+    "cats": "unknown",
+    "dogs": "unknown",
+    "note": "Frequent contact may cause a skin rash."
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/coleus-scutellarioides/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "toxicity.people"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "jasminum-officinale",
+   "scientificName": "Jasminum officinale",
+   "family": "Oleaceae",
+   "englishNames": [
+    "Common jasmine",
+    "Poet's jasmine"
+   ],
+   "category": "climber",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A climbing vine with scented white or pink flowers. It can grow over a trellis.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "dryness": "surface",
+    "note": "Keep the soil lightly moist and let excess water drain."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic"
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/jasminum-officinale/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/jasmine",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ficus-benjamina",
+   "scientificName": "Ficus benjamina",
+   "family": "Moraceae",
+   "englishNames": [
+    "Weeping fig"
+   ],
+   "category": "tree",
+   "places": [
+    "indoor"
+   ],
+   "growsIn": [
+    "pot"
+   ],
+   "description": "A tree with slender branches that hang down. Moving it can cause leaf drop.",
+   "light": {
+    "best": "bright_indirect"
+   },
+   "water": {
+    "dryness": "half",
+    "note": "Water before the soil dries out completely."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "toxic",
+    "dogs": "toxic",
+    "note": "The sap can irritate pets’ skin. Eating the plant may upset their stomach."
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/ficus-benjamina/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/fig",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chamaedorea-elegans",
+   "scientificName": "Chamaedorea elegans",
+   "family": "Arecaceae",
+   "englishNames": [
+    "Parlour palm",
+    "Parlor palm"
+   ],
+   "category": "palm",
+   "places": [
+    "indoor"
+   ],
+   "growsIn": [
+    "pot"
+   ],
+   "description": "A small palm with narrow leaflets on feathery fronds.",
+   "light": {
+    "best": "bright_indirect"
+   },
+   "water": {
+    "dryness": "surface",
+    "note": "Keep the mix lightly moist. Short dry spells are fine."
+   },
+   "repotEveryYears": 2,
+   "toxicity": {
+    "people": "mildly_toxic",
+    "cats": "not_known_toxic",
+    "dogs": "not_known_toxic",
+    "note": "Juice from the fruit can irritate skin."
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/chamaedorea-elegans/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "repotEveryYears",
+      "toxicity.people",
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/parlor-palm",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gerbera-jamesonii",
+   "scientificName": "Gerbera jamesonii",
+   "family": "Asteraceae",
+   "englishNames": [
+    "Gerbera daisy",
+    "Barberton daisy"
+   ],
+   "category": "flower",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "Each tall stalk carries one flower head above a low circle of leaves.",
+   "light": {
+    "best": "full_sun",
+    "note": "Give it shade from hot afternoon sun."
+   },
+   "water": {
+    "dryness": "moist",
+    "note": "Keep the soil moist and well drained. Leave the crown at soil level."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/gerbera-jamesonii/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clitoria-ternatea",
+   "scientificName": "Clitoria ternatea",
+   "family": "Fabaceae",
+   "englishNames": [
+    "Butterfly pea",
+    "Blue pea"
+   ],
+   "category": "climber",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A twining vine with sky-blue flowers and leaves made up of small leaflets.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "dryness": "surface",
+    "note": "Water regularly. Let extra rainwater drain away."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/clitoria-ternatea/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "petroselinum-crispum",
+   "scientificName": "Petroselinum crispum",
+   "family": "Apiaceae",
+   "englishNames": [
+    "Parsley"
+   ],
+   "category": "herb",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A leafy kitchen herb often grown for one season. It can wilt in hot, humid weather.",
+   "light": {
+    "best": "some_sun",
+    "note": "Choose light shade in hot weather."
+   },
+   "water": {
+    "dryness": "moist",
+    "note": "Keep the soil evenly moist with good drainage."
+   },
+   "toxicity": {
+    "people": "mildly_toxic",
+    "cats": "toxic",
+    "dogs": "toxic",
+    "note": "Large amounts can make skin more sensitive to sunlight."
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/petroselinum-crispum/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "toxicity.people",
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/parsley",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "origanum-vulgare",
+   "scientificName": "Origanum vulgare",
+   "family": "Lamiaceae",
+   "englishNames": [
+    "Oregano"
+   ],
+   "category": "herb",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A bushy herb with scented leaves. Its flowers attract pollinators.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "dryness": "half",
+    "note": "Allow the soil to dry partly. Good drainage matters during the monsoon."
+   },
+   "toxicity": {
+    "people": "unknown",
+    "cats": "mildly_toxic",
+    "dogs": "mildly_toxic",
+    "note": "Greek oregano can cause vomiting and diarrhoea in cats and dogs."
+   },
+   "isReviewed": false,
+   "sources": [
+    {
+     "url": "https://sftp.kew.org/pub/data-repositories/WCVP/wcvp.zip",
+     "publisher": "Royal Botanic Gardens, Kew (World Checklist of Vascular Plants)",
+     "supports": [
+      "scientificName",
+      "family"
+     ]
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/origanum-vulgare/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water"
+     ]
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/oregano",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity.cats",
+      "toxicity.dogs"
+     ]
     }
    ]
   }
