@@ -29,6 +29,8 @@ class PlantPicture extends StatelessWidget {
     required this.name,
     required this.picture,
     this.photo,
+    this.example,
+    this.isMarked = false,
     this.size = 56,
     this.radius = Shapes.button,
     super.key,
@@ -42,6 +44,12 @@ class PlantPicture extends StatelessWidget {
 
   /// The path of a file.
   final String? photo;
+
+  /// The asset of a photo of the same kind of plant, if there is no own one.
+  final String? example;
+
+  /// Whether it says that [example] is not the plant itself.
+  final bool isMarked;
 
   /// Null fills the room there is.
   final double? size;
@@ -66,17 +74,56 @@ class PlantPicture extends StatelessWidget {
         child: SizedBox(
           width: size,
           height: size,
-          child: photo == null
-              ? drawn
-              : Image.file(
+          child: photo != null
+              ? Image.file(
                   File(photo!),
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => drawn,
-                ),
+                )
+              : example != null
+              ? Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      example!,
+                      fit: BoxFit.cover,
+                      // Small ones need little of it.
+                      cacheWidth: size == null || size! > 120 ? 600 : 240,
+                      errorBuilder: (_, _, _) => drawn,
+                    ),
+                    if (isMarked)
+                      const Positioned(
+                        left: 8,
+                        bottom: 8,
+                        child: ExampleMark(),
+                      ),
+                  ],
+                )
+              : drawn,
         ),
       ),
     );
   }
+}
+
+/// Says that a photo shows another plant of the same kind.
+class ExampleMark extends StatelessWidget {
+  const ExampleMark({super.key});
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: Colors.black.withValues(alpha: 0.62),
+      borderRadius: BorderRadius.circular(8),
+    ),
+    child: const Padding(
+      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      child: Text(
+        'Example',
+        style: TextStyle(fontSize: 11.5, color: Colors.white),
+      ),
+    ),
+  );
 }
 
 /// Fine lines, a hill, and perhaps a sun and clouds.

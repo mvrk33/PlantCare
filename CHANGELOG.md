@@ -2,7 +2,8 @@
 
 ## 0.5.0
 
-- Plant guide with 75 plants of Indian homes: care, light, monsoon, problems, and what is poisonous for people, cats and dogs
+- Plant guide with 167 plants of Indian homes: care, light, monsoon, problems, and what is poisonous for people, cats and dogs
+- Real photos of the plants, each with its photographer. Your own photo always comes first
 - Names in ten Indian languages. Search in any of them, also in English letters
 - Look through the guide by place: indoors, balcony, terrace, garden, hanging, in water, little light
 - Type a name, and the app fills in the care

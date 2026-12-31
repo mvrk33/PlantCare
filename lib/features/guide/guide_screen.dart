@@ -210,7 +210,9 @@ class _SpeciesRow extends StatelessWidget {
         children: [
           PlantPicture(
             name: species.name,
-            picture: Pictures.forPlant(species.name, species.scientificName),
+            picture: species.picture,
+            example: species.photo?.asset,
+            size: 68,
           ),
           const SizedBox(width: 14),
           Expanded(

@@ -4,16 +4,18 @@ An addition to the requested documents, because plant data turned out to be the 
 
 **No openly licensed, good-quality database of houseplant care was found.** Names are free. Care advice has to be written by us, with a source for each fact.
 
-## The first 75 plants
+## The first 167 plants
 
-`assets/species/plants.json` came with 0.5.0. Two language models collected facts with their sources. Then each was checked:
+`assets/species/plants.json` came with 0.5.0. Language models collected facts with their sources. Then each was checked:
 
 | Check | Result |
 |---|---|
-| Does the source open, and is it about this plant? | 310 of 336 pages that could be read. 48 sources were dropped. Kew's own pages refuse automatic visits |
-| Is the scientific name accepted? | All 75, by the World Checklist of Vascular Plants (Kew, June 2026) |
+| Does the source open, and is it about this plant? | Pages that did not open or were about another plant were dropped. Kew's own pages refuse automatic visits, so they were not opened |
+| Is the scientific name accepted? | All 167, by the World Checklist of Vascular Plants (Kew, June 2026) |
 | Were sentences copied? | No nine words in a row are the same as on a source |
-| Local names | On a source page or in Wikidata. 75 are not, and are marked `unchecked` |
+| Local names | On a source page or in Wikidata. 78 are not, and are marked `unchecked`. 49 plants have no local names yet |
+| Is "harmless" proven? | Only said when two sources say so. Otherwise it is "unknown" |
+| Photos | From Wikimedia Commons, under a free licence. Each was looked at, and its page and photographer are in the file. They show the kind of plant, so the app marks them as an example |
 | Dryness class | Our reading of what the sources say about water |
 
 **No plant expert has checked them yet**, and the app says so on every page. `isReviewed` turns that off for one plant.
@@ -79,4 +81,4 @@ The limit may apply to the whole app, not each phone. **Write to Open-Meteo befo
 
 ## Building the file
 
-With 75 plants, one readable JSON file is enough, and a database of its own is not needed. CI refuses a plant without sources, with a value that the app does not know, with a name in the wrong script, or called harmless without two sources. Corrections arrive through a GitHub form.
+With 167 plants, one readable JSON file is enough, and a database of its own is not needed. CI refuses a plant without sources, with a value that the app does not know, with a name in the wrong script, or called harmless without two sources. Corrections arrive through a GitHub form.

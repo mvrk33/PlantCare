@@ -169,6 +169,7 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
               photo: plant.cover == null
                   ? null
                   : files.pathOf(plant.cover!.file),
+              example: species?.photo?.asset,
             ),
             if (isAlive)
               TitledCard(
@@ -360,14 +361,19 @@ class _PlantHero extends StatelessWidget {
     required this.plant,
     required this.view,
     required this.photo,
+    required this.example,
   });
 
   final Plant plant;
   final TodayView view;
   final String? photo;
 
+  /// A photo of the same kind of plant, without an own one.
+  final String? example;
+
   @override
   Widget build(BuildContext context) {
+    final hasPhoto = photo != null || example != null;
     final c = PlantColours.of(context);
     final next = view.nextWater(plant);
     final days = next?.since(view.today);
@@ -421,7 +427,7 @@ class _PlantHero extends StatelessWidget {
                 ],
               ),
             ),
-          SizedBox(height: photo == null ? 26 : 70),
+          SizedBox(height: hasPhoto ? 70 : 26),
           Semantics(
             header: true,
             child: Text(plant.name, style: white(24, FontWeight.w700)),
@@ -449,15 +455,23 @@ class _PlantHero extends StatelessWidget {
         painter: GardenPainter(c.hero, c.heroLow),
         child: Stack(
           children: [
-            if (photo != null) ...[
+            if (hasPhoto) ...[
               Positioned.fill(
-                child: Image.file(
-                  File(photo!),
-                  fit: BoxFit.cover,
-                  cacheWidth: 1200,
-                  semanticLabel: 'Photo of ${plant.name}',
-                  errorBuilder: (_, _, _) => const SizedBox(),
-                ),
+                child: photo == null
+                    ? Image.asset(
+                        example!,
+                        fit: BoxFit.cover,
+                        semanticLabel:
+                            'Example photo of the same kind of plant',
+                        errorBuilder: (_, _, _) => const SizedBox(),
+                      )
+                    : Image.file(
+                        File(photo!),
+                        fit: BoxFit.cover,
+                        cacheWidth: 1200,
+                        semanticLabel: 'Photo of ${plant.name}',
+                        errorBuilder: (_, _, _) => const SizedBox(),
+                      ),
               ),
               // Words must be readable on any photo.
               const Positioned.fill(
@@ -476,6 +490,8 @@ class _PlantHero extends StatelessWidget {
                   ),
                 ),
               ),
+              if (photo == null)
+                const Positioned(right: 14, top: 14, child: ExampleMark()),
             ] else if (!isLarge)
               Positioned(
                 right: 14,

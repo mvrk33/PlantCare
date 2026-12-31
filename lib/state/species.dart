@@ -4,6 +4,7 @@ import 'dart:ui';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../domain/garden.dart';
 import '../domain/species.dart';
 import 'providers.dart';
 
@@ -15,6 +16,16 @@ final speciesProvider = FutureProvider<SpeciesLibrary>((ref) async {
     for (final plant in json['plants']! as List)
       Species.fromJson(plant as Map<String, Object?>),
   ]);
+});
+
+/// A photo of the same kind of plant, for as long as the user has none.
+final examplePhotoProvider = Provider.family<String?, String?>((ref, name) {
+  if (name == null) return null;
+  final library = ref.watch(speciesProvider).value;
+  return library
+      ?.of(Plant(id: '', name: '', scientificName: name))
+      ?.photo
+      ?.asset;
 });
 
 /// The language of the names beside the English ones.

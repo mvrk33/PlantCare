@@ -1,5 +1,6 @@
 import 'care_rule.dart';
 import 'garden.dart';
+import 'pictures.dart';
 
 enum Danger {
   toxic,
@@ -43,6 +44,23 @@ final class LocalName {
 
   /// Whether a source or Wikidata has it too.
   final bool isChecked;
+}
+
+/// A photo from Wikimedia Commons. Its licence asks to name who took it.
+final class SpeciesPhoto {
+  const SpeciesPhoto({
+    required this.asset,
+    required this.artist,
+    required this.license,
+    required this.page,
+  });
+
+  final String asset;
+  final String artist;
+  final String license;
+
+  /// Where the original is, with the full licence.
+  final String page;
 }
 
 final class SpeciesSource {
@@ -113,6 +131,20 @@ final class Species {
        dogs = _danger(_map(json['toxicity'])['dogs']),
        dangerNote = _map(json['toxicity'])['note'] as String?,
        tip = json['tip'] as String?,
+       photo = switch (json['photo']) {
+         {
+           'artist': final String artist,
+           'license': final String license,
+           'page': final String page,
+         } =>
+           SpeciesPhoto(
+             asset: 'assets/species/photos/${json['id']}.webp',
+             artist: artist,
+             license: license,
+             page: page,
+           ),
+         _ => null,
+       },
        isReviewed = json['isReviewed'] == true,
        sources = [
          for (final source in (json['sources']! as List))
@@ -208,12 +240,32 @@ final class Species {
   final Danger dogs;
   final String? dangerNote;
   final String? tip;
+  final SpeciesPhoto? photo;
 
   /// Whether somebody who knows plants has checked it.
   final bool isReviewed;
   final List<SpeciesSource> sources;
 
   String get name => englishNames.firstOrNull ?? scientificName;
+
+  /// Whether people eat some part of it, so that "unknown" would sound odd.
+  bool get isFood => const {'herb', 'vegetable', 'fruit'}.contains(category);
+
+  /// The drawn picture, for where there is no photo.
+  String get picture {
+    final named = Pictures.forPlant(name, scientificName);
+    if (named != Pictures.pot) return named;
+    return switch (category) {
+      'flower' => 'blossom',
+      'fruit' => 'mango',
+      'tree' => 'deciduous_tree',
+      'palm' => 'palm_tree',
+      'herb' || 'fern' => 'herb',
+      'vegetable' => 'leafy_green',
+      'succulent' => 'cactus',
+      _ => Pictures.pot,
+    };
+  }
 
   bool get hasWarning => people.isWarning || cats.isWarning || dogs.isWarning;
 

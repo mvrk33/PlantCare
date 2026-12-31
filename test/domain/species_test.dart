@@ -4,7 +4,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
-import 'package:plantcare/domain/pictures.dart';
 import 'package:plantcare/domain/species.dart';
 
 import '../fake_library.dart';
@@ -40,7 +39,7 @@ void main() {
       'pruning', 'floweringMonths', 'fruitingMonths', 'matureSizeCm',
       'growthSpeed', 'lifespan', 'propagation', 'commonPests',
       'commonProblems', 'toxicity', 'difficulty', 'tip', 'isReviewed',
-      'sources',
+      'sources', 'photo',
     };
     for (final plant in raw) {
       expect(known, containsAll(plant.keys), reason: '${plant['id']}');
@@ -168,14 +167,31 @@ void main() {
   });
 
   test('every plant gets a picture that exists', () {
-    final pots = <String>[];
     for (final one in library.all) {
-      final picture = Pictures.forPlant(one.name, one.scientificName);
+      final picture = one.picture;
       expect(File('assets/pictures/$picture.webp').existsSync(), isTrue);
-      if (picture == Pictures.pot) pots.add(one.id);
     }
-    // Leafy ones look like a potted plant. Others should have their own.
-    printOnFailure('$pots');
-    expect(pots.length, lessThan(16));
+  });
+
+  test('every photo is there, and names who took it', () {
+    final files = {
+      for (final file in Directory('assets/species/photos').listSync())
+        'assets/species/photos/${file.uri.pathSegments.last}',
+    };
+    final free = RegExp(
+      r'^(CC0|Public domain|CC BY(-SA)? [1-4](\.\d)?)',
+      caseSensitive: false,
+    );
+    for (final one in library.all) {
+      final photo = one.photo;
+      if (photo == null) continue;
+      expect(files.remove(photo.asset), isTrue, reason: one.id);
+      expect(photo.artist, isNotEmpty, reason: one.id);
+      expect(photo.license, matches(free), reason: one.id);
+      expect(photo.page, startsWith('https://commons.wikimedia.org/'));
+      expect(File(photo.asset).lengthSync(), lessThan(120000), reason: one.id);
+    }
+    // None without its credit.
+    expect(files, isEmpty);
   });
 }

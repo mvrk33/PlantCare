@@ -10,7 +10,7 @@ Phases end when their acceptance criteria are met, not on a date. Each step is u
 | 0.2.0 | Plants, spaces, photos, Today, how a plant grows | Released |
 | **0.3.0** | Encrypted backup and restore, export, erase, updates in the app | Released |
 | **0.4.0** | One daily reminder, a test whether reminders arrive, calendar | Released. Still to show: that they arrive for 7 days on 3 phone brands |
-| **0.5.0** | Guide with 75 plants, names in ten languages, offline search | Every fact has a source. Still open: a person who knows plants checks them |
+| **0.5.0** | Guide with 167 plants and photos, names in ten languages, offline search | Every fact has a source. Still open: a person who knows plants checks them |
 | 0.6.0 | Holiday mode, several plants at once, accessibility | 6 weeks of use with at least 15 real plants |
 | 1.0.0 | What the trial at home and other users showed | No lost data |
 | 1.1 | Growth charts, journal, home screen widget, QR labels | |

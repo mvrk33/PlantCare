@@ -8,6 +8,7 @@ import '../../domain/care_planner.dart';
 import '../../domain/care_rule.dart';
 import '../../domain/garden.dart';
 import '../../state/providers.dart';
+import '../../state/species.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -170,6 +171,7 @@ class _CareRowState extends ConsumerState<CareRow> {
       photo: cover == null
           ? null
           : ref.watch(photoFilesProvider).pathOf(cover.thumbnail),
+      example: ref.watch(examplePhotoProvider(plant.scientificName)),
     );
     final text = Theme.of(context).textTheme;
     Widget head(String about, {Widget? trailing}) => Row(

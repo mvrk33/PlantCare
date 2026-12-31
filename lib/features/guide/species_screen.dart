@@ -61,6 +61,8 @@ class SpeciesScreen extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: 16),
           children: [
             const TopRow(),
+            if (one.photo case final photo?)
+              _Photo(photo: photo, name: one.name),
             _Hero(species: one, local: local),
             if (!one.isReviewed)
               SoftCard(
@@ -84,7 +86,9 @@ class SpeciesScreen extends ConsumerWidget {
               children: [
                 _Fact(
                   'People',
-                  one.people.title,
+                  one.isFood && one.people == Danger.unknown
+                      ? 'Grown as food. Eat only the usual parts'
+                      : one.people.title,
                   isWarning: one.people.isWarning,
                 ),
                 _Fact('Cats', one.cats.title, isWarning: one.cats.isWarning),
@@ -203,6 +207,20 @@ class SpeciesScreen extends ConsumerWidget {
                       ],
                     ),
                   ),
+                if (one.photo case final photo?)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Photo: ${photo.artist}, ${photo.license}, made '
+                          'smaller',
+                        ),
+                        SelectableText(photo.page, style: text.bodySmall),
+                      ],
+                    ),
+                  ),
                 Text(
                   'Scientific names follow the World Checklist of Vascular '
                   'Plants by Kew. Many local names come from Wikidata.',
@@ -287,6 +305,31 @@ class _Fact extends StatelessWidget {
   }
 }
 
+class _Photo extends StatelessWidget {
+  const _Photo({required this.photo, required this.name});
+
+  final SpeciesPhoto photo;
+  final String name;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.fromLTRB(16, 0, 16, 17),
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(Shapes.card),
+      boxShadow: PlantColours.of(context).edge,
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: AspectRatio(
+      aspectRatio: 4 / 3,
+      child: Image.asset(
+        photo.asset,
+        fit: BoxFit.cover,
+        semanticLabel: 'Photo of $name',
+      ),
+    ),
+  );
+}
+
 class _Hero extends StatelessWidget {
   const _Hero({required this.species, required this.local});
 
@@ -343,12 +386,9 @@ class _Hero extends StatelessWidget {
                   ],
                 ),
               ),
-              if (textScaleOf(context) <= 1.4) ...[
+              if (species.photo == null && textScaleOf(context) <= 1.4) ...[
                 const SizedBox(width: 12),
-                Picture(
-                  Pictures.forPlant(species.name, species.scientificName),
-                  size: 112,
-                ),
+                Picture(species.picture, size: 112),
               ],
             ],
           ),

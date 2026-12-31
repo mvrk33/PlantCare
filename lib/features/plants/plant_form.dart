@@ -677,7 +677,8 @@ class _Suggestions extends ConsumerWidget {
                 children: [
                   PlantPicture(
                     name: one.name,
-                    picture: Pictures.forPlant(one.name, one.scientificName),
+                    picture: one.picture,
+                    example: one.photo?.asset,
                     size: 44,
                     radius: 14,
                   ),

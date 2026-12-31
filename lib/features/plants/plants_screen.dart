@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/garden.dart';
 import '../../state/providers.dart';
+import '../../state/species.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -203,6 +204,10 @@ class _PlantCard extends ConsumerWidget {
                   photo: cover == null
                       ? null
                       : ref.watch(photoFilesProvider).pathOf(cover.thumbnail),
+                  example: ref.watch(
+                    examplePhotoProvider(plant.scientificName),
+                  ),
+                  isMarked: true,
                 ),
               ),
               Padding(
