@@ -13,6 +13,7 @@ import 'package:plantcare/domain/care_history.dart';
 import 'package:plantcare/domain/care_planner.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
+import 'package:plantcare/domain/milestone.dart';
 
 void main() {
   final today = CalendarDay(2027, 1, 20);
@@ -46,6 +47,36 @@ void main() {
     );
     return id;
   }
+
+  test(
+    'recording milestones keeps free text and avoids same-day duplicates',
+    () async {
+      final id = PlantStore.newId();
+      const note = 'Kitchen\n[Milestone] 2027-02-30: First flower';
+      await store.savePlant(
+        id: id,
+        name: 'Rose',
+        rules: {},
+        today: today,
+        notes: note,
+      );
+      final flower = Milestone(today, MilestoneKind.flower);
+      final leaf = Milestone(today, MilestoneKind.leaf);
+      expect(await store.addMilestone(id, flower), isTrue);
+      expect(await store.addMilestone(id, flower), isFalse);
+      expect(await store.addMilestone(id, leaf), isTrue);
+      final plant = (await store.readGarden()).plant(id)!;
+      expect(plant.notes, '$note\n${flower.line}\n${leaf.line}');
+      expect(
+        plant.notes
+            .split('\n')
+            .map(Milestone.parse)
+            .whereType<Milestone>()
+            .map((m) => m.kind),
+        [flower.kind, leaf.kind],
+      );
+    },
+  );
 
   test('keeps everything about a plant', () async {
     final space = await store.addSpace(' Balcony ', SpaceKind.outdoor);

@@ -17,6 +17,7 @@ import 'package:plantcare/domain/care_history.dart';
 import 'package:plantcare/domain/care_planner.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
+import 'package:plantcare/domain/milestone.dart';
 
 const password = 'monsoon garden';
 const quick = PasswordCost(memoryKib: 64, passes: 1);
@@ -118,10 +119,11 @@ void main() {
     folder.deleteSync(recursive: true);
   });
 
-  Future<File> filled() async {
+  Future<File> filled({Milestone? milestone}) async {
     final space = await old.store.addSpace('Balcony', SpaceKind.outdoor);
     // Smaller than a piece, exactly one, and several.
     final id = await old.add('Tulsi', photoSize: 1000, spaceId: space);
+    if (milestone != null) await old.store.addMilestone(id, milestone);
     await old.add('மல்லி 🌼', photoSize: SealedFormat.piece);
     await old.add('Rose', photoSize: 2 * SealedFormat.piece + 77);
     await old.store.record([
@@ -145,7 +147,8 @@ void main() {
   }
 
   test('a new phone gets everything back', () async {
-    final file = await filled();
+    final milestone = Milestone(today, MilestoneKind.harvest);
+    final file = await filled(milestone: milestone);
     expect(file.path, endsWith('plantcare-2027-01-20.plantcare'));
     final opened = await fresh.backups.open(file.path, password);
     expect((opened.plants, opened.photos, opened.entries), (3, 3, 6));
@@ -153,6 +156,10 @@ void main() {
     await fresh.backups.restore(opened);
 
     final garden = await fresh.store.readGarden();
+    expect(
+      garden.plants.singleWhere((p) => p.name == 'Tulsi').notes,
+      endsWith(milestone.line),
+    );
     expect(told(garden), told(await old.store.readGarden()));
     expect((await fresh.store.readPreferences()).blockedWeekdays, {2});
     for (final plant in garden.plants) {

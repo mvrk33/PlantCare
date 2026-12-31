@@ -47,6 +47,28 @@ void main() {
     }
   });
 
+  test('season dates require evidence for the specific field', () {
+    final mango = raw.firstWhere((one) => one['id'] == 'mangifera-indica');
+    final partial = Species.fromJson({
+      ...mango,
+      'sources': [
+        {
+          'publisher': 'Test',
+          'url': 'https://example.org',
+          'supports': ['floweringMonths'],
+        },
+      ],
+    });
+    expect(partial.floweringMonths, isNotEmpty);
+    expect(partial.fruitingMonths, isEmpty);
+    expect(partial.growthSpeed, isNull);
+    for (final one in library.all) {
+      for (final months in [one.floweringMonths, one.fruitingMonths]) {
+        expect(months, everyElement(inInclusiveRange(1, 12)), reason: one.id);
+      }
+    }
+  });
+
   test('every plant has sources that others can open', () {
     for (final one in library.all) {
       expect(one.sources.length, greaterThanOrEqualTo(2), reason: one.id);

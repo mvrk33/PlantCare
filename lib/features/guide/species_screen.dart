@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/species.dart';
+import '../../state/providers.dart';
 import '../../state/species.dart';
 import '../../state/water.dart';
+import '../../ui/growth_card.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -153,22 +155,7 @@ class SpeciesScreen extends ConsumerWidget {
               ('New plants from', one.propagation.join(', ')),
               ('Good to know', one.tip),
             ]),
-            card('Growth', [
-              (
-                'Height',
-                one.heightCm == null
-                    ? null
-                    : 'Up to ${sizeWords(one.heightCm!)}',
-              ),
-              (
-                'Width',
-                one.widthCm == null ? null : 'Up to ${sizeWords(one.widthCm!)}',
-              ),
-              ('Speed', _capital(one.growthSpeed)),
-              ('Lives', one.lifespan),
-              ('Flowers', monthsWords(one.floweringMonths)),
-              ('Fruit', monthsWords(one.fruitingMonths)),
-            ]),
+            GrowthCard(one, ref.watch(todayProvider)),
             if (one.problems.isNotEmpty || one.pests.isNotEmpty)
               card('When something is wrong', [
                 for (final problem in one.problems)

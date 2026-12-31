@@ -58,6 +58,8 @@ The official GBIF, POWO and USDA terms could not be opened. Read them before usi
 
 ## When something is not known
 
+Growth & seasons only displays a growth field when a catalogue source lists that field in `supports`. Months are typical seasons, not predictions for a particular garden or a harvest date. Missing months are not evidence that a plant never flowers. Personal milestones are dated `[Milestone] YYYY-MM-DD: Event` lines in the plant's notes, not changes to the species record. They follow notes through backup, export and optional sync.
+
 | Case | What the app does |
 |---|---|
 | Species has no care record | Uses its genus or plant type, marked "estimated" |

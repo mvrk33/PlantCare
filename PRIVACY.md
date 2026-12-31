@@ -4,6 +4,8 @@ PlantCare works without an account and has no ads or tracking. Your plants, phot
 
 **Photos** are copied into the app without the place and other hidden data they hold.
 
+**Milestones** are saved in your plant notes. They are included with notes in backups, exports and optional garden sync.
+
 **Backups and exports** go only where you save them. A backup is encrypted with your password. An export is not.
 
 **Android's own backup** is turned off, so no copy goes to Google by itself.

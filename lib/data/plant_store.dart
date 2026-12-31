@@ -9,6 +9,7 @@ import '../domain/care_history.dart';
 import '../domain/care_planner.dart';
 import '../domain/care_rule.dart';
 import '../domain/garden.dart';
+import '../domain/milestone.dart';
 import 'db/app_database.dart';
 import 'db/tables.dart';
 
@@ -231,6 +232,21 @@ class PlantStore {
   );
 
   // Plants
+
+  Future<bool> addMilestone(String id, Milestone entry) =>
+      _db.transaction(() async {
+        final plant = _db.select(_db.plants)
+          ..where((p) => p.id.equals(id) & p.deletedAt.isNull());
+        final notes = (await plant.getSingle()).notes;
+        if (notes.split('\n').contains(entry.line)) return false;
+        await (_db.update(_db.plants)..where((p) => p.id.equals(id))).write(
+          PlantsCompanion(
+            notes: Value(notes.isEmpty ? entry.line : '$notes\n${entry.line}'),
+            updatedAt: Value(nowMillis()),
+          ),
+        );
+        return true;
+      });
 
   /// Adds or changes a plant together with its rules, all or nothing.
   Future<void> savePlant({

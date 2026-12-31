@@ -8,11 +8,13 @@ import '../../domain/calendar_day.dart';
 import '../../domain/care_history.dart';
 import '../../domain/care_rule.dart';
 import '../../domain/garden.dart';
+import '../../domain/milestone.dart';
 import '../../domain/species.dart';
 import '../../state/providers.dart';
 import '../../state/species.dart';
 import '../../state/water.dart';
 import '../../ui/care_facts.dart';
+import '../../ui/growth_card.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -33,6 +35,49 @@ class PlantScreen extends ConsumerStatefulWidget {
 class _PlantScreenState extends ConsumerState<PlantScreen> {
   var _isBusy = false;
   var _isAllShown = false;
+  var _allMilestones = false;
+
+  Future<void> _recordMilestone(Plant plant, CalendarDay today) async {
+    final kind = await showDialog<MilestoneKind>(
+      context: context,
+      builder: (context) => SimpleDialog(
+        title: const Text('What happened?'),
+        children: [
+          for (final kind in MilestoneKind.values)
+            ListTile(
+              title: Text(kind.label),
+              onTap: () => Navigator.pop(context, kind),
+            ),
+        ],
+      ),
+    );
+    if (kind == null || !mounted) return;
+    final now = DateTime(today.year, today.month, today.dayOfMonth);
+    final day = await showDatePicker(
+      context: context,
+      helpText: kind.label,
+      initialDate: now,
+      firstDate: DateTime(1950),
+      lastDate: now,
+    );
+    if (day == null || !mounted) return;
+    final store = ref.read(storeProvider);
+    var added = false;
+    final saved = await _change(() async {
+      added = await store.addMilestone(
+        plant.id,
+        Milestone(CalendarDay.of(day), kind),
+      );
+    });
+    if (saved && mounted) {
+      say(
+        context,
+        added
+            ? '${kind.label} saved in Notes'
+            : 'Already recorded for this day',
+      );
+    }
+  }
 
   /// One change at a time.
   Future<bool> _change(Future<void> Function() change) async {
@@ -130,6 +175,18 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
     final today = view.today;
     final text = Theme.of(context).textTheme;
     final species = ref.watch(speciesProvider).value?.of(plant);
+    final milestones = <Milestone>[];
+    final otherNotes = <String>[];
+    for (final line in plant.notes.split('\n')) {
+      final entry = Milestone.parse(line);
+      if (entry == null) {
+        otherNotes.add(line);
+      } else {
+        milestones.add(entry);
+      }
+    }
+    milestones.sort((a, b) => b.day.compareTo(a.day));
+    final notes = otherNotes.join('\n').trim();
 
     return Scaffold(
       body: SafeArea(
@@ -170,6 +227,48 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
             ),
             if (isAlive) _careCard(plant, view, species),
             if (species != null) _AboutSpecies(species, today),
+            GrowthCard(species, today),
+            TitledCard(
+              title: 'Milestones',
+              children: [
+                if (milestones.isEmpty)
+                  const Text(
+                    'Keep a timeline of new leaves, flowers, harvests and more.',
+                  )
+                else ...[
+                  for (final entry in milestones.take(
+                    _allMilestones ? milestones.length : 3,
+                  ))
+                    CareNote(
+                      Icons.eco_outlined,
+                      dayWords(entry.day, today),
+                      title: entry.kind.label,
+                    ),
+                  if (milestones.length > 3)
+                    TextButton(
+                      onPressed: () =>
+                          setState(() => _allMilestones = !_allMilestones),
+                      child: Text(
+                        _allMilestones
+                            ? 'Show less'
+                            : 'All milestones (${milestones.length})',
+                      ),
+                    ),
+                  TextButton(
+                    onPressed: () => context.push('/plant/${plant.id}/edit'),
+                    child: const Text('Edit or remove in Notes'),
+                  ),
+                ],
+                if (isAlive)
+                  OutlinedButton.icon(
+                    onPressed: _isBusy
+                        ? null
+                        : () => _recordMilestone(plant, today),
+                    icon: const Icon(Icons.add),
+                    label: const Text('Record milestone'),
+                  ),
+              ],
+            ),
             TitledCard(
               title: 'Photos',
               trailing: TextButton.icon(
@@ -208,11 +307,11 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
                   ),
               ],
             ),
-            if (plant.notes.isNotEmpty || plant.acquiredOn != null)
+            if (notes.isNotEmpty || plant.acquiredOn != null)
               TitledCard(
                 title: 'Notes',
                 children: [
-                  if (plant.notes.isNotEmpty) Text(plant.notes),
+                  if (notes.isNotEmpty) Text(notes),
                   if (plant.acquiredOn case final day?)
                     Text(
                       'With you since ${dayInside(day, today)}.',

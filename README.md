@@ -15,6 +15,7 @@ PlantCare
 - **groups care into rounds**, room by room, and never outside the days that are fine for each plant,
 - **asks about the soil** instead of telling you to water, and learns how fast each plant dries,
 - **knows how a plant grows**: in a pot, hanging, in the ground or in a glass of water,
+- **shows growth and seasons** with sourced flowering and fruiting months where available. Open a plant to record dated milestones, from new leaves to harvests. To correct or remove one, edit its line in Notes,
 - **says why** a plant is planned for a day, and how long it can wait,
 - **keeps your garden on your phone.** Start without an account, restore a backup file, or sign in with Google or email to keep your garden on several Android phones. You can also sign in later from Settings. [Privacy](PRIVACY.md)
 

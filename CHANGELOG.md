@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0
+
+- Growth & seasons on each plant and in the guide shows source-backed growth facts and calendars for known flowering and fruiting months. Missing seasons are marked rather than guessed.
+- Record dated milestones for leaves, flowers, fruit, harvests, repotting and pruning. The timeline works offline even for plants outside the guide. Edit the entries in Notes.
+
 ## 0.7.2
 
 - Smaller offline plant photos. All 179 photos and care information remain available without a download.

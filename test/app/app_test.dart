@@ -218,6 +218,32 @@ void main() {
     expect(find.text('Check the soil today'), findsNothing);
   });
 
+  testWidgets(
+    'season ranges span New Year and milestones work without a match',
+    (tester) async {
+      final id = await add('My plant');
+      await start(tester);
+      final router = GoRouterFinder.of(tester);
+      router.go('/guide/mangifera-indica');
+      await settle(tester);
+      expect(find.text('Flowers: December to March'), findsOneWidget);
+      expect(find.text('Fruit: March to June'), findsOneWidget);
+      router.go('/plant/$id');
+      await settle(tester);
+      expect(find.textContaining('No guide match'), findsOneWidget);
+      await tap(tester, find.text('Record milestone'));
+      await tap(tester, find.text('First flower'));
+      await tap(tester, find.text('OK'));
+      final plant = (await store.readGarden()).plant(id)!;
+      expect(plant.notes, contains('[Milestone] 2027-01-04: First flower'));
+      expect(
+        find.textContaining('First flower  Today', findRichText: true),
+        findsOneWidget,
+      );
+      expect(plant.history, isEmpty);
+    },
+  );
+
   testWidgets('sorts the plants of today by the water they take', (
     tester,
   ) async {
@@ -773,6 +799,7 @@ void main() {
         '/guide',
         '/guide/ocimum-tenuiflorum',
         '/guide/adenium-obesum',
+        '/guide/mangifera-indica',
         '/reminders',
         '/names',
         '/water',

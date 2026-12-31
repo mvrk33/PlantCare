@@ -166,21 +166,37 @@ final class Species {
            ),
        ];
 
-  factory Species.fromJson(Map<String, Object?> json) => Species._(
-    json,
-    dryness: Dryness.values.byName(_map(json['water'])['dryness']! as String),
-    localNames: {
-      for (final MapEntry(:key, :value) in _map(json['localNames']).entries)
-        NameLanguage.values.byName(key): [
-          for (final name in value! as List)
-            LocalName(
-              _map(name)['script']! as String,
-              _map(name)['latin']! as String,
-              isChecked: _map(name)['unchecked'] != true,
-            ),
-        ],
-    },
-  );
+  factory Species.fromJson(Map<String, Object?> json) {
+    final supported = {
+      for (final source in json['sources']! as List)
+        ..._texts(_map(source)['supports']),
+    };
+    final facts = Map.of(json);
+    for (final field in const [
+      'growthSpeed',
+      'lifespan',
+      'matureSizeCm',
+      'floweringMonths',
+      'fruitingMonths',
+    ]) {
+      if (!supported.contains(field)) facts.remove(field);
+    }
+    return Species._(
+      facts,
+      dryness: Dryness.values.byName(_map(json['water'])['dryness']! as String),
+      localNames: {
+        for (final MapEntry(:key, :value) in _map(json['localNames']).entries)
+          NameLanguage.values.byName(key): [
+            for (final name in value! as List)
+              LocalName(
+                _map(name)['script']! as String,
+                _map(name)['latin']! as String,
+                isChecked: _map(name)['unchecked'] != true,
+              ),
+          ],
+      },
+    );
+  }
 
   static Map<String, Object?> _map(Object? json) =>
       (json as Map<String, Object?>?) ?? const {};
