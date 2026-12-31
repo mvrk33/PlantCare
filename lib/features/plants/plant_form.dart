@@ -716,6 +716,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
               name: 'Water',
               value: 'About every ${days == 1 ? 'day' : '$days days'}',
             ),
+          waterFactOf(one),
           ...factsOf(one),
         ]),
         if (isAdvised)

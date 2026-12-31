@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+- Which water for which plant: tell the app once whether you have bore, tap or RO water, and its TDS if you know it
+- Today sorts the plants of the round by the water they take. Each plant, the guide and the form for a new plant say it too
+- What is known about salt, fluoride, chlorine and hard water comes from published lists, for 72 plants. For the others the app says that nobody knows, and what is safe
+- The guide can show only plants that take bore water
+- 14 more plants, such as garlic vine, coral vine, ber, snapdragon and curtain creeper
+
 ## 0.5.3
 
 - The page of a plant tells when it was watered, when to look again, its rhythm and its fertiliser, then what it likes and how to see that it is thirsty or too wet. A clear button opens the full care guide

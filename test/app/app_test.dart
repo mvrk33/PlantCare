@@ -206,6 +206,47 @@ void main() {
     expect(find.text('Check the soil today'), findsNothing);
   });
 
+  testWidgets('sorts the plants of today by the water they take', (
+    tester,
+  ) async {
+    for (final (name, kind) in [
+      ('Mamidi', 'Mangifera indica'),
+      ('Jama', 'Psidium guajava'),
+      ('Mani plant', 'Epipremnum aureum'),
+    ]) {
+      await store.savePlant(
+        id: PlantStore.newId(),
+        name: name,
+        today: monday,
+        scientificName: kind,
+        rules: {CareKind.water: CheckRule(Dryness.surface)},
+      );
+    }
+    await start(tester);
+    await tap(tester, find.text('Which water do you have?'));
+    await tap(tester, find.text('Bore water'));
+    await tester.enterText(find.byType(TextField), '900');
+    await tap(tester, find.text('Save'));
+    expect(find.text('Which water for whom'), findsOneWidget);
+    String line(String start) => tester
+        .widgetList<Text>(find.byType(Text))
+        .map((one) => one.textSpan?.toPlainText() ?? '')
+        .firstWhere((one) => one.startsWith(start));
+    expect(line('Rain or RO water:'), contains('Mamidi'));
+    expect(line('Bore water:'), contains('Jama'));
+    expect(line('Bore water, but watch'), contains('Mani plant'));
+    // Also said beside the plant itself.
+    expect(find.text('Rain or RO water'), findsOneWidget);
+    await tap(tester, find.text('Mamidi'));
+    expect(
+      find.textContaining('Better not your bore water', findRichText: true),
+      findsOneWidget,
+    );
+    GoRouterFinder.of(tester).go('/settings');
+    await settle(tester);
+    expect(find.text('Bore water, TDS 900'), findsOneWidget);
+  });
+
   testWidgets('asks once for the language, and then uses it', (tester) async {
     await start(tester, isFirst: true);
     expect(find.text('What do you call your plants?'), findsOneWidget);
@@ -629,6 +670,7 @@ void main() {
         '/guide/adenium-obesum',
         '/reminders',
         '/names',
+        '/water',
         '/plant/new?species=ocimum-tenuiflorum',
       ]) {
         router.go(path);

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/garden.dart';
 import '../../domain/species.dart';
+import '../../domain/water_quality.dart';
 import '../../state/species.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
@@ -18,6 +19,7 @@ enum _Filter {
   hanging('Hanging'),
   water('In water'),
   shade('Little light'),
+  bore('Takes bore water'),
   flowers('Flowers'),
   kitchen('Kitchen'),
   fruit('Fruit and trees'),
@@ -35,6 +37,7 @@ enum _Filter {
     hanging => one.growsIn.contains(GrowsIn.hanging),
     water => one.growsIn.contains(GrowsIn.water),
     shade => [one.light, ...one.lightTolerated].contains(LightLevel.low),
+    bore => one.waterNeeds.salt == SaltTolerance.tolerant,
     flowers => one.category == 'flower',
     kitchen => const {'herb', 'vegetable'}.contains(one.category),
     fruit => const {'fruit', 'tree', 'palm'}.contains(one.category),

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:plantcare/domain/care_rule.dart';
 import 'package:plantcare/domain/garden.dart';
 import 'package:plantcare/domain/species.dart';
+import 'package:plantcare/domain/water_quality.dart';
 
 import '../fake_library.dart';
 
@@ -39,7 +40,7 @@ void main() {
       'pruning', 'floweringMonths', 'fruitingMonths', 'matureSizeCm',
       'growthSpeed', 'lifespan', 'propagation', 'commonPests',
       'commonProblems', 'toxicity', 'difficulty', 'tip', 'isReviewed',
-      'sources', 'photo',
+      'sources', 'photo', 'waterQuality',
     };
     for (final plant in raw) {
       expect(known, containsAll(plant.keys), reason: '${plant['id']}');
@@ -73,6 +74,24 @@ void main() {
     for (final one in library.all.where((one) => one.hasWarning)) {
       expect(one.dangerNote, isNotNull, reason: one.id);
     }
+  });
+
+  test('nothing is told about water without a source', () {
+    for (final plant in raw) {
+      final about = (plant['sources']! as List).where(
+        (source) =>
+            ((source as Map)['supports'] as List).contains('waterQuality'),
+      );
+      final water = plant['waterQuality'] as Map<String, Object?>?;
+      expect(about.isNotEmpty, water != null, reason: '${plant['id']}');
+      if (water == null) continue;
+      expect({'salt', 'avoid', 'byRelative'}, containsAll(water.keys));
+      expect(library.byId('${plant['id']}')!.waterNeeds.isKnown, isTrue);
+    }
+    SaltTolerance? salt(String id) => library.byId(id)!.waterNeeds.salt;
+    expect(salt('mangifera-indica'), SaltTolerance.sensitive);
+    expect(salt('psidium-guajava'), SaltTolerance.tolerant);
+    expect(salt('epipremnum-aureum'), isNull);
   });
 
   test('known dangers are there', () {

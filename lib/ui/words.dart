@@ -6,6 +6,7 @@ import '../domain/care_planner.dart';
 import '../domain/care_rule.dart';
 import '../domain/garden.dart';
 import '../domain/species.dart';
+import '../domain/water_quality.dart';
 
 DateTime _date(CalendarDay day) =>
     DateTime(day.year, day.month, day.dayOfMonth);
@@ -157,6 +158,72 @@ extension DrynessWords on Dryness {
     Dryness.full => 'Cacti, succulents, snake plant',
   };
 }
+
+extension WaterKindWords on WaterKind {
+  String get title => switch (this) {
+    WaterKind.tap => 'Tap water',
+    WaterKind.bore => 'Bore water',
+    WaterKind.pure => 'Rain or RO',
+  };
+}
+
+/// "Bore water, TDS 900".
+String waterWords(HomeWater water) =>
+    [water.kind.title, if (water.tds != null) 'TDS ${water.tds}'].join(', ');
+
+extension WaterFitWords on WaterFit {
+  /// What to fill the can with.
+  String canFor(HomeWater water) => switch (this) {
+    WaterFit.fine => water.kind.title,
+    WaterFit.letStand => 'Tap water that stood for a day',
+    WaterFit.unsure => '${water.kind.title}, but watch the tips of the leaves',
+    WaterFit.purer => 'Rain or RO water',
+  };
+}
+
+/// Two or three words for a list of facts.
+String waterNeedWords(WaterNeeds needs) => switch (needs.salt) {
+  _
+      when needs.avoid.contains(WaterTrouble.fluoride) ||
+          needs.avoid.contains(WaterTrouble.hard) =>
+    'Rain or RO water is best',
+  SaltTolerance.sensitive => 'Low salt, TDS up to 450',
+  SaltTolerance.medium => 'Some salt, TDS up to 1000',
+  SaltTolerance.tolerant => 'Takes bore water, TDS up to 2000',
+  null => 'Not known. TDS up to 450 is safe',
+};
+
+/// The whole advice, for [home] if the user has told.
+String waterAdvice(WaterNeeds needs, HomeWater? home) => [
+  if (home != null)
+    switch (fitOf(needs, home)) {
+      WaterFit.fine => 'Your ${home.kind.title.toLowerCase()} is fine.',
+      WaterFit.letStand =>
+        'Let your tap water stand open for a day, so that the chlorine goes.',
+      WaterFit.unsure =>
+        'Nobody has written how it copes with salty water. If the tips of the '
+            'leaves turn brown, use rain or RO water.',
+      WaterFit.purer =>
+        'Better not your ${home.kind.title.toLowerCase()}. Use rain or RO '
+            'water, or mix it in.',
+    },
+  switch (needs.salt) {
+    SaltTolerance.sensitive => 'It is sensitive to salt: TDS up to 450.',
+    SaltTolerance.medium => 'It takes a little salt: TDS up to about 1000.',
+    SaltTolerance.tolerant => 'It takes salty water: TDS up to about 2000.',
+    null when home == null && needs.avoid.isEmpty =>
+      'No source tells how it copes with salt. TDS up to 450 suits every '
+          'plant.',
+    null => null,
+  },
+  if (needs.avoid.contains(WaterTrouble.fluoride))
+    'Fluoride in tap or bore water can burn the tips of its leaves.',
+  if (needs.avoid.contains(WaterTrouble.hard)) 'It does not like hard water.',
+  if (needs.avoid.contains(WaterTrouble.chlorine) &&
+      home?.kind != WaterKind.tap)
+    'It does not like chlorine: let tap water stand for a day.',
+  if (needs.isByRelative) 'Judged by its close relatives.',
+].nonNulls.join(' ');
 
 extension LightWords on LightLevel {
   String get title => switch (this) {

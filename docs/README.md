@@ -2,7 +2,7 @@
 
 Research and plan, 31 December 2026.
 
-**State:** version 0.5.0 has plants, spaces, photos, the daily round, backup, updates in the app, reminders, a calendar and a guide with 167 plants. Holiday mode comes next.
+**State:** version 0.6.0 has plants, spaces, photos, the daily round, backup, updates in the app, reminders, a calendar and a guide with 181 plants. It also tells which water suits which plant. Signing in to keep the garden on several phones comes next.
 
 **Decided:** PlantCare is its own open-source app. Android only for now. The package name is `io.github.mvrk33.plantcare`.
 

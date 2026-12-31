@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/species.dart';
 import '../../state/species.dart';
+import '../../state/water.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -106,6 +107,10 @@ class SpeciesScreen extends ConsumerWidget {
             ),
             card('Water', [
               ('Water again', one.dryness.title),
+              (
+                'Kind of water',
+                waterAdvice(one.waterNeeds, ref.watch(homeWaterProvider).value),
+              ),
               ('Tip', one.waterNote),
               ('Too much', one.tooMuchWater),
               ('Too little', one.tooLittleWater),

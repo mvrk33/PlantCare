@@ -7,8 +7,10 @@ import '../../domain/care_history.dart';
 import '../../domain/care_planner.dart';
 import '../../domain/care_rule.dart';
 import '../../domain/garden.dart';
+import '../../domain/water_quality.dart';
 import '../../state/providers.dart';
 import '../../state/species.dart';
+import '../../state/water.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -174,6 +176,13 @@ class _CareRowState extends ConsumerState<CareRow> {
       example: ref.watch(examplePhotoProvider(plant.scientificName)),
     );
     final text = Theme.of(context).textTheme;
+    final home = ref.watch(homeWaterProvider).value;
+    final needs = ref.watch(speciesProvider).value?.of(plant)?.waterNeeds;
+    final isPurer =
+        !care.isAnswered &&
+        home != null &&
+        needs != null &&
+        fitOf(needs, home) == WaterFit.purer;
     Widget head(String about, {Widget? trailing}) => Row(
       children: [
         Expanded(
@@ -190,6 +199,14 @@ class _CareRowState extends ConsumerState<CareRow> {
                     children: [
                       Text(plant.name, style: text.titleSmall),
                       Text(about, style: text.bodySmall),
+                      if (isPurer)
+                        Text(
+                          'Rain or RO water',
+                          style: text.bodySmall!.copyWith(
+                            color: colours.water,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                     ],
                   ),
                 ),

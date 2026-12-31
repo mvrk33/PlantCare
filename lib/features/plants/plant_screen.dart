@@ -11,6 +11,7 @@ import '../../domain/garden.dart';
 import '../../domain/species.dart';
 import '../../state/providers.dart';
 import '../../state/species.dart';
+import '../../state/water.dart';
 import '../../ui/care_facts.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
@@ -345,6 +346,13 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
             '${water.dryness.advice}.',
             colour: c.water,
           ),
+        if (species != null)
+          CareNote(
+            Icons.opacity_outlined,
+            waterAdvice(species.waterNeeds, ref.watch(homeWaterProvider).value),
+            title: 'Kind of water:',
+            colour: c.water,
+          ),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -605,7 +613,10 @@ class _AboutSpecies extends ConsumerWidget {
     return TitledCard(
       title: 'What ${names.of(species)} likes',
       children: [
-        FactGrid(factsOf(species, isWithFeed: false)),
+        FactGrid([
+          waterFactOf(species),
+          ...factsOf(species, isWithFeed: false),
+        ]),
         ...notesOf(context, species, today),
         if (species.tooLittleWater case final sign?)
           CareNote(

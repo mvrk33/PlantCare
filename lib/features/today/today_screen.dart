@@ -11,6 +11,7 @@ import '../../ui/words.dart';
 import 'care_row.dart';
 import 'notices.dart';
 import 'today_hero.dart';
+import 'water_groups.dart';
 import 'week_strip.dart';
 
 class TodayScreen extends ConsumerWidget {
@@ -123,6 +124,7 @@ class _BodyState extends State<_Body> {
                         ),
                       ),
                       WeekStrip(view),
+                      WaterGroups(view),
                       if (daily.isNotEmpty)
                         _Room(title: 'Every day', care: daily, view: view),
                       for (final MapEntry(key: id, value: care)

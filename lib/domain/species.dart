@@ -1,6 +1,7 @@
 import 'care_rule.dart';
 import 'garden.dart';
 import 'pictures.dart';
+import 'water_quality.dart';
 
 enum Danger {
   toxic,
@@ -145,6 +146,17 @@ final class Species {
            ),
          _ => null,
        },
+       waterNeeds = WaterNeeds(
+         salt: switch (_map(json['waterQuality'])['salt']) {
+           null => null,
+           final name => SaltTolerance.values.byName(name as String),
+         },
+         avoid: {
+           for (final one in _texts(_map(json['waterQuality'])['avoid']))
+             WaterTrouble.values.byName(one),
+         },
+         isByRelative: _map(json['waterQuality'])['byRelative'] == true,
+       ),
        isReviewed = json['isReviewed'] == true,
        sources = [
          for (final source in (json['sources']! as List))
@@ -241,6 +253,9 @@ final class Species {
   final String? dangerNote;
   final String? tip;
   final SpeciesPhoto? photo;
+
+  /// Which water it takes, also when nothing is known.
+  final WaterNeeds waterNeeds;
 
   /// Whether somebody who knows plants has checked it.
   final bool isReviewed;

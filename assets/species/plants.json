@@ -155,7 +155,8 @@
       "growthSpeed",
       "lifespan",
       "propagation",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -191,6 +192,9 @@
     "artist": "Diamante Phi",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Holy_Basil(Rama,Krishna;Ocimum_tenuiflorum).jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -1782,12 +1786,22 @@
       "pruning"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Kod B",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Red_pepper_from_Ivory_Coast_01.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -2009,12 +2023,22 @@
      "supports": [
       "feeding.everyWeeks"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "User:Luigi Chiesa",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Pomodorini_sulla_pianta.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -2218,12 +2242,22 @@
      "supports": [
       "feeding.everyWeeks"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Joydeep",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Solanum_melongena_24_08_2012_(1).JPG"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -2439,12 +2473,22 @@
       "feeding",
       "temperatureC.min"
      ]
+    },
+    {
+     "url": "https://www.publications.qld.gov.au/dataset/5f866f8d-d47a-430e-aa9f-c97f7c4147d7/resource/3a5809df-f284-4590-bb92-b1085b951fe7/download/salinity-management-handbook-appendixes.pdf",
+     "publisher": "Queensland Government, Salinity management handbook",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Andy / Andrew Fogg from near Cambridge, UK",
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Hibiscus_Brilliant.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -2826,12 +2870,29 @@
       "toxicity"
      ],
      "climate": "USA; toxicity information, not climate-specific"
+    },
+    {
+     "url": "https://www.publications.qld.gov.au/dataset/5f866f8d-d47a-430e-aa9f-c97f7c4147d7/resource/3a5809df-f284-4590-bb92-b1085b951fe7/download/salinity-management-handbook-appendixes.pdf",
+     "publisher": "Queensland Government, Salinity management handbook",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/salt-tolerance-selected-garden-plants",
+     "publisher": "Iowa State University Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Primazega",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Bunga_mawar_putih.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -3029,12 +3090,23 @@
      "supports": [
       "toxicity.people"
      ]
+    },
+    {
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/salt-tolerance-selected-garden-plants",
+     "publisher": "Iowa State University Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Franz Xaver (uploader)",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Tagetes_x_erecta1.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant",
+    "byRelative": true
    }
   },
   {
@@ -3876,7 +3948,8 @@
       "lifespan",
       "growthSpeed",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -3907,12 +3980,22 @@
      "supports": [
       "localNames.ml"
      ]
+    },
+    {
+     "url": "https://www.publications.qld.gov.au/dataset/5f866f8d-d47a-430e-aa9f-c97f7c4147d7/resource/3a5809df-f284-4590-bb92-b1085b951fe7/download/salinity-management-handbook-appendixes.pdf",
+     "publisher": "Queensland Government, Salinity management handbook",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Horacio Cambeiro",
     "license": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Flor_de_Santa_Rita_(Bougainvillea_glabra)_una_especie_de_planta_trepadora_de_la_familia_de_las_Nyctaginaceae_(sobre_Ruta_Provincial_7,_municipio_de_Ruiz_de_Montoya,_Provincia_de_Misiones,_Rep%C3%BAblica_Argentina).jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -4153,12 +4236,29 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://aggie-horticulture.tamu.edu/ornamental/greenhouse-management/managing-soluble-salts",
+     "publisher": "Texas A&M AgriLife Extension",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/salt-tolerance-selected-garden-plants",
+     "publisher": "Iowa State University Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "池田正樹 ( talk )masaki ikeda",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Chrysanthemum_morifolium_08NOV.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -4378,12 +4478,22 @@
       "toxicity"
      ],
      "climate": "Australia; human toxicology, not climate-specific"
+    },
+    {
+     "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1611767/full",
+     "publisher": "Frontiers in Plant Science",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "imbeaul",
     "license": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:2019-08-02_Catharanthus_roseus,_Ifaty,_Madagascar_3.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -4747,7 +4857,8 @@
       "lifespan",
       "growthSpeed",
       "propagation",
-      "difficulty"
+      "difficulty",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -4824,6 +4935,9 @@
     "artist": "Martin Olsson",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Snake_plant.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -5299,7 +5413,8 @@
       "feeding",
       "commonPests",
       "commonProblems",
-      "toxicity"
+      "toxicity",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -5328,12 +5443,25 @@
      "supports": [
       "temperatureC.min"
      ]
+    },
+    {
+     "url": "https://hortscans.ces.ncsu.edu/uploads/d/o/does_pea_53ff9244b7e3a.pdf",
+     "publisher": "NC State Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Peter Fiskerstrand",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:SpathiphyllumWallisii.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive",
+    "avoid": [
+     "fluoride"
+    ]
    }
   },
   {
@@ -5699,7 +5827,8 @@
       "tip",
       "difficulty",
       "toxicity.cats",
-      "toxicity.dogs"
+      "toxicity.dogs",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -5719,12 +5848,33 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://aggie-horticulture.tamu.edu/ornamental/greenhouse-management/managing-soluble-salts",
+     "publisher": "Texas A&M AgriLife Extension",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://hortscans.ces.ncsu.edu/uploads/d/o/does_pea_53ff9244b7e3a.pdf",
+     "publisher": "NC State Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Juan Carlos Fonseca Mata",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Malamadre_(Chlorophytum_comosum).jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive",
+    "avoid": [
+     "fluoride",
+     "chlorine"
+    ]
    }
   },
   {
@@ -6448,7 +6598,8 @@
       "commonProblems",
       "toxicity",
       "difficulty",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -6489,6 +6640,9 @@
     "artist": "Forest & Kim Starr",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Starr_011104-0040_Aloe_vera.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -6970,7 +7124,8 @@
       "commonPests",
       "commonProblems",
       "difficulty",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -7005,12 +7160,22 @@
       "description"
      ],
      "climate": "India; varied climates"
+    },
+    {
+     "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1611767/full",
+     "publisher": "Frontiers in Plant Science",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Gothika",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Portulaca_grandiflora4.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -7155,7 +7320,8 @@
       "lifespan",
       "propagation",
       "commonPests",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "United Kingdom; cool temperate, indoor/greenhouse cultivation"
     },
@@ -7187,6 +7353,11 @@
     "artist": "Kurt Stüber [1]",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Echeveria_elegans0.jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "fluoride"
+    ]
    }
   },
   {
@@ -7871,7 +8042,8 @@
       "propagation",
       "commonProblems",
       "difficulty",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -7895,7 +8067,8 @@
       "commonProblems",
       "toxicity",
       "difficulty",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -7914,12 +8087,26 @@
       "toxicity"
      ],
      "climate": "North America; animal toxicology not climate-specific"
+    },
+    {
+     "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+     "publisher": "University of Georgia Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Forest and Kim Starr",
     "license": "CC BY 3.0 us",
     "page": "https://commons.wikimedia.org/wiki/File:Starr-110330-3595-Dracaena_sanderiana-habit-Garden_of_Eden_Keanae-Maui_(24453630723).jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "fluoride",
+     "chlorine"
+    ],
+    "byRelative": true
    }
   },
   {
@@ -8097,7 +8284,8 @@
       "humidity",
       "temperatureC",
       "water",
-      "light"
+      "light",
+      "waterQuality"
      ],
      "climate": "UK; indoor tropical cultivation"
     }
@@ -8106,6 +8294,11 @@
     "artist": "Louise Wolff -- darina 23:22, 6 May 2005 (UTC)",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Colpfl05.jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "hard"
+    ]
    }
   },
   {
@@ -8337,12 +8530,22 @@
       "monsoonCare"
      ],
      "climate": "India; mango orchard phenology and canopy management"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Billjones94",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Mangoes_(Magnifera_indica)_from_India.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -8614,12 +8817,22 @@
      "supports": [
       "temperatureC.min"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Onjacktallcuca",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Lim%C3%A3o_Citrus_Aurantifolia.JPG"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -8794,7 +9007,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Tamil Nadu, India; tropical and subtropical field cultivation"
     },
@@ -8825,12 +9039,22 @@
       "floweringMonths"
      ],
      "climate": "Mumbai, Maharashtra; tropical monsoon"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Fuadsyazwan ( talk )",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Apple_Guava.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -9069,12 +9293,22 @@
       "difficulty"
      ],
      "climate": "Florida, USA; tropical to humid subtropical home gardens"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Phyzome is Tim McCormack",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Carica_papaya_-_papaya_-_var-tropical_dwarf_papaya_-_desc-fruit.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -9259,7 +9493,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "monsoonCare"
+      "monsoonCare",
+      "waterQuality"
      ],
      "climate": "Tamil Nadu, India; tropical and subtropical field cultivation"
     },
@@ -9299,12 +9534,22 @@
       "description"
      ],
      "climate": "India; varied climates"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Alabama Extension",
     "license": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File:Bananas_(Alabama_Extension).jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -9469,7 +9714,8 @@
       "commonPests",
       "commonProblems",
       "light",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "South India; tropical and subtropical monsoon"
     },
@@ -9515,12 +9761,22 @@
       "tip"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "H. Zell",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Punica_granatum_004.JPG"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -10105,7 +10361,8 @@
       "soil",
       "matureSizeCm",
       "propagation",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -10142,12 +10399,22 @@
       "monsoonCare"
      ],
      "climate": "South India; tropical and subtropical monsoon"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Forest & Kim Starr",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Starr_031209-0059_Cocos_nucifera.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -10350,7 +10617,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "South India; tropical and subtropical monsoon"
     }
@@ -10359,6 +10627,9 @@
     "artist": "In Transit",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Indian_Gooseberry.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -10566,12 +10837,22 @@
       "monsoonCare"
      ],
      "climate": "Tamil Nadu, India; tropical monsoon"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Earth100",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Hong_Kong_Okra_Aug_25_2012.JPG"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -11331,12 +11612,22 @@
       "toxicity.cats",
       "toxicity.dogs"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Bff",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Cucumis_sativus20090812_497.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -11524,12 +11815,23 @@
       "lifespan"
      ],
      "climate": "Tamil Nadu, India; tropical monsoon"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "fr:User:Jeantosti",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Courge.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium",
+    "byRelative": true
    }
   },
   {
@@ -12724,12 +13026,22 @@
      "supports": [
       "toxicity.people"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Rasbak",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Spinazie_vrouwelijke_plant_(Spinacia_oleracea_female_plant).jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -13114,12 +13426,22 @@
      "supports": [
       "toxicity.people"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Rainer Zenz",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Romaine_lettuce.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -13329,12 +13651,22 @@
      "supports": [
       "toxicity.people"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "MarkBuckawicki",
     "license": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File:Carrots_on_Display.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -13477,7 +13809,8 @@
       "soil",
       "growthSpeed",
       "lifespan",
-      "propagation"
+      "propagation",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -13502,8 +13835,18 @@
       "localNames"
      ],
      "climate": "Andhra Pradesh, India; language reference, not cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
-   ]
+   ],
+   "waterQuality": {
+    "salt": "tolerant"
+   }
   },
   {
    "id": "raphanus-raphanistrum-subsp-sativus",
@@ -13682,12 +14025,22 @@
      "supports": [
       "toxicity.people"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Self, en:User:Jengod",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Radish_3371103037_4ab07db0bf_o.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -13895,12 +14248,22 @@
       "localNames"
      ],
      "climate": "Andhra Pradesh, India; language reference, not cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Rainer Haessner",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Field_with_onions.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -14124,12 +14487,22 @@
       "toxicity"
      ],
      "climate": "USA; veterinary toxicology, not climate-specific"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Ivar Leidus",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Garlic_bulbs_and_cloves.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -14296,12 +14669,22 @@
       "tip"
      ],
      "climate": "Tamil Nadu; tropical monsoon and cooler hill cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "HeraldDesa at English Wikipedia",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Lobia.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -14497,12 +14880,22 @@
       "tip"
      ],
      "climate": "Tamil Nadu; tropical monsoon and cooler hill cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Renee Comet (photographer) AV Number: AV-9400-4164",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:NCI_peas_in_pod.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -14676,12 +15069,22 @@
       "toxicity"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Rasbak",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Snijboon_peulen_Phaseolus_vulgaris.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -14863,15 +15266,26 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Tamil Nadu; tropical monsoon and cooler hill cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "த*உழவன்",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Cluster_bean-guar-Cyamopsis_psoralioides-Cyamopsis_tetragonolobus-TAMIL_NADU73.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -15076,12 +15490,22 @@
       "toxicity"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Taken by Fanghong",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:DolichosLablab3.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -15202,12 +15626,22 @@
       "light",
       "water"
      ]
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Jon Sullivan",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Helianthus_annuus_exposed_2004-05-22.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -15473,12 +15907,24 @@
       "toxicity.cats",
       "toxicity.dogs"
      ]
+    },
+    {
+     "url": "https://hortscans.ces.ncsu.edu/uploads/d/o/does_pea_53ff9244b7e3a.pdf",
+     "publisher": "NC State Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Tequila 13:54, 24 June 2007 (UTC)",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Chamaedorea_elegans.jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "fluoride"
+    ]
    }
   },
   {
@@ -15597,6 +16043,41 @@
     "artist": "Suyash.dwivedi",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Clitoria_ternatea_-_Asian_pigeonwings_in_Bhopal,_India_September_2025.jpg"
+   },
+   "synonyms": [
+    "Clitoria albiflora"
+   ],
+   "origin": "Cape Verde, tropical and southern Africa and the Arabian Peninsula, according to Kew.",
+   "soil": "Well-drained fertile loam; tolerates a range of soil textures.",
+   "growthSpeed": "fast",
+   "lifespan": "Perennial climber in tropical climates.",
+   "propagation": [
+    "seed"
+   ],
+   "difficulty": "easy",
+   "tip": "Give young stems a support to twine around.",
+   "localNames": {
+    "hi": [
+     {
+      "script": "अपराजिता",
+      "latin": "Aparajita",
+      "unchecked": true
+     }
+    ],
+    "kn": [
+     {
+      "script": "ಗಿರಿಕನ್ನೆ",
+      "latin": "Girikanne",
+      "unchecked": true
+     }
+    ],
+    "mr": [
+     {
+      "script": "गोकर्ण",
+      "latin": "Gokurna",
+      "unchecked": true
+     }
+    ]
    }
   },
   {
@@ -15939,12 +16420,22 @@
       "tip"
      ],
      "climate": "Tamil Nadu; tropical monsoon and cooler hills"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Llez",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -16167,12 +16658,22 @@
       "toxicity"
      ],
      "climate": "USA; veterinary toxicology"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Nick29",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Papacriollacolombiana.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -17046,7 +17547,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; equatorial humid tropics"
     }
@@ -17055,6 +17557,9 @@
     "artist": "HK Arun",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Manilkara_Zapota_in_HK.JPG"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -17216,12 +17721,23 @@
       "tip"
      ],
      "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Chirocca77",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Pomme_cannelle_ou_zato.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive",
+    "byRelative": true
    }
   },
   {
@@ -17408,15 +17924,26 @@
       "lifespan",
       "propagation",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "India; tropical and subtropical monsoon climates"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "কামরুল ইসলাম শাহীন",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Syzygium_cumini_plant.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -17818,12 +18345,22 @@
       "tip"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Silverije",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Smokve_na_grani.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -17984,12 +18521,22 @@
       "propagation"
      ],
      "climate": "Indian tropical and subtropical hill cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Zulf",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Markisa_madu_manis_seperti_kamu.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -18322,12 +18869,22 @@
       "tip"
      ],
      "climate": "North Carolina and temperate container cultivation"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Zulf",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Nanas_variegata_cheche.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -18497,12 +19054,22 @@
       "tip"
      ],
      "climate": "India; subtropical plains and temperate hills"
+    },
+    {
+     "url": "https://www.fao.org/4/t0234e/T0234E03.htm",
+     "publisher": "FAO, Water quality for agriculture",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Formulax (uploader)",
     "license": "CC BY-SA 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Strawberries.JPG"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -18807,12 +19374,29 @@
       "lifespan"
      ],
      "climate": "United Kingdom; temperate"
+    },
+    {
+     "url": "https://agrilife.org/elpaso/files/2018/06/08-Evaluation-of-Salt-Tolerance-of-Bedding-Plants.pdf",
+     "publisher": "Texas A&M AgriLife Research, El Paso",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://aggie-horticulture.tamu.edu/ornamental/greenhouse-management/managing-soluble-salts",
+     "publisher": "Texas A&M AgriLife Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Conrado (uploader)",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Petunia1.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -18973,12 +19557,30 @@
       "floweringMonths"
      ],
      "climate": "Bundelkhand, Uttar Pradesh; hot summers, monsoon and cool winters"
+    },
+    {
+     "url": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2025.1611767/full",
+     "publisher": "Frontiers in Plant Science",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/salt-tolerance-selected-garden-plants",
+     "publisher": "Iowa State University Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Ermell",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Zinnienbl%C3%BCte_Zinnia_elegans_stack15_20190722-RM-7222254.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive",
+    "byRelative": true
    }
   },
   {
@@ -20302,7 +20904,8 @@
       "commonPests",
       "commonProblems",
       "toxicity",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -20319,6 +20922,9 @@
     "artist": "Forest & Kim Starr",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Starr_031108-0220_Philodendron_bipinnatifidum.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -20476,12 +21082,33 @@
       "toxicity"
      ],
      "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://hortscans.ces.ncsu.edu/uploads/d/o/does_pea_53ff9244b7e3a.pdf",
+     "publisher": "NC State Extension",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+     "publisher": "University of Georgia Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Chhe ( talk )",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:CalatheaLancifolia.jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "fluoride",
+     "chlorine"
+    ],
+    "byRelative": true
    }
   },
   {
@@ -20612,7 +21239,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -20636,12 +21264,32 @@
       "propagation"
      ],
      "climate": "UK; cool temperate, protected cultivation where needed"
+    },
+    {
+     "url": "https://hortscans.ces.ncsu.edu/uploads/d/o/does_pea_53ff9244b7e3a.pdf",
+     "publisher": "NC State Extension",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+     "publisher": "University of Georgia Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Krzysztof Ziarnek, Kenraiz",
     "license": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Calathea_fasciata_kz2.jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "fluoride",
+     "chlorine"
+    ]
    }
   },
   {
@@ -20758,7 +21406,8 @@
       "lifespan",
       "propagation",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -20769,12 +21418,32 @@
       "toxicity"
      ],
      "climate": "Florida; humid subtropical; indoor cultivation"
+    },
+    {
+     "url": "https://hortscans.ces.ncsu.edu/uploads/d/o/does_pea_53ff9244b7e3a.pdf",
+     "publisher": "NC State Extension",
+     "supports": [
+      "waterQuality"
+     ]
+    },
+    {
+     "url": "https://fieldreport.caes.uga.edu/publications/B1318/",
+     "publisher": "University of Georgia Extension",
+     "supports": [
+      "waterQuality"
+     ]
     }
    ],
    "photo": {
     "artist": "Kurt Stüber [1]",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Maranta_leuconeura3.jpg"
+   },
+   "waterQuality": {
+    "avoid": [
+     "fluoride",
+     "chlorine"
+    ]
    }
   },
   {
@@ -21337,7 +22006,8 @@
       "growthSpeed",
       "propagation",
       "toxicity",
-      "commonProblems"
+      "commonProblems",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -21362,6 +22032,9 @@
     "artist": "Sun Jiao (Interaccoonale)",
     "license": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Tradescantia_pallida-IMG_20180707_120135.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -23385,7 +24058,8 @@
       "propagation",
       "commonPests",
       "difficulty",
-      "monsoonCare"
+      "monsoonCare",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -23419,6 +24093,9 @@
     "artist": "Franz Xaver",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Crinum_asiaticum_1.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -24186,7 +24863,8 @@
       "commonPests",
       "commonProblems",
       "toxicity",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -24223,6 +24901,9 @@
     "artist": "Alvesgaspar",
     "license": "CC BY 2.5",
     "page": "https://commons.wikimedia.org/wiki/File:Nerium_oleander_flowers_leaves.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -24545,7 +25226,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -24605,6 +25287,9 @@
     "artist": "Forest & Kim Starr",
     "license": "CC BY 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Starr_031108-3166_Hamelia_patens.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -25378,7 +26063,8 @@
       "matureSizeCm",
       "water",
       "soil",
-      "propagation"
+      "propagation",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -25401,7 +26087,8 @@
       "commonPests",
       "commonProblems",
       "toxicity",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "North Carolina, USA; humid subtropical to temperate"
     },
@@ -25421,6 +26108,9 @@
     "artist": "Cdpanic at English Wikipedia",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Kalanchoe.blossfeldiana.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -25832,7 +26522,8 @@
       "lifespan",
       "propagation",
       "commonProblems",
-      "toxicity"
+      "toxicity",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -25874,6 +26565,9 @@
     "artist": "Ezra Katz",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Euphorbia_Milii_flowers.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -26192,7 +26886,8 @@
       "commonPests",
       "commonProblems",
       "toxicity",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -26230,6 +26925,9 @@
     "artist": "Zachi Evenor and MathKnight",
     "license": "CC BY 2.0",
     "page": "https://commons.wikimedia.org/wiki/File:Plumeria-wiki-Zachi-Evenor-001a.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -26527,7 +27225,8 @@
       "commonPests",
       "commonProblems",
       "lifespan",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -26545,6 +27244,9 @@
     "artist": "Averette",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Royal_Poinciana.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
    }
   },
   {
@@ -28263,7 +28965,8 @@
       "propagation",
       "commonPests",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "Tamil Nadu, India; seasonally dry tropical monsoon"
     },
@@ -28281,6 +28984,9 @@
     "artist": "B.navez",
     "license": "CC BY 2.5",
     "page": "https://commons.wikimedia.org/wiki/File:Tamarindus_indica_pods.JPG"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
    }
   },
   {
@@ -28814,7 +29520,8 @@
       "lifespan",
       "propagation",
       "commonPests",
-      "commonProblems"
+      "commonProblems",
+      "waterQuality"
      ],
      "climate": "Singapore; humid equatorial tropical"
     },
@@ -28844,6 +29551,9 @@
     "artist": "Mailamal",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Averrhoa_carambola_Fruit.JPG"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -29029,7 +29739,8 @@
       "soil",
       "propagation",
       "commonProblems",
-      "tip"
+      "tip",
+      "waterQuality"
      ],
      "climate": "South Florida, USA; humid subtropical"
     }
@@ -29038,6 +29749,9 @@
     "artist": "Barry Fitzgerald, USDA",
     "license": "Public domain",
     "page": "https://commons.wikimedia.org/wiki/File:Lychee.jpg"
+   },
+   "waterQuality": {
+    "salt": "sensitive"
    }
   },
   {
@@ -29849,6 +30563,1528 @@
     "artist": "J.M.Garg",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Flowers_%26_leaves_I_IMG_1864.jpg"
+   }
+  },
+  {
+   "scientificName": "Petrea volubilis",
+   "family": "Verbenaceae",
+   "englishNames": [
+    "Sandpaper vine",
+    "Queen's wreath",
+    "Purple wreath"
+   ],
+   "nativeToIndia": false,
+   "origin": "Tropical and subtropical America.",
+   "category": "climber",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A woody climbing plant with rough, sandpaper-like leaves. Hanging clusters carry violet star-shaped flowers.",
+   "light": {
+    "best": "full_sun",
+    "tolerates": [
+     "some_sun"
+    ]
+   },
+   "water": {
+    "note": "Water moderately and let excess water drain.",
+    "dryness": "surface"
+   },
+   "monsoonCare": "Keep the potting mix free-draining during prolonged rain.",
+   "soil": "Fertile, moist, well-drained loam.",
+   "matureSizeCm": {
+    "height": 600
+   },
+   "growthSpeed": "medium",
+   "lifespan": "Perennial.",
+   "propagation": [
+    "seed",
+    "hardwood cutting"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Give the vine firm support; too much shade can reduce flowering.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:330591-2",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/4/1471",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "description",
+      "light",
+      "water",
+      "monsoonCare",
+      "soil",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan",
+      "propagation",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/petrea-volubilis/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "lifespan",
+      "tip",
+      "waterQuality"
+     ],
+     "climate": "North Carolina, USA; humid subtropical to temperate"
+    }
+   ],
+   "localNames": {},
+   "id": "petrea-volubilis",
+   "isReviewed": false,
+   "photo": {
+    "artist": "João Medeiros",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Petrea_volubilis.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
+   }
+  },
+  {
+   "scientificName": "Beaumontia grandiflora",
+   "family": "Apocynaceae",
+   "englishNames": [
+    "Easter lily vine",
+    "Herald's trumpet",
+    "Nepal trumpet flower"
+   ],
+   "localNames": {
+    "kn": [
+     {
+      "script": "ಗುಲ್ಮಂಜರಿ",
+      "latin": "Gulmanjari",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": true,
+   "origin": "Indian subcontinent to southern China and mainland Southeast Asia.",
+   "category": "climber",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A vigorous woody climber with glossy oval leaves. Fragrant cream-white flowers are large and trumpet-shaped.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "Water moderately and keep the soil well drained.",
+    "dryness": "surface"
+   },
+   "soil": "Fertile, well-drained loam.",
+   "matureSizeCm": {
+    "height": 2000
+   },
+   "growthSpeed": "medium",
+   "lifespan": "Perennial climber.",
+   "propagation": [
+    "seed"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Use a sturdy, spacious support; this vine can become very large.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77539-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/6/3611",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan",
+      "propagation",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Nepal%20Trumpet%20Flower.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "localNames",
+      "description"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "id": "beaumontia-grandiflora",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Tatiana Gerus from Brisbane, Australia",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Beaumontia_grandiflora_(1).jpg"
+   }
+  },
+  {
+   "scientificName": "Antirrhinum majus",
+   "family": "Plantaginaceae",
+   "englishNames": [
+    "Garden snapdragon",
+    "Common snapdragon",
+    "Dog flower"
+   ],
+   "nativeToIndia": false,
+   "origin": "Northern Spain to southern central and eastern France.",
+   "category": "flower",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "An upright flowering plant with distinctive two-lipped flowers. Cultivars come in many colours and heights.",
+   "light": {
+    "best": "full_sun",
+    "tolerates": [
+     "some_sun"
+    ],
+    "note": "It performs poorly in intense summer heat."
+   },
+   "water": {
+    "note": "Keep the mix moist but well drained; water at soil level.",
+    "dryness": "surface"
+   },
+   "monsoonCare": "Protect flowers from prolonged rain and ensure good air movement.",
+   "soil": "Rich, moist, freely draining soil.",
+   "matureSizeCm": {
+    "height": 91
+   },
+   "lifespan": "Short-lived perennial, often grown as an annual.",
+   "propagation": [
+    "seed"
+   ],
+   "commonProblems": [
+    {
+     "sign": "Powdery or spotted leaves",
+     "likelyCauses": [
+      "Rust",
+      "Fungal leaf spot"
+     ]
+    },
+    {
+     "sign": "Wilt or rotting roots",
+     "likelyCauses": [
+      "Root rot"
+     ]
+    }
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Grow in the cooler part of the year and support tall stems.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:799180-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/antirrhinum-majus/common-name/common-snapdragon/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "monsoonCare",
+      "soil",
+      "matureSizeCm",
+      "lifespan",
+      "commonProblems",
+      "tip"
+     ],
+     "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.aspca.org/pet-care/aspca-poison-control/toxic-and-non-toxic-plants/garden-snapdragon",
+     "publisher": "ASPCA",
+     "supports": [
+      "toxicity"
+     ],
+     "climate": "USA; animal toxicology, not climate-specific"
+    },
+    {
+     "url": "https://yardandgarden.extension.iastate.edu/how-to/salt-tolerance-selected-garden-plants",
+     "publisher": "Iowa State University Extension",
+     "supports": [
+      "waterQuality"
+     ]
+    }
+   ],
+   "localNames": {},
+   "id": "antirrhinum-majus",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Sarbast.T.Hameed",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Antirrhinum_Majus.jpg"
+   },
+   "waterQuality": {
+    "salt": "medium"
+   }
+  },
+  {
+   "scientificName": "Celosia argentea",
+   "family": "Amaranthaceae",
+   "englishNames": [
+    "Silver cockscomb",
+    "Plumed cockscomb",
+    "Celosia"
+   ],
+   "localNames": {
+    "hi": [
+     {
+      "script": "मोरशिखा",
+      "latin": "Morshikha",
+      "unchecked": true
+     }
+    ],
+    "bn": [
+     {
+      "script": "শ্বেত মুরগাফুল",
+      "latin": "Swet murgha-phul",
+      "unchecked": true
+     }
+    ],
+    "gu": [
+     {
+      "script": "લાંપડી",
+      "latin": "Lampadi",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": false,
+   "origin": "Tropical Africa, according to Kew.",
+   "category": "flower",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "An annual herb with soft leaves and colourful flower heads. Cultivated forms may have feathery plumes or crested heads.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "Water moderately in well-drained soil.",
+    "tooMuch": "Root rot; crowded wet flowers may rot.",
+    "dryness": "surface"
+   },
+   "monsoonCare": "Give plants space and shelter flower heads from prolonged heavy rain.",
+   "soil": "Well-drained soil enriched with organic matter.",
+   "pruning": "Remove faded flowers before seeds spread if self-seeding is unwanted.",
+   "matureSizeCm": {
+    "height": 46
+   },
+   "lifespan": "Annual.",
+   "propagation": [
+    "seed"
+   ],
+   "commonPests": [
+    "Snails",
+    "Slugs",
+    "Aphids",
+    "Spider mites"
+   ],
+   "commonProblems": [
+    {
+     "sign": "Rotting flowers",
+     "likelyCauses": [
+      "Crowding",
+      "Prolonged rain and high humidity"
+     ]
+    },
+    {
+     "sign": "Root rot",
+     "likelyCauses": [
+      "Overwatering"
+     ]
+    }
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Deadhead spent flowers because this plant can reseed and become weedy.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:316350-2",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin",
+      "lifespan"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/celosia-argentea/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "monsoonCare",
+      "soil",
+      "pruning",
+      "matureSizeCm",
+      "lifespan",
+      "propagation",
+      "commonPests",
+      "commonProblems",
+      "tip"
+     ],
+     "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Silver%20Cockscomb.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "localNames"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "id": "celosia-argentea",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Kaerumy",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Purple_Celosia_Argentea.jpg"
+   }
+  },
+  {
+   "scientificName": "Ziziphus mauritiana",
+   "family": "Rhamnaceae",
+   "englishNames": [
+    "Indian jujube",
+    "Indian plum",
+    "Ber"
+   ],
+   "localNames": {
+    "hi": [
+     {
+      "script": "बेर",
+      "latin": "Ber",
+      "unchecked": true
+     }
+    ],
+    "kn": [
+     {
+      "script": "ಬದರಿ",
+      "latin": "Badari",
+      "unchecked": true
+     }
+    ],
+    "bn": [
+     {
+      "script": "বরই",
+      "latin": "Boroi",
+      "unchecked": true
+     }
+    ],
+    "gu": [
+     {
+      "script": "બોર",
+      "latin": "Bor",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": true,
+   "origin": "A broad native range from Africa through tropical Asia to Australia.",
+   "category": "fruit",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A thorny shrub or small tree with shiny leaves and pale undersides. Its fruits change from green to yellow, orange or reddish brown as they mature.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "Water young trees during establishment; provide water during early fruiting.",
+    "dryness": "half"
+   },
+   "monsoonCare": "Plant young trees at the start of the rainy season and prevent standing water.",
+   "soil": "Fertile, well-drained loam; tolerates dry conditions.",
+   "feeding": {
+    "note": "TNAU recommends manuring immediately after pruning established trees."
+   },
+   "pruning": "Train young trees to a strong framework; TNAU recommends thinning crowded branches in February or March.",
+   "matureSizeCm": {
+    "height": 1200
+   },
+   "lifespan": "Perennial.",
+   "propagation": [
+    "seed",
+    "grafting",
+    "budding"
+   ],
+   "commonPests": [
+    "Fruit fly"
+   ],
+   "commonProblems": [
+    {
+     "sign": "Damaged fruit",
+     "likelyCauses": [
+      "Fruit fly"
+     ]
+    }
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Select a budded variety when you want predictable fruit quality.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:719349-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/3/2/3204",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "matureSizeCm",
+      "lifespan",
+      "propagation"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://agritech.tnau.ac.in/horticulture/horti_fruits_ber.html",
+     "publisher": "TNAU",
+     "supports": [
+      "water",
+      "monsoonCare",
+      "feeding",
+      "pruning",
+      "propagation",
+      "commonPests",
+      "commonProblems",
+      "tip",
+      "waterQuality"
+     ],
+     "climate": "Tamil Nadu, India; arid and semi-arid areas"
+    },
+    {
+     "url": "https://skuastjammu.ac.in/admin/backend/news/1646993736package.pdf.pdf#page=42",
+     "publisher": "SKUAST Jammu",
+     "supports": [
+      "scientificName",
+      "nativeToIndia",
+      "water",
+      "soil",
+      "propagation"
+     ],
+     "climate": "Jammu, India; hot dry summers and subtropical winters"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Ber.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "localNames"
+     ],
+     "climate": "India; varied climates"
+    },
+    {
+     "url": "https://www.fao.org/4/y4263e/y4263e0e.htm",
+     "publisher": "FAO, Agricultural drainage water management",
+     "supports": [
+      "waterQuality"
+     ]
+    }
+   ],
+   "id": "ziziphus-mauritiana",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Harvinder Chandigarh",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ziziphus_mauritiana.jpg"
+   },
+   "waterQuality": {
+    "salt": "tolerant"
+   }
+  },
+  {
+   "scientificName": "Argyreia nervosa",
+   "family": "Convolvulaceae",
+   "englishNames": [
+    "Elephant creeper",
+    "Woolly morning glory",
+    "Silver morning glory"
+   ],
+   "localNames": {
+    "hi": [
+     {
+      "script": "विधारा",
+      "latin": "Vidhara",
+      "unchecked": true
+     }
+    ],
+    "kn": [
+     {
+      "script": "ಸಮುದ್ರ ಬಳ್ಳಿ",
+      "latin": "Samudra balli",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": true,
+   "origin": "Indian subcontinent to Myanmar.",
+   "category": "climber",
+   "places": [
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A vigorous woody vine with large heart-shaped leaves and silvery, hairy undersides. Pink or lavender trumpet-shaped flowers grow in clusters.",
+   "light": {
+    "best": "full_sun",
+    "tolerates": [
+     "some_sun"
+    ],
+    "note": "Young seedlings grow best in partial shade."
+   },
+   "water": {
+    "note": "Water moderately in well-drained soil.",
+    "tooMuch": "Root rot.",
+    "dryness": "surface"
+   },
+   "monsoonCare": "Provide strong drainage and keep growth from covering other plants.",
+   "soil": "Well-drained, slightly acidic soil.",
+   "pruning": "Keep the vine contained; excessive tip pruning can reduce flowers.",
+   "floweringMonths": [
+    3,
+    4,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "matureSizeCm": {
+    "height": 1500
+   },
+   "growthSpeed": "fast",
+   "lifespan": "Perennial climber.",
+   "commonProblems": [
+    {
+     "sign": "Rotting roots",
+     "likelyCauses": [
+      "Poor drainage"
+     ]
+    }
+   ],
+   "toxicity": {
+    "people": "toxic",
+    "cats": "unknown",
+    "dogs": "unknown",
+    "note": "The seeds are poisonous."
+   },
+   "tip": "Give this large climber ample root space and a strong support, and prevent it from smothering other plants.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:265238-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1314",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "monsoonCare",
+      "soil",
+      "pruning",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan",
+      "commonProblems",
+      "toxicity",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Elephant%20Creeper.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "localNames",
+      "description",
+      "floweringMonths",
+      "toxicity"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "id": "argyreia-nervosa",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Patrice78500",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:Argyreia_nervosa.JPG"
+   }
+  },
+  {
+   "scientificName": "Mansoa alliacea",
+   "family": "Bignoniaceae",
+   "englishNames": [
+    "Garlic vine"
+   ],
+   "localNames": {
+    "ta": [
+     {
+      "script": "வெளுத்துள்ளிச் செடி",
+      "latin": "Veluthulli Chedi",
+      "unchecked": true
+     }
+    ],
+    "kn": [
+     {
+      "script": "ಬೆಳ್ಳುಳ್ಳಿ ಬಳ್ಳಿ",
+      "latin": "Bellulli balli",
+      "unchecked": true
+     }
+    ],
+    "mr": [
+     {
+      "script": "लसण्या",
+      "latin": "Lasanya",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": false,
+   "origin": "Lesser Antilles to tropical South America.",
+   "category": "climber",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A woody vine or scrambling shrub whose crushed leaves smell of garlic. Purple flowers fade through lavender towards white.",
+   "pruning": "Trim after flowering to control the shape.",
+   "matureSizeCm": {
+    "height": 300
+   },
+   "lifespan": "Woody perennial.",
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Crush a leaf gently to check for the distinctive garlic scent.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/152672-2",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin",
+      "category"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Garlic%20Vine.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "localNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "pruning",
+      "matureSizeCm",
+      "lifespan",
+      "tip"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "id": "mansoa-alliacea",
+   "water": {
+    "dryness": "surface"
+   },
+   "isReviewed": false,
+   "photo": {
+    "artist": "Praveen Grao",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Mansoa_alliacea.jpg"
+   }
+  },
+  {
+   "scientificName": "Tarlmounia elliptica",
+   "synonyms": [
+    "Vernonia elliptica",
+    "Vernonia elaeagnifolia"
+   ],
+   "family": "Asteraceae",
+   "englishNames": [
+    "Curtain creeper"
+   ],
+   "localNames": {
+    "hi": [
+     {
+      "script": "पर्दा बेल",
+      "latin": "Parda bel",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": false,
+   "origin": "Southern Yunnan in China to Malaya; introduced in India according to Kew.",
+   "category": "climber",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A fast-growing plant whose long thin stems hang in a curtain. It has small green leaves and clusters of pale flowers.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "It prefers little water; avoid keeping the roots constantly wet.",
+    "dryness": "half"
+   },
+   "growthSpeed": "fast",
+   "lifespan": "Evergreen perennial.",
+   "propagation": [
+    "stem cutting"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Provide a high ledge or support so the stems can hang down freely.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:77094700-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "synonyms",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/5/1533",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "synonyms",
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "growthSpeed",
+      "lifespan",
+      "propagation",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    }
+   ],
+   "id": "tarlmounia-elliptica",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vernonia_elaeagnifolia_(1025052631).jpg"
+   }
+  },
+  {
+   "scientificName": "Antigonon leptopus",
+   "family": "Polygonaceae",
+   "englishNames": [
+    "Coral vine",
+    "Mexican creeper",
+    "Chain of love"
+   ],
+   "nativeToIndia": false,
+   "origin": "Tropical America, including Mexico.",
+   "category": "climber",
+   "places": [
+    "terrace"
+   ],
+   "growsIn": [
+    "pot"
+   ],
+   "description": "A fast-growing tendril climber with heart-shaped leaves and pink flower clusters. It can form dense growth over supports and vegetation.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "Use moderate water and good drainage; established plants tolerate dry spells.",
+    "dryness": "half"
+   },
+   "soil": "Well-drained, fertile loam.",
+   "matureSizeCm": {
+    "height": 1200
+   },
+   "growthSpeed": "fast",
+   "lifespan": "Perennial climber.",
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Prefer a non-invasive alternative. India lists this vine as an invasive alien plant; prevent any spread if it is already present.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:15860-2",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1312",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://nirantar.moef.gov.in/publications_docs/20250625_103051.pdf#page=162",
+     "publisher": "ICFRE, Invasive Species handbook",
+     "supports": [
+      "scientificName",
+      "englishNames",
+      "category",
+      "nativeToIndia",
+      "tip"
+     ],
+     "climate": "India; multiple climates"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Coral%20Vine.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "description"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "localNames": {},
+   "id": "antigonon-leptopus",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Tauʻolunga",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Antigonon_leptopus.jpeg"
+   }
+  },
+  {
+   "scientificName": "Terminalia mantaly",
+   "family": "Combretaceae",
+   "englishNames": [
+    "Madagascar almond",
+    "Umbrella tree"
+   ],
+   "nativeToIndia": false,
+   "origin": "Madagascar.",
+   "category": "tree",
+   "places": [
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A tree with a distinctive crown arranged in horizontal tiers. Its small, slightly glossy leaves form clusters along the branches.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "Water moderately; established trees tolerate drought.",
+    "dryness": "half"
+   },
+   "matureSizeCm": {
+    "height": 2000
+   },
+   "growthSpeed": "fast",
+   "lifespan": "Perennial tree.",
+   "propagation": [
+    "stem cutting"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Give the mature tree ample space; its branches form broad layers.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:171229-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/2/7/2762",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan",
+      "propagation",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    }
+   ],
+   "localNames": {},
+   "id": "terminalia-mantaly",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Tequila",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Terminalia_mantaly.jpg"
+   }
+  },
+  {
+   "scientificName": "Pyrostegia venusta",
+   "family": "Bignoniaceae",
+   "englishNames": [
+    "Flame vine",
+    "Firecracker vine",
+    "Flaming trumpet vine"
+   ],
+   "nativeToIndia": false,
+   "origin": "Mexico to tropical South America.",
+   "category": "climber",
+   "places": [
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "ground"
+   ],
+   "description": "A woody climber with tendrils and opposite leaves. Clusters of vivid orange tubular flowers cover the stems.",
+   "light": {
+    "best": "full_sun",
+    "tolerates": [
+     "some_sun"
+    ]
+   },
+   "water": {
+    "note": "Keep soil moist and well drained.",
+    "dryness": "surface"
+   },
+   "soil": "Fertile, free-draining loam.",
+   "matureSizeCm": {
+    "height": 600
+   },
+   "growthSpeed": "fast",
+   "lifespan": "Perennial climber.",
+   "propagation": [
+    "stem cutting",
+    "air layering"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Provide a sturdy trellis and room for its rapid growth.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/110483-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/4/8/4882",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan",
+      "propagation",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    }
+   ],
+   "localNames": {},
+   "id": "pyrostegia-venusta",
+   "isReviewed": false,
+   "photo": {
+    "artist": "João Medeiros",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Pyrostegia_venusta.jpg"
+   }
+  },
+  {
+   "scientificName": "Allamanda schottii",
+   "synonyms": [
+    "Allamanda cathartica var. schottii"
+   ],
+   "family": "Apocynaceae",
+   "englishNames": [
+    "Bush allamanda",
+    "Oleander-leaved allamanda"
+   ],
+   "nativeToIndia": false,
+   "origin": "French Guiana, southeastern and southern Brazil to northeastern Argentina.",
+   "category": "shrub",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "An evergreen shrub with leathery leaves in whorls. Its yellow trumpet flowers have orange markings in the throat.",
+   "light": {
+    "best": "full_sun"
+   },
+   "water": {
+    "note": "Water moderately in well-drained soil.",
+    "dryness": "surface"
+   },
+   "soil": "Moist, freely draining soil.",
+   "matureSizeCm": {
+    "height": 150
+   },
+   "growthSpeed": "medium",
+   "lifespan": "Evergreen perennial shrub.",
+   "propagation": [
+    "stem cutting"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Give this compact bush form enough sun and room for airflow.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/76487-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "synonyms",
+      "family",
+      "nativeToIndia",
+      "origin"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://www.nparks.gov.sg/florafaunaweb/flora/1/6/1630",
+     "publisher": "Singapore National Parks Board",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "matureSizeCm",
+      "growthSpeed",
+      "lifespan",
+      "propagation",
+      "tip"
+     ],
+     "climate": "Singapore; humid equatorial tropical"
+    },
+    {
+     "url": "https://www.flowersofindia.net/catalog/slides/Bush%20Allamanda.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "description"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "localNames": {},
+   "id": "allamanda-schottii",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Dinesh Valke from Thane, India",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Allamanda_schottii_(385425050).jpg"
+   }
+  },
+  {
+   "scientificName": "Zingiber zerumbet",
+   "synonyms": [
+    "Amomum zerumbet"
+   ],
+   "family": "Zingiberaceae",
+   "englishNames": [
+    "Shampoo ginger",
+    "Pinecone ginger",
+    "Bitter ginger"
+   ],
+   "localNames": {
+    "hi": [
+     {
+      "script": "बनअदरक",
+      "latin": "Banadrak",
+      "unchecked": true
+     }
+    ],
+    "mr": [
+     {
+      "script": "काली हळद",
+      "latin": "Kaali halad",
+      "unchecked": true
+     }
+    ]
+   },
+   "nativeToIndia": true,
+   "origin": "Tropical and subtropical Asia, including India.",
+   "category": "flower",
+   "places": [
+    "indoor",
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A rhizomatous ginger with upright leafy shoots. Its cone-shaped flower heads turn from green to red as they mature.",
+   "light": {
+    "best": "some_sun",
+    "tolerates": [
+     "bright_indirect",
+     "medium"
+    ]
+   },
+   "water": {
+    "note": "Keep the growing medium moist during active growth.",
+    "dryness": "moist"
+   },
+   "soil": "Moist soil; the species occurs near streams and other wet places.",
+   "lifespan": "Perennial rhizomatous plant.",
+   "commonPests": [
+    "Whiteflies",
+    "Cardamom root grub"
+   ],
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Protect this tropical ginger from strong drying sun and frost.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:798401-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "synonyms",
+      "family",
+      "nativeToIndia",
+      "origin",
+      "lifespan"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/zingiber-zerumbet/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "englishNames",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "lifespan",
+      "commonPests",
+      "tip"
+     ],
+     "climate": "North Carolina, USA; humid subtropical to temperate"
+    },
+    {
+     "url": "https://flowersofindia.net/catalog/slides/Shampoo%20Ginger.html",
+     "publisher": "Flowers of India",
+     "supports": [
+      "englishNames",
+      "localNames",
+      "description"
+     ],
+     "climate": "India; varied climates"
+    }
+   ],
+   "id": "zingiber-zerumbet",
+   "isReviewed": false,
+   "photo": {
+    "artist": "Chhe",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:ZingiberZerumbet.jpg"
+   }
+  },
+  {
+   "scientificName": "Mentha × piperita",
+   "family": "Lamiaceae",
+   "englishNames": [
+    "Peppermint"
+   ],
+   "origin": "A hybrid between watermint and spearmint.",
+   "category": "herb",
+   "places": [
+    "balcony",
+    "terrace",
+    "garden"
+   ],
+   "growsIn": [
+    "pot",
+    "ground"
+   ],
+   "description": "A spreading mint with aromatic leaves and upright stems. It is a hybrid of watermint and spearmint.",
+   "light": {
+    "best": "some_sun",
+    "tolerates": [
+     "full_sun"
+    ],
+    "note": "It tolerates some shade."
+   },
+   "water": {
+    "dryness": "moist",
+    "note": "Keep soil moist rather than allowing it to dry completely."
+   },
+   "soil": "Rich, moist soil.",
+   "pruning": "Pinch shoot tips to encourage bushy growth.",
+   "lifespan": "Perennial.",
+   "toxicity": {
+    "people": "unknown",
+    "cats": "unknown",
+    "dogs": "unknown"
+   },
+   "tip": "Grow in a pot to contain its spreading stems.",
+   "sources": [
+    {
+     "url": "https://powo.science.kew.org/taxon/450969-1",
+     "publisher": "Royal Botanic Gardens, Kew",
+     "supports": [
+      "scientificName",
+      "family"
+     ],
+     "climate": "Global taxonomy and natural distribution"
+    },
+    {
+     "url": "https://plants.ces.ncsu.edu/plants/mentha-x-piperita/",
+     "publisher": "NC State Extension",
+     "supports": [
+      "scientificName",
+      "englishNames",
+      "origin",
+      "category",
+      "places",
+      "growsIn",
+      "description",
+      "light",
+      "water",
+      "soil",
+      "pruning",
+      "lifespan",
+      "tip"
+     ],
+     "climate": "North Carolina, USA; humid subtropical to temperate"
+    }
+   ],
+   "localNames": {},
+   "id": "mentha-piperita",
+   "isReviewed": false,
+   "photo": {
+    "artist": "NISHANT NANU 2",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Plant_of_Peppermint.jpg"
    }
   }
  ]

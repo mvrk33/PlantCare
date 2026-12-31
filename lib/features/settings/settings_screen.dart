@@ -11,6 +11,7 @@ import '../../state/providers.dart';
 import '../../state/reminders.dart';
 import '../../state/species.dart';
 import '../../state/updates.dart';
+import '../../state/water.dart';
 import '../../ui/parts.dart';
 import '../../ui/words.dart';
 
@@ -24,6 +25,7 @@ class SettingsScreen extends ConsumerWidget {
     final reminders = ref.watch(reminderSettingsProvider).value;
     final minute = reminders?.minuteOfDay ?? 0;
     final names = ref.watch(plantNamesProvider).value;
+    final water = ref.watch(homeWaterProvider).value;
     final updates = ref.watch(updatesProvider);
     final version = updates.release?.version;
     void open(Widget sheet) => showModalBottomSheet<void>(
@@ -51,6 +53,14 @@ class SettingsScreen extends ConsumerWidget {
                       ? 'Every day at ${TimeOfDay(hour: minute ~/ 60, minute: minute % 60).format(context)}, when plants need you'
                       : 'Off',
                   onTap: () => context.push('/reminders'),
+                ),
+                ActionRow(
+                  icon: Icons.water_drop_outlined,
+                  title: 'Your water',
+                  about: water == null
+                      ? 'Bore, tap or RO: tells which plants like it'
+                      : waterWords(water),
+                  onTap: () => context.push('/water'),
                 ),
                 ActionRow(
                   icon: Icons.calendar_month_outlined,
