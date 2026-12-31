@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1
+
+- From the welcome screen, open the garden without an account, sign in directly with Google or email, or pick an encrypted backup file.
+- Setup and Settings share the account flow. The sign-in buttons have more space, and the last successful sync is shown after a restart.
+- Restoring a backup file pauses sync on that phone and leaves the garden saved online available.
+
 ## 0.7.0
 
 - Sign in with Google or email under Settings to keep a garden on several Android phones.

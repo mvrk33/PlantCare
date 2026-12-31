@@ -64,9 +64,9 @@ class PlantNamesKeeper extends AsyncNotifier<PlantNames> {
     NameLanguage? language, {
     required bool isInScript,
   }) async {
-    state = AsyncData(PlantNames(language: language, isInScript: isInScript));
     final memory = ref.read(deviceMemoryProvider);
     await memory.write(_script, isInScript);
     await memory.write(_language, language?.name ?? _english);
+    state = AsyncData(PlantNames(language: language, isInScript: isInScript));
   }
 }

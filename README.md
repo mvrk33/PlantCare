@@ -16,7 +16,7 @@ PlantCare
 - **asks about the soil** instead of telling you to water, and learns how fast each plant dries,
 - **knows how a plant grows**: in a pot, hanging, in the ground or in a glass of water,
 - **says why** a plant is planned for a day, and how long it can wait,
-- **keeps your garden on your phone.** You can make a backup or optionally sign in under Settings to keep the garden on several Android phones. [Privacy](PRIVACY.md)
+- **keeps your garden on your phone.** Start without an account, restore a backup file, or sign in with Google or email to keep your garden on several Android phones. You can also sign in later from Settings. [Privacy](PRIVACY.md)
 
 In a simulated year with 25 plants, separate reminders needed 6.9 care days a week. The planner needed 2.8, with slightly less water. Real homes will differ. [How it works](docs/SCHEDULING_ENGINE.md)
 

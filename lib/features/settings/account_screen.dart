@@ -1,11 +1,21 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../state/cloud.dart';
+import '../../state/providers.dart';
+import '../../state/species.dart';
 import '../../ui/parts.dart';
+import 'cloud_restore_screen.dart';
+import 'google_sign_in_button.dart';
+import 'welcome_screen.dart';
 
 class AccountScreen extends ConsumerStatefulWidget {
-  const AccountScreen({super.key});
+  const AccountScreen({super.key}) : isWelcome = false;
+
+  const AccountScreen.welcome({super.key}) : isWelcome = true;
+
+  final bool isWelcome;
 
   @override
   ConsumerState<AccountScreen> createState() => _AccountScreenState();
@@ -64,6 +74,30 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final message =
         _message ?? (status.error == null ? null : _errorText(status.error!));
 
+    if (widget.isWelcome) {
+      final service = account.value;
+      return WelcomeScreen(
+        isCloudAvailable: service != null || account.isLoading,
+        isSignedIn: user != null,
+        isBusy: busy,
+        showRestore: user != null && !enabled,
+        message: message,
+        onGoogle: busy || service == null ? null : () => _google(service),
+        onEmail: busy || service == null
+            ? null
+            : () => _email(service, _EmailAction.signIn),
+        onRestore: busy || user == null
+            ? null
+            : () => _run(() => _chooseSync(user)),
+        onRetry: account.hasError || session.hasError
+            ? () => ref.invalidate(cloudAccountProvider)
+            : null,
+        onStart: _working ? null : () => _run(_finishWelcome),
+        onBackup: busy ? null : () => _run(_fromFile),
+      );
+    }
+
+    final lastSync = ref.watch(cloudLastSyncProvider).value;
     return Scaffold(
       appBar: AppBar(title: const Text('Account')),
       body: SafeArea(
@@ -78,8 +112,10 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 child: const Text('Try again'),
               )
             else if (account.hasValue && account.value == null)
-              const Text(
-                'Cloud sync is unavailable in this build. You can make a backup in Settings.',
+              const SoftCard(
+                child: Text(
+                  'Cloud sync is unavailable in this build. You can restore a backup file instead.',
+                ),
               )
             else if ((session.hasValue, account.value) case (
               true,
@@ -93,24 +129,20 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                       'Sign in to save your garden online and open it on another phone.',
                     ),
                     const SizedBox(height: 16),
-                    FilledButton.tonal(
-                      onPressed: busy
-                          ? null
-                          : () => _run(() async {
-                              await service.signInWithGoogle();
-                              if (service.auth.currentUser case final user?
-                                  when mounted) {
-                                await _chooseSync(user);
-                              }
-                            }),
-                      child: const Text('Continue with Google'),
+                    GoogleSignInButton(
+                      onPressed: busy ? null : () => _google(service),
                     ),
-                    FilledButton.tonal(
+                    const SizedBox(height: 8),
+                    OutlinedButton(
                       onPressed: busy
                           ? null
                           : () => _email(service, _EmailAction.signIn),
-                      child: const Text('Continue with email'),
+                      child: const Text(
+                        'Continue with email',
+                        textAlign: TextAlign.center,
+                      ),
                     ),
+                    const SizedBox(height: 4),
                     TextButton(
                       onPressed: busy
                           ? null
@@ -140,7 +172,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                           ? 'PlantCare syncs your plants, care history, settings and small photos while the app is open.'
                           : 'Choose whether to keep this garden in your account.',
                     ),
-                    if ((enabled, status.syncedAt) case (true, final time?))
+                    if ((enabled, lastSync) case (true, final time?))
                       Text(
                         'Last synced ${MaterialLocalizations.of(context).formatShortDate(time)} at ${TimeOfDay.fromDateTime(time).format(context)}',
                       ),
@@ -187,21 +219,36 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     );
   }
 
+  Future<void> _google(CloudAccount service) => _run(() async {
+    await service.signInWithGoogle();
+    if (service.auth.currentUser case final user? when mounted) {
+      await _chooseSync(user);
+    }
+  });
+
+  Future<void> _finishWelcome() {
+    // Use the device's suggested language. The full chooser is in Settings.
+    final names = ref.read(plantNamesProvider).value;
+    return ref
+        .read(plantNamesProvider.notifier)
+        .choose(names?.language, isInScript: names?.isInScript ?? false);
+  }
+
+  Future<void> _fromFile() async {
+    final path = await ref.read(phoneFilesProvider).open();
+    if (path == null || !mounted) return;
+    final restored = await context.push<bool>('/restore?setup=1', extra: path);
+    if (restored == true && mounted) await _finishWelcome();
+  }
+
   Future<void> _chooseSync(User user) async {
-    final exists = await _controller.hasGarden(user);
-    if (!mounted) return;
-    final confirmed = await _confirm(
-      exists ? 'Your saved garden was found' : 'Sync this garden?',
-      exists
-          ? 'Bring back the garden from ${user.email ?? 'your account'}. PlantCare will combine it with the garden on this phone and sync both.'
-          : 'Save this garden to ${user.email ?? 'your account'}. Plants, care history, settings and small photos will be uploaded.',
-      exists ? 'Restore and sync' : 'Turn on sync',
-      cancel: 'Not now',
-      icon: exists
-          ? Icons.cloud_download_outlined
-          : Icons.cloud_upload_outlined,
+    final restored = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => CloudRestoreScreen(user: user)),
     );
-    if (confirmed && mounted) await _controller.enable(user);
+    if (restored == true && widget.isWelcome && mounted) {
+      await _finishWelcome();
+    }
   }
 
   Future<void> _signOut(User user) => _run(() async {
@@ -234,23 +281,16 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     await _controller.delete(user, password);
   });
 
-  Future<bool> _confirm(
-    String title,
-    String message,
-    String action, {
-    String cancel = 'Cancel',
-    IconData? icon,
-  }) async =>
+  Future<bool> _confirm(String title, String message, String action) async =>
       await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          icon: icon == null ? null : Icon(icon),
           title: Text(title),
           content: Text(message),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text(cancel),
+              child: const Text('Cancel'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
@@ -265,8 +305,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       _run(() async {
         final credentials = await _askEmail(action);
         if (credentials == null) return;
-        final (:email, :password) = credentials;
-        switch (action) {
+        final (:email, :password, action: chosenAction) = credentials;
+        switch (chosenAction) {
           case _EmailAction.signIn:
             await service.auth.signInWithEmailAndPassword(
               email: email,
@@ -293,7 +333,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
         }
       });
 
-  Future<({String email, String password})?> _askEmail(
+  Future<({String email, String password, _EmailAction action})?> _askEmail(
     _EmailAction action, {
     String? email,
   }) => showDialog(
@@ -316,6 +356,12 @@ class _EmailDialogState extends State<_EmailDialog> {
   final _form = GlobalKey<FormState>();
   late final _email = TextEditingController(text: widget.email);
   final _password = TextEditingController();
+  late _EmailAction _action = widget.action;
+
+  void _switchTo(_EmailAction action) {
+    _password.clear();
+    setState(() => _action = action);
+  }
 
   @override
   void dispose() {
@@ -326,7 +372,7 @@ class _EmailDialogState extends State<_EmailDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final action = widget.action;
+    final action = _action;
     final label = switch (action) {
       _EmailAction.signIn => 'Sign in',
       _EmailAction.create => 'Create account',
@@ -364,6 +410,22 @@ class _EmailDialogState extends State<_EmailDialog> {
                   validator: (value) =>
                       value?.isNotEmpty == true ? null : 'Enter your password',
                 ),
+              if (widget.action == _EmailAction.signIn)
+                if (action == _EmailAction.signIn) ...[
+                  const SizedBox(height: 8),
+                  TextButton(
+                    onPressed: () => _switchTo(_EmailAction.create),
+                    child: const Text('Create an account'),
+                  ),
+                  TextButton(
+                    onPressed: () => _switchTo(_EmailAction.reset),
+                    child: const Text('Reset password'),
+                  ),
+                ] else
+                  TextButton(
+                    onPressed: () => _switchTo(_EmailAction.signIn),
+                    child: const Text('Back to sign in'),
+                  ),
             ],
           ),
         ),
@@ -379,6 +441,7 @@ class _EmailDialogState extends State<_EmailDialog> {
               Navigator.pop(context, (
                 email: _email.text.trim(),
                 password: _password.text,
+                action: action,
               ));
             }
           },

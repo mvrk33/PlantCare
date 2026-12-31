@@ -6,12 +6,9 @@ import '../../state/species.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 
-/// Asks which names of plants come first: once at the start, and from the
-/// settings.
+/// Lets the user choose which names of plants come first.
 class NamesScreen extends ConsumerStatefulWidget {
-  const NamesScreen({this.isFirst = false, super.key});
-
-  final bool isFirst;
+  const NamesScreen({super.key});
 
   @override
   ConsumerState<NamesScreen> createState() => _NamesScreenState();
@@ -19,6 +16,7 @@ class NamesScreen extends ConsumerStatefulWidget {
 
 class _NamesScreenState extends ConsumerState<NamesScreen> {
   late var _names = ref.read(plantNamesProvider).value ?? const PlantNames();
+  var _saving = false;
 
   void _choose(NameLanguage? language, {bool? isInScript}) => setState(
     () => _names = PlantNames(
@@ -28,10 +26,19 @@ class _NamesScreenState extends ConsumerState<NamesScreen> {
   );
 
   Future<void> _done() async {
-    await ref
-        .read(plantNamesProvider.notifier)
-        .choose(_names.language, isInScript: _names.isInScript);
-    if (!widget.isFirst && mounted) Navigator.pop(context);
+    if (_saving) return;
+    setState(() => _saving = true);
+    final names = ref.read(plantNamesProvider.notifier);
+    final saved = await tryTo(
+      ScaffoldMessenger.of(context),
+      () => names.choose(_names.language, isInScript: _names.isInScript),
+    );
+    if (!mounted) return;
+    if (saved) {
+      Navigator.pop(context);
+    } else {
+      setState(() => _saving = false);
+    }
   }
 
   @override
@@ -43,102 +50,101 @@ class _NamesScreenState extends ConsumerState<NamesScreen> {
         ?.byId('ocimum-tenuiflorum');
     final language = _names.language;
     final own = example?.nameIn(language);
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: ListView(
-          padding: const EdgeInsets.only(bottom: 16),
-          children: [
-            if (widget.isFirst)
-              const PageTitle('What do you call your plants?')
-            else
+    return PopScope(
+      canPop: !_saving,
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: ListView(
+            padding: const EdgeInsets.only(bottom: 16),
+            children: [
               const TopRow(title: 'Plant names'),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-              child: Text(
-                'Names in this language come first. The English and the Latin '
-                'name stand below, and the search finds them all.'
-                '${widget.isFirst ? ' You can change it in the settings.' : ''}',
-                style: text.bodySmall,
-              ),
-            ),
-            TitledCard(
-              title: 'Language',
-              children: [
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    for (final one in NameLanguage.values)
-                      Pill(
-                        text: '${one.title}  ${one.own}',
-                        isChosen: one == language,
-                        onTap: () => _choose(one),
-                      ),
-                    Pill(
-                      text: 'English only',
-                      isChosen: language == null,
-                      onTap: () => _choose(null),
-                    ),
-                  ],
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                child: Text(
+                  'Names in this language come first. The English and the Latin '
+                  'name stand below, and the search finds them all.',
+                  style: text.bodySmall,
                 ),
-              ],
-            ),
-            if (language != null)
+              ),
               TitledCard(
-                title: 'Written in',
+                title: 'Language',
                 children: [
-                  ChoiceRow([
-                    (
-                      text: 'English letters',
-                      tooltip: null,
-                      icon: null,
-                      isChosen: !_names.isInScript,
-                      onTap: () => _choose(language, isInScript: false),
-                    ),
-                    (
-                      text: language.own,
-                      tooltip: '${language.title} letters',
-                      icon: null,
-                      isChosen: _names.isInScript,
-                      onTap: () => _choose(language, isInScript: true),
-                    ),
-                  ]),
+                  Wrap(
+                    spacing: 8,
+                    children: [
+                      for (final one in NameLanguage.values)
+                        Pill(
+                          text: '${one.title}  ${one.own}',
+                          isChosen: one == language,
+                          onTap: () => _choose(one),
+                        ),
+                      Pill(
+                        text: 'English only',
+                        isChosen: language == null,
+                        onTap: () => _choose(null),
+                      ),
+                    ],
+                  ),
                 ],
               ),
-            if (example != null)
-              SoftCard(
-                child: Row(
+              if (language != null)
+                TitledCard(
+                  title: 'Written in',
                   children: [
-                    PlantPicture(
-                      name: example.name,
-                      picture: example.picture,
-                      example: example.photo?.asset,
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            own == null ? example.name : _names.of(example),
-                            style: text.titleSmall,
-                          ),
-                          Text(_names.others(example), style: text.bodySmall),
-                        ],
+                    ChoiceRow([
+                      (
+                        text: 'English letters',
+                        tooltip: null,
+                        icon: null,
+                        isChosen: !_names.isInScript,
+                        onTap: () => _choose(language, isInScript: false),
                       ),
-                    ),
+                      (
+                        text: language.own,
+                        tooltip: '${language.title} letters',
+                        icon: null,
+                        isChosen: _names.isInScript,
+                        onTap: () => _choose(language, isInScript: true),
+                      ),
+                    ]),
                   ],
                 ),
-              ),
-          ],
+              if (example != null)
+                SoftCard(
+                  child: Row(
+                    children: [
+                      PlantPicture(
+                        name: example.name,
+                        picture: example.picture,
+                        example: example.photo?.asset,
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              own == null ? example.name : _names.of(example),
+                              style: text.titleSmall,
+                            ),
+                            Text(_names.others(example), style: text.bodySmall),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
         ),
-      ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-          child: FilledButton(
-            onPressed: _done,
-            child: Text(widget.isFirst ? 'Continue' : 'Save'),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+            child: FilledButton(
+              onPressed: _saving ? null : _done,
+              child: const Text('Save'),
+            ),
           ),
         ),
       ),

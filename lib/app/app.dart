@@ -7,8 +7,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
-import '../domain/species.dart';
-import '../features/settings/names_screen.dart';
 import '../data/backup/backups.dart';
 import '../data/cloud/garden_sync.dart';
 import '../data/db/app_database.dart';
@@ -20,7 +18,6 @@ import '../state/reminders.dart';
 import '../state/updates.dart';
 import '../ui/parts.dart';
 import '../ui/theme.dart';
-import '../state/species.dart';
 import 'router.dart';
 
 typedef AppData = ({
@@ -188,17 +185,7 @@ class _PlantCarePagesState extends ConsumerState<PlantCarePages> {
       debugShowCheckedModeBanner: false,
       theme: plantTheme(Brightness.light),
       darkTheme: plantTheme(Brightness.dark),
-      builder: (context, child) => _withStatusBar(
-        context,
-        // Before all else, once.
-        switch (ref.watch(plantNamesProvider)) {
-          AsyncData(value: PlantNames(isAsked: false)) => const NamesScreen(
-            isFirst: true,
-          ),
-          AsyncLoading() => const Scaffold(),
-          _ => child,
-        },
-      ),
+      builder: _withStatusBar,
       routerConfig: _router,
     );
   }

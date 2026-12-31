@@ -70,10 +70,19 @@ class GardenSync {
 
   String _consent(String uid) => 'sync.accepted.$uid';
   String _baseline(String uid) => 'sync.baseline.$uid';
+  String _lastSync(String uid) => 'sync.last.$uid';
   Future<bool> isEnabled(String uid) async =>
       await _memory.read(_consent(uid)) == true;
   Future<void> enable(String uid) => _memory.write(_consent(uid), true);
   Future<void> pause(String uid) => _memory.write(_consent(uid), false);
+
+  Future<DateTime?> lastSync(String uid) async {
+    final saved = await _memory.read(_lastSync(uid));
+    return saved is String ? DateTime.tryParse(saved)?.toLocal() : null;
+  }
+
+  Future<void> recordSync(String uid, DateTime at) =>
+      _memory.write(_lastSync(uid), at.toUtc().toIso8601String());
 
   Future<void> forgetLocalState() async {
     await (_db.delete(
@@ -240,6 +249,7 @@ class GardenSync {
       }
     }
     await _memory.write(_baseline(user.uid), null);
+    await _memory.write(_lastSync(user.uid), null);
     await user.delete();
   }
 

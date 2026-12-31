@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:drift/native.dart';
+import 'package:firebase_auth/firebase_auth.dart' show FirebaseAuth;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +20,7 @@ import 'package:plantcare/domain/garden.dart';
 import 'package:plantcare/ui/pictures.dart';
 import 'package:plantcare/state/outlook.dart';
 import 'package:plantcare/state/providers.dart';
+import 'package:plantcare/state/cloud.dart';
 import 'package:plantcare/state/reminders.dart';
 import 'package:plantcare/state/species.dart';
 import 'package:plantcare/state/updates.dart';
@@ -58,6 +60,7 @@ void main() {
     bool isTall = true,
     bool isAskedAlready = true,
     bool isFirst = false,
+    _SetupCloud? cloud,
   }) async {
     if (!isFirst) await DeviceMemory(db).write('nameLanguage', 'none');
     addTearDown(db.close);
@@ -88,6 +91,11 @@ void main() {
           ),
           deviceMemoryProvider.overrideWithValue(DeviceMemory(db)),
           phoneFilesProvider.overrideWithValue(phone),
+          if (cloud != null) ...[
+            cloudAccountProvider.overrideWith((_) => _ConfiguredAccount()),
+            cloudUserProvider.overrideWith((_) => Stream<User?>.value(null)),
+            cloudControllerProvider.overrideWith(() => cloud),
+          ],
           // Large files are read in an isolate, for which time must pass.
           speciesProvider.overrideWith((ref) => readLibrary()),
           reminderSchedulerProvider.overrideWithValue(scheduler),
@@ -247,66 +255,75 @@ void main() {
     expect(find.text('Bore water, TDS 900'), findsOneWidget);
   });
 
-  testWidgets('asks once for the language, and then uses it', (tester) async {
-    await start(tester, isFirst: true);
-    expect(find.text('What do you call your plants?'), findsOneWidget);
-    await tap(tester, find.textContaining('Telugu'));
-    expect(find.text('Tulasi'), findsOneWidget);
-    await tap(tester, find.text('Continue'));
-    await tap(tester, find.text('Add a plant'));
-    // The names have the page for themselves while the keyboard is open.
-    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
-    await settle(tester);
-    expect(find.text('Often grown at home'), findsOneWidget);
-    expect(find.text('When to water'), findsNothing);
-    await tester.enterText(find.byType(TextField).first, 'Tul');
-    await settle(tester);
-    expect(find.text('Holy basil · Ocimum tenuiflorum'), findsOneWidget);
-    await tap(tester, find.text('Tulasi'));
-    tester.view.viewInsets = FakeViewPadding.zero;
-    await settle(tester);
-    expect(tester.testTextInput.isVisible, isFalse);
-    expect(
-      find.byWidgetPredicate(
-        (one) => one is PlantPicture && (one.example ?? '').contains('ocimum'),
-      ),
-      findsOneWidget,
-    );
-    expect(find.text('About every 4 days'), findsOneWidget);
-    expect(find.text('When to water'), findsNothing);
-    await tap(tester, find.text('Change watering'));
-    await tap(tester, find.text('Every few days'));
-    // Made together with the plant.
-    await tap(tester, find.text('Place'));
-    await tap(tester, find.text('Balcony'));
-    await tap(tester, find.text('With you since'));
-    await tap(tester, find.text('Today').last);
-    // It opens and folds.
-    expect(find.text('Notes'), findsNothing);
-    await tap(tester, find.text('More'));
-    expect(find.text('Notes'), findsOneWidget);
-    await tap(tester, find.text('More'));
-    expect(find.text('Notes'), findsNothing);
-    expect((await store.readGarden()).spaces, isEmpty);
-    await tap(tester, find.text('Save'));
-    final garden = await store.readGarden();
-    expect(garden.plants.single.name, 'Tulasi');
-    expect(garden.plants.single.acquiredOn, monday);
-    expect(garden.plants.single.spaceId, garden.spaces.single.id);
-    final rule = garden.plants.single.rules[CareKind.water]!.rule;
-    expect((rule as IntervalRule).ideal, 4);
-    await tap(tester, find.text('Settings'));
-    expect(find.text('Telugu, in English letters'), findsOneWidget);
-    await tap(tester, find.text('Plant names'));
-    await tap(tester, find.text('తెలుగు'));
-    await tap(tester, find.text('Save'));
-    expect(find.text('Telugu, in its own letters'), findsOneWidget);
-    await tap(tester, find.text('Plants'));
-    await tap(tester, find.byTooltip('Plant guide'));
-    await tester.enterText(find.byType(TextField), 'tulsi');
-    await settle(tester);
-    expect(find.text('తులసి'), findsOneWidget);
-  });
+  testWidgets(
+    'starts without an account in one tap and supports plant names in Settings',
+    (tester) async {
+      await start(tester, isFirst: true);
+      expect(find.text('Know when to water'), findsOneWidget);
+      await tap(tester, find.text('Start without an account'));
+      expect(find.text('Add your first plant'), findsOneWidget);
+      await tap(tester, find.text('Settings'));
+      await tap(tester, find.text('Plant names'));
+      await tap(tester, find.textContaining('Telugu'));
+      expect(find.text('Tulasi'), findsOneWidget);
+      await tap(tester, find.text('Save'));
+      await tap(tester, find.text('Today'));
+      await tap(tester, find.text('Add a plant'));
+      // The names have the page for themselves while the keyboard is open.
+      tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await settle(tester);
+      expect(find.text('Often grown at home'), findsOneWidget);
+      expect(find.text('When to water'), findsNothing);
+      await tester.enterText(find.byType(TextField).first, 'Tul');
+      await settle(tester);
+      expect(find.text('Holy basil · Ocimum tenuiflorum'), findsOneWidget);
+      await tap(tester, find.text('Tulasi'));
+      tester.view.viewInsets = FakeViewPadding.zero;
+      await settle(tester);
+      expect(tester.testTextInput.isVisible, isFalse);
+      expect(
+        find.byWidgetPredicate(
+          (one) =>
+              one is PlantPicture && (one.example ?? '').contains('ocimum'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('About every 4 days'), findsOneWidget);
+      expect(find.text('When to water'), findsNothing);
+      await tap(tester, find.text('Change watering'));
+      await tap(tester, find.text('Every few days'));
+      // Made together with the plant.
+      await tap(tester, find.text('Place'));
+      await tap(tester, find.text('Balcony'));
+      await tap(tester, find.text('With you since'));
+      await tap(tester, find.text('Today').last);
+      // It opens and folds.
+      expect(find.text('Notes'), findsNothing);
+      await tap(tester, find.text('More'));
+      expect(find.text('Notes'), findsOneWidget);
+      await tap(tester, find.text('More'));
+      expect(find.text('Notes'), findsNothing);
+      expect((await store.readGarden()).spaces, isEmpty);
+      await tap(tester, find.text('Save'));
+      final garden = await store.readGarden();
+      expect(garden.plants.single.name, 'Tulasi');
+      expect(garden.plants.single.acquiredOn, monday);
+      expect(garden.plants.single.spaceId, garden.spaces.single.id);
+      final rule = garden.plants.single.rules[CareKind.water]!.rule;
+      expect((rule as IntervalRule).ideal, 4);
+      await tap(tester, find.text('Settings'));
+      expect(find.text('Telugu, in English letters'), findsOneWidget);
+      await tap(tester, find.text('Plant names'));
+      await tap(tester, find.text('తెలుగు'));
+      await tap(tester, find.text('Save'));
+      expect(find.text('Telugu, in its own letters'), findsOneWidget);
+      await tap(tester, find.text('Plants'));
+      await tap(tester, find.byTooltip('Plant guide'));
+      await tester.enterText(find.byType(TextField), 'tulsi');
+      await settle(tester);
+      expect(find.text('తులసి'), findsOneWidget);
+    },
+  );
 
   testWidgets('own words in a name are kept', (tester) async {
     await start(tester);
@@ -453,6 +470,75 @@ void main() {
   }
 
   bool sees(String text) => find.text(text).evaluate().isNotEmpty;
+
+  testWidgets('first launch opens the selected backup at its password', (
+    tester,
+  ) async {
+    await add('Fern');
+    final backups = Backups(
+      db,
+      PhotoFiles(Directory('${folder.path}/photos')),
+      work: Directory('${folder.path}/work'),
+      home: folder,
+      cost: const PasswordCost(memoryKib: 64, passes: 1),
+    );
+    await tester.runAsync(() async {
+      final file = await backups.make('monsoon garden', today: monday);
+      await phone.save(
+        file.path,
+        name: 'garden.plantcare',
+        type: 'application/octet-stream',
+      );
+      await backups.eraseEverything();
+    });
+
+    await start(tester, isFirst: true);
+    await tap(tester, find.text('I have a backup file'));
+    expect(find.text('Choose the file'), findsNothing);
+    await tester.enterText(find.byType(TextField), 'monsoon garden');
+    await tap(tester, find.text('Open'));
+    await work(tester, () => sees('Restore'));
+    expect((await store.readGarden()).plants, isEmpty);
+
+    await tap(tester, find.text('Restore'));
+    await work(tester, () => sees('Today'));
+    expect((await store.readGarden()).plants.single.name, 'Fern');
+    expect(find.text('Know when to water'), findsNothing);
+  });
+
+  testWidgets(
+    'Google on first launch opens cloud restore directly and can retry',
+    (tester) async {
+      final cloud = _SetupCloud();
+      await start(tester, isFirst: true, cloud: cloud);
+      await tap(tester, find.text('Continue with Google'));
+      expect(find.text('Your saved garden was found'), findsOneWidget);
+      expect(cloud.restores, 0);
+
+      await tap(tester, find.text('Restore and sync'));
+      expect(find.textContaining('could not finish syncing'), findsOneWidget);
+      await tap(tester, find.text('Restore and sync'));
+      expect(find.text('Add your first plant'), findsOneWidget);
+      expect(cloud.restores, 2);
+    },
+  );
+
+  testWidgets(
+    'email on first launch opens sign-in directly at large text sizes',
+    (tester) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await start(tester, isFirst: true, isTall: false, cloud: _SetupCloud());
+
+      await tap(tester, find.text('Continue with email'));
+      expect(find.byType(TextField), findsNWidgets(2));
+      expect(find.text('Create an account'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('a backup is made, and brings everything back', (tester) async {
     await add('Fern', wateredAgo: 1);
@@ -715,4 +801,47 @@ class FakePhoneFiles implements PhoneFiles {
 
   @override
   Future<String?> open() async => saved?.path;
+}
+
+class _ConfiguredAccount implements CloudAccount {
+  @override
+  final _TestAuth auth = _TestAuth();
+
+  @override
+  Future<void> signInWithGoogle() async => auth.currentUser = _TestUser();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _TestAuth implements FirebaseAuth {
+  @override
+  User? currentUser;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _TestUser implements User {
+  @override
+  String get uid => 'garden-account';
+
+  @override
+  String get email => 'garden@example.test';
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _SetupCloud extends CloudController {
+  var restores = 0;
+
+  @override
+  Future<bool> hasGarden(User user) async => true;
+
+  @override
+  Future<void> enable(User user) async {
+    restores++;
+    if (restores == 1) throw const SocketException('Offline');
+  }
 }

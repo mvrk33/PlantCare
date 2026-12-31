@@ -291,6 +291,7 @@ class _YourData extends ConsumerWidget {
     final today = ref.watch(todayProvider);
     final madeAt = ref.watch(backupMemoryProvider).value?.madeAt;
     final replacedAt = ref.watch(replacedAtProvider).value;
+    final isSynced = ref.watch(cloudEnabledProvider).value ?? false;
 
     Future<void> export() async {
       final messenger = ScaffoldMessenger.of(context);
@@ -304,16 +305,41 @@ class _YourData extends ConsumerWidget {
     }
 
     Future<void> bringBack() async {
+      if (isSynced) {
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Bring back the earlier garden?'),
+            content: const Text(
+              'Sync will turn off on this phone. Your garden saved online stays available in Account.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Bring it back'),
+              ),
+            ],
+          ),
+        );
+        if (confirmed != true || !context.mounted) return;
+      }
       final backups = ref.read(backupsProvider);
       final messenger = ScaffoldMessenger.of(context);
-      final isDone = await tryTo(messenger, backups.bringBack);
+      final cloud = ref.read(cloudControllerProvider.notifier);
+      final isDone = await tryTo(
+        messenger,
+        () => cloud.replaceLocal(backups.bringBack),
+      );
       if (!isDone || !context.mounted) return;
       ref.invalidate(replacedAtProvider);
       say(context, 'The earlier plants are here again');
     }
 
     Future<void> erase() async {
-      final isSynced = ref.read(cloudEnabledProvider).value ?? false;
       final isSure = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
@@ -341,7 +367,7 @@ class _YourData extends ConsumerWidget {
       final cloud = ref.read(cloudControllerProvider.notifier);
       final isDone = await tryTo(
         messenger,
-        () => cloud.eraseLocal(backups.eraseEverything),
+        () => cloud.replaceLocal(backups.eraseEverything),
       );
       if (!isDone || !context.mounted) return;
       ref.invalidate(replacedAtProvider);

@@ -13,6 +13,7 @@ Phases end when their acceptance criteria are met, not on a date. Each step is u
 | **0.5.0** | Guide with 181 plants and photos, names in ten languages, offline search | Every fact has a source. Still open: a person who knows plants checks them |
 | **0.6.0** | Which water suits which plant, sorted on Today | Each statement has a source |
 | **0.7.0** | Optional Google or email sign-in, garden restore and sync on Android | The garden and care planner work offline without signing in |
+| 0.7.1 | First-launch setup, shared account and cloud restore flow, and backup file preview | Check sign-in, restore and edits made offline on two Android phones |
 | 0.8.0 | Holiday mode, several plants at once, accessibility | 6 weeks of use with at least 15 real plants |
 | 1.0.0 | What the trial at home and other users showed | No lost data |
 | 1.1 | Growth charts, journal, home screen widget, QR labels | |
