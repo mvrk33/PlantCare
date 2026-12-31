@@ -52,11 +52,7 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(null)
                     }
                     "test" -> {
-                        service.test(
-                            call.argument<String>("title")!!,
-                            call.argument<String>("text")!!,
-                            call.argument<String>("channel")!!,
-                        )
+                        service.test(call.arguments as String)
                         result.success(null)
                     }
                     "openSettings" -> {

@@ -27,7 +27,7 @@ In a simulated year with 25 plants, separate reminders needed 6.9 care days a we
 | Planner that learns from the soil | Plant profiles with sources |
 | Plants, spaces, photos, history | Holiday mode |
 | Backup, export, updates in the app | |
-| Daily reminder and calendar | |
+| Reminders written by your plants, and a calendar | |
 
 Android only for now. The whole plan is in [docs](docs/README.md).
 

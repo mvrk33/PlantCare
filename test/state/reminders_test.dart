@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:plantcare/data/db/app_database.dart';
 import 'package:plantcare/data/device_memory.dart';
+import 'package:plantcare/data/photo_files.dart';
 import 'package:plantcare/domain/calendar_day.dart';
 import 'package:plantcare/domain/care_history.dart';
 import 'package:plantcare/domain/care_rule.dart';
@@ -33,6 +36,7 @@ void main() {
       overrides: [
         storeProvider.overrideWithValue(store),
         deviceMemoryProvider.overrideWithValue(DeviceMemory(db)),
+        photoFilesProvider.overrideWithValue(PhotoFiles(Directory('photos'))),
         clockProvider.overrideWithValue(() => now),
         reminderSchedulerProvider.overrideWithValue(phone),
         runApartProvider.overrideWithValue(<T>(work) async => work()),
@@ -73,16 +77,39 @@ void main() {
     await add('Tulsi', ago: 3, spaceId: balcony);
     await add('Aloe', ago: 1);
     final app = await start();
-    await app.read(reminderSettingsProvider.notifier).turn(isOn: true);
+    final settings = app.read(reminderSettingsProvider.notifier);
+    await settings.setPlain(isPlain: true);
+    await settings.turn(isOn: true);
     await pumpEventQueue(times: 100);
     expect(phone.calls, contains('ask'));
     expect(phone.minute, 8 * 60);
     expect(told().first, '0 1 plant to look after | Balcony: Tulsi');
     expect(told()[1], '1 1 plant to look after | Balcony: Tulsi');
     expect(told()[2], '2 2 plants to look after | Balcony: Tulsi. Aloe');
-    expect(told().last, startsWith('14 How are your plants?'));
+    expect(told().last, startsWith('14 How is everyone?'));
     // One a day at most.
     expect({for (final note in phone.notes!) note.day}, hasLength(15));
+  });
+
+  test('plants write with their own face, and take turns', () async {
+    final tulsi = await add('Tulsi', ago: 3);
+    await add('Red rose', ago: 3);
+    await store.addPhoto(
+      tulsi,
+      PlantPhoto(id: 'p', takenOn: monday, file: 'p.jpg', thumbnail: 's.jpg'),
+    );
+    final app = await start();
+    await app.read(reminderSettingsProvider.notifier).turn(isOn: true);
+    await pumpEventQueue(times: 100);
+    final faces = {
+      for (final note in phone.notes!.take(4))
+        (note.picture, note.photo != null),
+    };
+    expect(faces, {('herb', true), ('rose', false)});
+    expect(
+      {for (final note in phone.notes!) '${note.title} ${note.text}'}.length,
+      greaterThan(7),
+    );
   });
 
   test('what is done takes its reminder back, and Undo brings it', () async {
@@ -138,7 +165,9 @@ void main() {
       await add('Plant $i', ago: 3);
     }
     final app = await start();
-    await app.read(reminderSettingsProvider.notifier).turn(isOn: true);
+    final settings = app.read(reminderSettingsProvider.notifier);
+    await settings.setPlain(isPlain: true);
+    await settings.turn(isOn: true);
     await pumpEventQueue(times: 100);
     expect(
       told().first,

@@ -151,6 +151,18 @@ PlantCare belongs to the same family as **Event Counter** and follows its Classi
 
 Short, friendly and concrete. "Check 4 plants", not "4 tasks overdue". "Possible cause", never "Diagnosis". "Estimated" wherever a value was not measured or reviewed.
 
+## Reminders
+
+A reminder is a message from one of the plants, with its photo. `lib/domain/plant_voice.dart` holds the words, and a test checks these rules:
+
+- **Never claim to know.** The app cannot see the soil, so a plant asks for a look and never says that it is thirsty.
+- **Never blame.** Nobody is late, sad or forgotten. After two days without an answer the words get calmer, not louder. Finch is [praised for this](https://www.engadget.com/apps/this-self-care-virtual-pet-is-helping-me-get-my-act-together-160027169.html).
+- **Never the same twice in a row.** Words change daily and plants take turns. Duolingo found that people [tire of reminders they saw recently](https://blog.duolingo.com/hi-its-duo-the-ai-behind-the-meme/).
+- **One a day at most.** Too many is what [people dislike even in apps they love](https://slate.com/technology/2026/09/finch-app-self-care-wellness-review.html).
+- **Show who speaks**, as in a chat, which is what Android [recommends the large picture for](https://developer.android.com/design/ui/mobile/guides/home-screen/notifications).
+
+"In 3 hours" brings the same reminder back once more that day. There is no button that says "watered", because the soil should be looked at first.
+
 ## To test before building everything
 
 Show clickable drawings to 5 people, two of them with more than 15 plants:

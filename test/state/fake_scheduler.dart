@@ -23,6 +23,7 @@ class FakeScheduler implements ReminderScheduler {
     required int minuteOfDay,
     required String channel,
     required String hidden,
+    required String later,
   }) async {
     calls.add('replace');
     this.notes = notes;
@@ -36,11 +37,8 @@ class FakeScheduler implements ReminderScheduler {
   }
 
   @override
-  Future<void> test({
-    required String title,
-    required String text,
-    required String channel,
-  }) async => calls.add('test');
+  Future<void> test(ReminderNote note, {required String channel}) async =>
+      calls.add('test ${note.title}');
 
   @override
   Future<void> openSettings({bool ofApp = false}) async =>

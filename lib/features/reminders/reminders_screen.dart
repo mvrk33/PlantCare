@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../state/providers.dart';
 import '../../state/reminders.dart';
 import '../../ui/parts.dart';
 import '../../ui/theme.dart';
@@ -46,16 +47,33 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
         .setTime(picked.hour * 60 + picked.minute);
   }
 
+  ReminderNote _testNote() {
+    final today = ref.read(todayProvider);
+    final plants = ref.read(gardenProvider).value?.plants ?? const [];
+    if (plants.isEmpty ||
+        (ref.read(reminderSettingsProvider).value?.isPlain ?? false)) {
+      return ReminderNote(
+        day: today,
+        title: 'Reminders work',
+        text: 'This is how PlantCare will remind you of your plants.',
+      );
+    }
+    final plant = plants[today.number % plants.length];
+    return noteFrom(
+      plant,
+      ref.read(photoFilesProvider),
+      today,
+      '${plant.name} says hello 👋',
+      'If you can read this, reminders work. See you soon!',
+    );
+  }
+
   Future<void> _sendTest() async {
     final isSent = await tryTo(
       ScaffoldMessenger.of(context),
       () => ref
           .read(reminderSchedulerProvider)
-          .test(
-            title: 'Reminders work',
-            text: 'This is how PlantCare will remind you of your plants.',
-            channel: 'Daily reminder',
-          ),
+          .test(_testNote(), channel: 'Daily reminder'),
     );
     if (isSent && mounted) setState(() => _test = _Test.sent);
   }
@@ -109,6 +127,18 @@ class _RemindersScreenState extends ConsumerState<RemindersScreen> {
                     Text(
                       'It can come up to an hour later, which saves battery.',
                       style: text.bodySmall,
+                    ),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: const Text('Plants write it themselves'),
+                      subtitle: const Text(
+                        'Each day another one, in other words. Off: only how '
+                        'many and which.',
+                      ),
+                      value: !settings.isPlain,
+                      onChanged: (value) => ref
+                          .read(reminderSettingsProvider.notifier)
+                          .setPlain(isPlain: !value),
                     ),
                   ],
                 ],

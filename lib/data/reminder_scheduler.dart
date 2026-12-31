@@ -10,11 +10,24 @@ final class ReminderNote {
     required this.day,
     required this.title,
     required this.text,
+    this.photo,
+    this.picture,
   });
 
   final CalendarDay day;
   final String title;
   final String text;
+
+  /// Who speaks: the path of a photo, or one of `assets/pictures`.
+  final String? photo;
+  final String? picture;
+
+  Map<String, Object?> get _said => {
+    'title': title,
+    'text': text,
+    'photo': photo,
+    'picture': picture,
+  };
 }
 
 /// [allowed] is false when the phone blocks notifications of this app.
@@ -34,17 +47,14 @@ abstract interface class ReminderScheduler {
     required int minuteOfDay,
     required String channel,
     required String hidden,
+    required String later,
   });
 
   /// Takes back everything, also what is on the screen.
   Future<void> clear();
 
   /// Sends one in about a minute, the same way as a real one.
-  Future<void> test({
-    required String title,
-    required String text,
-    required String channel,
-  });
+  Future<void> test(ReminderNote note, {required String channel});
 
   /// Opens the phone's settings for notifications, or for the whole app.
   Future<void> openSettings({bool ofApp = false});
@@ -74,11 +84,13 @@ class PlatformReminderScheduler implements ReminderScheduler {
     required int minuteOfDay,
     required String channel,
     required String hidden,
+    required String later,
   }) => _channel.invokeMethod(
     'replace',
     jsonEncode({
       'channel': channel,
       'hidden': hidden,
+      'later': later,
       'items': [
         for (final note in notes)
           {
@@ -87,8 +99,7 @@ class PlatformReminderScheduler implements ReminderScheduler {
             'minute': minuteOfDay,
             // It is of no use on the day after.
             'until': '${note.day}',
-            'title': note.title,
-            'text': note.text,
+            ...note._said,
           },
       ],
     }),
@@ -98,15 +109,8 @@ class PlatformReminderScheduler implements ReminderScheduler {
   Future<void> clear() => _channel.invokeMethod('clear');
 
   @override
-  Future<void> test({
-    required String title,
-    required String text,
-    required String channel,
-  }) => _channel.invokeMethod('test', {
-    'title': title,
-    'text': text,
-    'channel': channel,
-  });
+  Future<void> test(ReminderNote note, {required String channel}) => _channel
+      .invokeMethod('test', jsonEncode({...note._said, 'channel': channel}));
 
   @override
   Future<void> openSettings({bool ofApp = false}) =>

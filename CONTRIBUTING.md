@@ -18,6 +18,8 @@ flutter test
 
 **Plant facts** need a source that others can open. Do not copy sentences or whole tables. See [docs/PLANT_DATA.md](docs/PLANT_DATA.md).
 
+**New words for plants?** Add them to `lib/domain/plant_voice.dart`. They ask and never blame, and the test there will tell you when they do not.
+
 **New packages, data, pictures and models** need a licence that allows commercial use. Copyleft code (GPL, AGPL) cannot go into the app.
 
 Contributions are published under the [MIT licence](LICENSE).

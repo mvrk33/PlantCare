@@ -1,14 +1,17 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/photo_files.dart';
 import '../data/reminder_scheduler.dart';
 import '../domain/calendar_day.dart';
 import '../domain/garden.dart';
 import '../domain/outlook.dart';
+import '../domain/pictures.dart';
+import '../domain/plant_voice.dart';
 import 'outlook.dart';
 import 'providers.dart';
 
-export '../data/reminder_scheduler.dart' show ReminderStatus;
+export '../data/reminder_scheduler.dart' show ReminderNote, ReminderStatus;
 
 final reminderSchedulerProvider = Provider<ReminderScheduler>(
   (ref) => const PlatformReminderScheduler(),
@@ -18,6 +21,7 @@ final class ReminderSettings {
   const ReminderSettings({
     this.isOn,
     this.minuteOfDay = 8 * 60,
+    this.isPlain = false,
     this.answeredOn,
   });
 
@@ -32,6 +36,7 @@ final class ReminderSettings {
       minuteOfDay: minute is int && minute >= 0 && minute < 24 * 60
           ? minute
           : 8 * 60,
+      isPlain: stored['plain'] == true,
       answeredOn: answered is String ? CalendarDay.tryParse(answered) : null,
     );
   }
@@ -40,14 +45,30 @@ final class ReminderSettings {
   final bool? isOn;
   final int minuteOfDay;
 
+  /// Only numbers and names, instead of what plants say.
+  final bool isPlain;
+
   /// So that no other question follows on the same day.
   final CalendarDay? answeredOn;
 
   Map<String, Object?> toStored() => {
     'on': isOn,
     'minute': minuteOfDay,
+    'plain': isPlain,
     'answered': answeredOn?.toString(),
   };
+
+  ReminderSettings change({
+    bool? isOn,
+    int? minuteOfDay,
+    bool? isPlain,
+    CalendarDay? answeredOn,
+  }) => ReminderSettings(
+    isOn: isOn ?? this.isOn,
+    minuteOfDay: minuteOfDay ?? this.minuteOfDay,
+    isPlain: isPlain ?? this.isPlain,
+    answeredOn: answeredOn ?? this.answeredOn,
+  );
 }
 
 final reminderSettingsProvider =
@@ -70,13 +91,8 @@ class ReminderSettingsNotifier extends AsyncNotifier<ReminderSettings> {
 
   /// Asks for the permission as well when it is turned on.
   Future<void> turn({required bool isOn}) async {
-    final now = await future;
     await _save(
-      ReminderSettings(
-        isOn: isOn,
-        minuteOfDay: now.minuteOfDay,
-        answeredOn: ref.read(todayProvider),
-      ),
+      (await future).change(isOn: isOn, answeredOn: ref.read(todayProvider)),
     );
     if (isOn) {
       try {
@@ -90,16 +106,11 @@ class ReminderSettingsNotifier extends AsyncNotifier<ReminderSettings> {
     }
   }
 
-  Future<void> setTime(int minuteOfDay) async {
-    final now = await future;
-    await _save(
-      ReminderSettings(
-        isOn: now.isOn,
-        minuteOfDay: minuteOfDay,
-        answeredOn: now.answeredOn,
-      ),
-    );
-  }
+  Future<void> setTime(int minuteOfDay) async =>
+      _save((await future).change(minuteOfDay: minuteOfDay));
+
+  Future<void> setPlain({required bool isPlain}) async =>
+      _save((await future).change(isPlain: isPlain));
 }
 
 /// What stands in the way of reminders. Null where there are none.
@@ -132,6 +143,7 @@ final reminderPlanProvider = FutureProvider<ReminderPlan?>((ref) async {
   final today = ref.watch(todayProvider);
   final items = garden.careItems(today);
   if (items.isEmpty) return null;
+  final photos = ref.watch(photoFilesProvider);
   final days = await ref.watch(runApartProvider)(
     () => waiting(
       items: items,
@@ -143,15 +155,61 @@ final reminderPlanProvider = FutureProvider<ReminderPlan?>((ref) async {
   return (
     minuteOfDay: settings.minuteOfDay,
     notes: [
-      for (final day in days) noteOf(garden, day),
+      ...settings.isPlain
+          ? [for (final day in days) noteOf(garden, day)]
+          : _spoken(garden, days, settings.minuteOfDay < 12 * 60, photos),
       ReminderNote(
         day: today + reminderDays,
-        title: 'How are your plants?',
-        text: 'Open PlantCare, so that it can go on reminding you.',
+        title: 'How is everyone? 🌿',
+        text: 'Open PlantCare once, so that your plants can keep in touch.',
+        picture: Pictures.pot,
       ),
     ],
   );
 });
+
+/// Each day another plant speaks for those that wait.
+List<ReminderNote> _spoken(
+  Garden garden,
+  List<OutlookDay> days,
+  bool isMorning,
+  PhotoFiles photos,
+) {
+  final notes = <ReminderNote>[];
+  CalendarDay? since;
+  CalendarDay? before;
+  for (final day in days) {
+    // Waiting goes on for as long as no day is left out.
+    if (before == null || day.day.since(before) > 1) since = day.day;
+    before = day.day;
+    final words = plantWords(
+      garden,
+      day,
+      waitingSince: since!,
+      isMorning: isMorning,
+    );
+    notes.add(noteFrom(words.plant, photos, day.day, words.title, words.text));
+  }
+  return notes;
+}
+
+/// With the face of [plant].
+ReminderNote noteFrom(
+  Plant plant,
+  PhotoFiles photos,
+  CalendarDay day,
+  String title,
+  String text,
+) => ReminderNote(
+  day: day,
+  title: title,
+  text: text,
+  photo: switch (plant.cover) {
+    final cover? => photos.pathOf(cover.thumbnail),
+    null => null,
+  },
+  picture: Pictures.of(plant),
+);
 
 /// Which plants, by room in walking order, and by name within a room.
 ReminderNote noteOf(Garden garden, OutlookDay day) {
@@ -191,7 +249,8 @@ final reminderKeeperProvider = Provider<void>((ref) {
         : [
             plan.minuteOfDay,
             for (final note in plan.notes)
-              '${note.day} ${note.title} ${note.text}',
+              '${note.day} ${note.title} ${note.text} ${note.photo} '
+                  '${note.picture}',
           ].join('\n');
     if (all == told) return;
     told = all;
@@ -204,7 +263,8 @@ final reminderKeeperProvider = Provider<void>((ref) {
           plan.notes,
           minuteOfDay: plan.minuteOfDay,
           channel: 'Daily reminder',
-          hidden: 'Plants to look after',
+          hidden: 'Your plants have a message',
+          later: 'In 3 hours',
         );
       }
     } on PlatformException {

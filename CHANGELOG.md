@@ -2,7 +2,9 @@
 
 ## 0.4.0
 
-- One reminder a day, at the time you choose, and only when plants need you. It says which ones, and also comes with the app closed and after a restart
+- Your plants write to you: once a day at most, at the time you choose, and only when they need you. Each day another one, with its own photo and other words
+- "In 3 hours" on the reminder brings it back later. Who likes it plain can turn the voices off
+- Reminders come with the app closed and after a restart
 - A test that shows whether reminders arrive on your phone, with help if they do not
 - Calendar: what you did, what is planned, and what is likely in the next two months
 

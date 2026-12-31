@@ -363,7 +363,7 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await settle(tester);
     await tap(tester, find.text('Send a test'));
-    expect(scheduler.calls.last, 'test');
+    expect(scheduler.calls.last, 'test Fern says hello 👋');
     await tap(tester, find.text('No'));
     expect(find.textContaining('Autostart'), findsOneWidget);
   });

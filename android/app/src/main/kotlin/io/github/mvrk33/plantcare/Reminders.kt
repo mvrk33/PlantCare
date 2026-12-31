@@ -9,6 +9,11 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Paint
+import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
@@ -27,10 +32,15 @@ import org.json.JSONObject
  * Only the next reminder has an alarm. Alarms may come up to an hour late.
  */
 class Reminders(private val context: Context) {
-    private class Item(json: JSONObject) {
+    private class Item(json: JSONObject, moved: JSONObject?) {
         val id = json.getInt("id")
         val minute = json.getInt("minute")
-        val at = momentOf(json.getString("day"), minute)
+        /** The time that was chosen, or a later one after "Later". */
+        val at = maxOf(
+            momentOf(json.getString("day"), minute),
+            moved?.optLong(id.toString()) ?: 0,
+        )
+        val face = Face(json)
         /** The first moment at which it is no longer of use. */
         val end = momentOf(json.getString("until"), 24 * 60)
         val title: String = json.getString("title")
@@ -49,6 +59,7 @@ class Reminders(private val context: Context) {
         val old = read()
         val oldTexts = texts(old)
         val new = JSONObject(plan)
+        new.put(MOVED, old.optJSONObject(MOVED) ?: JSONObject())
         val newTexts = texts(new)
         val shown = ids(old, SHOWN)
         val oldPassed = ids(old, PASSED)
@@ -93,7 +104,7 @@ class Reminders(private val context: Context) {
         for (item in items(plan)) {
             if (item.at > now || item.end <= now || item.id in passed) continue
             if (!shown.add(item.id)) continue
-            show(item.id, item.title, item.text, plan.getString("hidden"), item.end - now)
+            show(item.id, item.title, item.text, item.face, plan.getString("hidden"), item.end - now, plan.optString("later"))
         }
         plan.put(SHOWN, JSONArray(shown.toList()))
         try {
@@ -105,9 +116,9 @@ class Reminders(private val context: Context) {
     }
 
     /** Takes the same way as a real one, or it would prove very little. */
-    fun test(title: String, text: String, channel: String) {
-        createChannel(channel)
-        val intent = alarmIntent(ACTION_TEST).putExtra("title", title).putExtra("text", text)
+    fun test(note: String) {
+        createChannel(JSONObject(note).getString("channel"))
+        val intent = alarmIntent(ACTION_TEST).putExtra("note", note)
         alarms.setAndAllowWhileIdle(
             AlarmManager.RTC_WAKEUP,
             System.currentTimeMillis() + 60_000,
@@ -116,9 +127,23 @@ class Reminders(private val context: Context) {
     }
 
     fun showTest(intent: Intent) {
-        val title = intent.getStringExtra("title") ?: return
-        val text = intent.getStringExtra("text") ?: return
-        show(ID_TEST, title, text, hidden = "", millis = 60 * 60_000)
+        val note = JSONObject(intent.getStringExtra("note") ?: return)
+        show(ID_TEST, note.getString("title"), note.getString("text"), Face(note), "", 60 * 60_000, "")
+    }
+
+    /** Takes it off the screen and shows it once more in a few hours. */
+    fun later(id: Int, now: Long = System.currentTimeMillis()) = synchronized(lock) {
+        val plan = read()
+        notifications.cancel(TAG, id)
+        val moved = plan.optJSONObject(MOVED) ?: JSONObject()
+        // Older ones are of no use any more.
+        for (old in moved.keys().asSequence().toList()) {
+            if (moved.optLong(old) < now) moved.remove(old)
+        }
+        plan.put(MOVED, moved.put(id.toString(), now + PAUSE))
+        plan.put(SHOWN, JSONArray((ids(plan, SHOWN) - id).toList()))
+        write(plan)
+        arm(now, plan)
     }
 
     fun status(): Map<String, Any> {
@@ -165,11 +190,15 @@ class Reminders(private val context: Context) {
         context, if (action == ACTION_TEST) REQUEST_TEST else REQUEST_SHOW, alarmIntent(action), FLAGS,
     )
 
-    private fun show(id: Int, title: String, text: String, hidden: String, millis: Long) {
+    private fun show(
+        id: Int, title: String, text: String, face: Face, hidden: String, millis: Long, later: String,
+    ) {
         // The same as the icon does, so that the app never runs twice.
         val tap = context.packageManager.getLaunchIntentForPackage(context.packageName)!!
         val builder = builder()
             .setSmallIcon(R.drawable.ic_reminder)
+            .setColor(GREEN)
+            .setLargeIcon(face.draw(context))
             .setContentTitle(title)
             .setContentText(text)
             .setStyle(Notification.BigTextStyle().bigText(text))
@@ -183,6 +212,13 @@ class Reminders(private val context: Context) {
                 builder().setSmallIcon(R.drawable.ic_reminder)
                     .setContentTitle(hidden.ifEmpty { title }).build(),
             )
+        // Not when the day would be over by then.
+        if (later.isNotEmpty() && millis > PAUSE) {
+            val press = PendingIntent.getBroadcast(
+                context, id, alarmIntent(ACTION_LATER).putExtra("id", id), FLAGS,
+            )
+            builder.addAction(Notification.Action.Builder(null, later, press).build())
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) builder.setTimeoutAfter(millis)
         notifications.notify(TAG, id, builder.build())
     }
@@ -226,7 +262,8 @@ class Reminders(private val context: Context) {
 
     private fun items(plan: JSONObject): List<Item> = try {
         val array = plan.optJSONArray("items") ?: JSONArray()
-        (0 until array.length()).map { Item(array.getJSONObject(it)) }
+        val moved = plan.optJSONObject(MOVED)
+        (0 until array.length()).map { Item(array.getJSONObject(it), moved) }
     } catch (_: Exception) {
         emptyList()
     }
@@ -243,6 +280,10 @@ class Reminders(private val context: Context) {
         const val ACTION_SHOW = "io.github.mvrk33.plantcare.SHOW_REMINDERS"
         const val ACTION_TEST = "io.github.mvrk33.plantcare.TEST_REMINDER"
         const val TAG = "care"
+        const val ACTION_LATER = "io.github.mvrk33.plantcare.LATER"
+        const val MOVED = "moved"
+        const val PAUSE = 3 * 60 * 60_000L
+        const val GREEN = 0xFF23693F.toInt()
         const val SHOWN = "shown"
         const val PASSED = "passed"
         const val ID_TEST = 1
@@ -264,6 +305,46 @@ class Reminders(private val context: Context) {
     }
 }
 
+/** The plant that speaks: its own photo, or the picture that the app gives it. */
+private class Face(json: JSONObject) {
+    private val photo: String? = json.optString("photo").takeIf { it.isNotEmpty() && it != "null" }
+    private val picture: String? =
+        json.optString("picture").takeIf { it.matches(Regex("[a-z_]+")) && it != "null" }
+
+    /** Null when there is none. A reminder must come without a face as well. */
+    fun draw(context: Context): Bitmap? = try {
+        fromPhoto() ?: fromPicture(context)
+    } catch (_: Exception) {
+        null
+    }
+
+    private fun fromPhoto(): Bitmap? {
+        // A thumbnail of the app, so it is small.
+        val whole = photo?.let(BitmapFactory::decodeFile) ?: return null
+        val side = minOf(whole.width, whole.height)
+        return Bitmap.createBitmap(
+            whole, (whole.width - side) / 2, (whole.height - side) / 2, side, side,
+        )
+    }
+
+    private fun fromPicture(context: Context): Bitmap? {
+        val drawn = context.assets.open("flutter_assets/assets/pictures/${picture ?: return null}.webp")
+            .use(BitmapFactory::decodeStream) ?: return null
+        val face = Bitmap.createBitmap(SIDE, SIDE, Bitmap.Config.ARGB_8888)
+        Canvas(face).apply {
+            drawColor(GROUND)
+            val edge = SIDE / 7
+            drawBitmap(drawn, null, Rect(edge, edge, SIDE - edge, SIDE - edge), Paint(Paint.FILTER_BITMAP_FLAG))
+        }
+        return face
+    }
+
+    private companion object {
+        const val SIDE = 256
+        const val GROUND = 0xFFDDEEDC.toInt()
+    }
+}
+
 /** Runs without starting the app itself. */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -271,6 +352,7 @@ class ReminderReceiver : BroadcastReceiver() {
         try {
             when (intent.action) {
                 Reminders.ACTION_TEST -> reminders.showTest(intent)
+                Reminders.ACTION_LATER -> reminders.later(intent.getIntExtra("id", 0))
                 // The alarm, a restart, an update, or another time or zone.
                 Reminders.ACTION_SHOW,
                 Intent.ACTION_BOOT_COMPLETED,
