@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/data/backup_screen.dart';
 import '../features/data/restore_screen.dart';
+import '../features/guide/guide_screen.dart';
+import '../features/guide/species_screen.dart';
 import '../features/plants/plant_form.dart';
 import '../features/plants/plant_screen.dart';
 import '../features/plants/plants_screen.dart';
@@ -49,7 +51,16 @@ GoRouter createRouter() => GoRouter(
           ),
       ],
     ),
-    GoRoute(path: '/plant/new', builder: (_, _) => const PlantForm()),
+    GoRoute(
+      path: '/plant/new',
+      builder: (_, state) =>
+          PlantForm(speciesId: state.uri.queryParameters['species']),
+    ),
+    GoRoute(path: '/guide', builder: (_, _) => const GuideScreen()),
+    GoRoute(
+      path: '/guide/:id',
+      builder: (_, state) => SpeciesScreen(state.pathParameters['id']!),
+    ),
     GoRoute(path: '/backup', builder: (_, _) => const BackupScreen()),
     GoRoute(path: '/restore', builder: (_, _) => const RestoreScreen()),
     GoRoute(path: '/calendar', builder: (_, _) => const CalendarScreen()),

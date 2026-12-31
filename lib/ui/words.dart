@@ -5,6 +5,7 @@ import '../domain/care_history.dart';
 import '../domain/care_planner.dart';
 import '../domain/care_rule.dart';
 import '../domain/garden.dart';
+import '../domain/species.dart';
 
 DateTime _date(CalendarDay day) =>
     DateTime(day.year, day.month, day.dayOfMonth);
@@ -149,6 +150,60 @@ extension DrynessWords on Dryness {
     Dryness.full => 'Cacti, succulents, snake plant',
   };
 }
+
+extension LightWords on LightLevel {
+  String get title => switch (this) {
+    LightLevel.low => 'Little light',
+    LightLevel.medium => 'Medium light',
+    LightLevel.brightIndirect => 'Bright, without direct sun',
+    LightLevel.someSun => 'A few hours of sun',
+    LightLevel.fullSun => 'Full sun',
+  };
+}
+
+extension PlaceWords on PlantPlace {
+  String get title => switch (this) {
+    PlantPlace.indoor => 'Indoors',
+    PlantPlace.balcony => 'Balcony',
+    PlantPlace.terrace => 'Terrace',
+    PlantPlace.garden => 'Garden',
+  };
+}
+
+extension DangerWords on Danger {
+  String get title => switch (this) {
+    Danger.toxic => 'Poisonous',
+    Danger.mildlyToxic => 'Slightly poisonous',
+    Danger.notKnownToxic => 'Not known to be poisonous',
+    Danger.unknown => 'Not known, so better keep it away',
+  };
+}
+
+/// "March to June and October", also around the turn of the year.
+String monthsWords(List<int> months) {
+  final all = {...months};
+  if (all.length == 12) return 'All year';
+  String name(int month) => DateFormat.MMMM().format(DateTime(2024, month));
+  int before(int month) => month == 1 ? 12 : month - 1;
+  int after(int month) => month == 12 ? 1 : month + 1;
+  return _list([
+    for (final month in all.toList()..sort())
+      if (!all.contains(before(month)))
+        () {
+          var last = month;
+          while (all.contains(after(last))) {
+            last = after(last);
+          }
+          return last == month
+              ? name(month)
+              : '${name(month)} to ${name(last)}';
+        }(),
+  ]);
+}
+
+String sizeWords(int cm) => cm < 100
+    ? '$cm cm'
+    : '${(cm / 100).toStringAsFixed(cm % 100 < 10 ? 0 : 1)} m';
 
 extension GrowsInWords on GrowsIn {
   String get title => switch (this) {

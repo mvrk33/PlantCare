@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../domain/care_history.dart';
 import '../../domain/garden.dart';
+import '../../domain/species.dart';
 import '../../state/providers.dart';
+import '../../state/species.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/theme.dart';
@@ -130,6 +132,7 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
     final water = plant.currentRule(CareKind.water);
     final feed = plant.currentRule(CareKind.feed);
     final last = plant.lastDone(CareKind.water);
+    final species = ref.watch(speciesProvider).value?.of(plant);
 
     return Scaffold(
       body: SafeArea(
@@ -194,6 +197,7 @@ class _PlantScreenState extends ConsumerState<PlantScreen> {
                   ),
                 ],
               ),
+            if (species != null) _AboutSpecies(species),
             TitledCard(
               title: 'Photos',
               trailing: TextButton.icon(
@@ -482,6 +486,61 @@ class _PlantHero extends StatelessWidget {
             SizedBox(width: double.infinity, child: words),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// The most important things about this kind of plant. The rest is a tap away.
+class _AboutSpecies extends StatelessWidget {
+  const _AboutSpecies(this.species);
+
+  final Species species;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = PlantColours.of(context);
+    final text = Theme.of(context).textTheme;
+    Widget row(IconData icon, String words, {Color? colour}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 20, color: colour ?? c.quietText),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(words, style: TextStyle(color: colour)),
+          ),
+        ],
+      ),
+    );
+    return SoftCard(
+      onTap: () => context.push('/guide/${species.id}'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text('About ${species.name}', style: text.titleMedium),
+              ),
+              Icon(Icons.chevron_right, color: c.quietText),
+            ],
+          ),
+          const SizedBox(height: 6),
+          if (species.light case final light?)
+            row(Icons.wb_sunny_outlined, light.title),
+          row(
+            Icons.water_drop_outlined,
+            'Water again: ${species.dryness.title.toLowerCase()}',
+          ),
+          if (species.hasWarning)
+            row(
+              Icons.warning_amber_rounded,
+              species.dangerNote ?? 'Some parts are poisonous.',
+              colour: c.problem,
+            ),
+        ],
       ),
     );
   }

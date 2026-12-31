@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/calendar_day.dart';
 import '../../domain/care_rule.dart';
 import '../../domain/garden.dart';
+import '../../domain/species.dart';
 import '../../state/providers.dart';
+import '../../state/species.dart';
 import '../../ui/parts.dart';
 import '../../ui/pictures.dart';
 import '../../ui/space_dialog.dart';
@@ -18,9 +20,12 @@ enum _Mode { check, interval, weekdays }
 
 /// Adds a plant, or changes the one with [id].
 class PlantForm extends ConsumerStatefulWidget {
-  const PlantForm({this.id, super.key});
+  const PlantForm({this.id, this.speciesId, super.key});
 
   final String? id;
+
+  /// From the guide, to begin with what is known about it.
+  final String? speciesId;
 
   @override
   ConsumerState<PlantForm> createState() => _PlantFormState();
@@ -47,6 +52,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
 
   Plant? _before;
   var _isReady = false;
+  var _isTaken = false;
   var _isSaving = false;
   String? _problem;
 
@@ -241,6 +247,14 @@ class _PlantFormState extends ConsumerState<PlantForm> {
       if (plant == null) return empty;
       _fill(plant);
     }
+    final library = ref.watch(speciesProvider).value;
+    ref.watch(nameLanguageProvider);
+    if (!_isTaken && library != null && widget.speciesId != null) {
+      _isTaken = true;
+      if (library.byId(widget.speciesId) case final one?) {
+        _take(one, withName: true);
+      }
+    }
     final today = ref.watch(todayProvider);
     final isNew = _before == null;
     final c = PlantColours.of(context);
@@ -259,6 +273,7 @@ class _PlantFormState extends ConsumerState<PlantForm> {
               valueListenable: _name,
               builder: (_, name, _) => _Preview(
                 name: name.text.trim(),
+                scientificName: _scientific.text,
                 space: garden.space(_spaceId)?.name,
                 growsIn: _growsIn,
                 photo: _photo,
@@ -284,6 +299,23 @@ class _PlantFormState extends ConsumerState<PlantForm> {
                     hintText: 'Tulsi by the window',
                   ),
                 ),
+                if (library != null)
+                  ListenableBuilder(
+                    listenable: Listenable.merge([_name, _scientific]),
+                    builder: (_, _) => _Suggestions(
+                      library: library,
+                      name: _name.text,
+                      scientificName: _scientific.text,
+                      onOther: _scientific.clear,
+                      onTaken: (one) => setState(
+                        () => _take(
+                          one,
+                          // More words than its name are the user's own.
+                          withName: !_name.text.trim().contains(' '),
+                        ),
+                      ),
+                    ),
+                  ),
               ],
             ),
             TitledCard(
@@ -516,6 +548,20 @@ class _PlantFormState extends ConsumerState<PlantForm> {
     );
   }
 
+  /// Takes over what is known. Everything can still be changed.
+  void _take(Species one, {required bool withName}) {
+    final language = ref.read(nameLanguageProvider).value;
+    if (withName) {
+      _name.text = one.nameIn(language)?.latin ?? one.name;
+      _name.selection = TextSelection.collapsed(offset: _name.text.length);
+    }
+    _scientific.text = one.scientificName;
+    _dryness = one.dryness;
+    _mode = _Mode.check;
+    if (!one.growsIn.contains(_growsIn)) _growsIn = one.growsIn.first;
+    if (one.feedEveryWeeks case final weeks?) _weeks.text = '$weeks';
+  }
+
   bool _isEarlier(CalendarDay today) =>
       _lastWatered != null && _lastWatered! < today + -1;
 
@@ -566,10 +612,105 @@ class _PlantFormState extends ConsumerState<PlantForm> {
   }
 }
 
+/// Kinds of plants that fit the name, until one is chosen.
+class _Suggestions extends ConsumerWidget {
+  const _Suggestions({
+    required this.library,
+    required this.name,
+    required this.scientificName,
+    required this.onTaken,
+    required this.onOther,
+  });
+
+  final SpeciesLibrary library;
+  final String name;
+  final String scientificName;
+  final ValueChanged<Species> onTaken;
+  final VoidCallback onOther;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final text = Theme.of(context).textTheme;
+    final c = PlantColours.of(context);
+    final language = ref.watch(nameLanguageProvider).value;
+    final chosen = library.of(
+      Plant(id: '', name: '', scientificName: scientificName),
+    );
+    if (chosen != null) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 10),
+        child: Row(
+          children: [
+            Icon(Icons.check_circle, color: c.leaf, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                '${chosen.name}. Its care is filled in below.',
+                style: text.bodySmall,
+              ),
+            ),
+            TextButton(onPressed: onOther, child: const Text('Other')),
+          ],
+        ),
+      );
+    }
+    final asked = name.trim();
+    if (asked.length < 2 || scientificName.trim().isNotEmpty) {
+      return const SizedBox();
+    }
+    var found = library.search(asked);
+    // "Tulsi by the window": then the first word may tell.
+    if (found.isEmpty && asked.contains(' ')) {
+      final first = asked.split(' ').first;
+      if (first.length > 2) found = library.search(first);
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final one in found.take(4))
+          InkWell(
+            borderRadius: BorderRadius.circular(Shapes.button),
+            onTap: () => onTaken(one),
+            child: Padding(
+              padding: const EdgeInsets.only(top: 10),
+              child: Row(
+                children: [
+                  PlantPicture(
+                    name: one.name,
+                    picture: Pictures.forPlant(one.name, one.scientificName),
+                    size: 44,
+                    radius: 14,
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(one.name, style: text.titleSmall),
+                        Text(
+                          [
+                            ?one.nameIn(language)?.script,
+                            one.scientificName,
+                          ].join(' · '),
+                          style: text.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// How the plant will look in the app, and where its photo goes.
 class _Preview extends StatelessWidget {
   const _Preview({
     required this.name,
+    required this.scientificName,
     required this.space,
     required this.growsIn,
     required this.photo,
@@ -577,6 +718,7 @@ class _Preview extends StatelessWidget {
   });
 
   final String name;
+  final String scientificName;
   final String? space;
   final GrowsIn growsIn;
   final String? photo;
@@ -632,7 +774,10 @@ class _Preview extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               if (photo == null)
-                Picture(Pictures.forPlant(name, null, growsIn), size: 92)
+                Picture(
+                  Pictures.forPlant(name, scientificName, growsIn),
+                  size: 92,
+                )
               else
                 PlantPicture(
                   name: name,

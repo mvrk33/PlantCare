@@ -47,10 +47,19 @@ class _PlantsScreenState extends ConsumerState<PlantsScreen> {
         picture: Pictures.pot,
         title: 'No plants yet',
         text: 'Add your first plant. A name is enough.',
-        action: FilledButton.icon(
-          onPressed: () => context.push('/plant/new'),
-          icon: const Icon(Icons.add),
-          label: const Text('Add a plant'),
+        action: Column(
+          children: [
+            FilledButton.icon(
+              onPressed: () => context.push('/plant/new'),
+              icon: const Icon(Icons.add),
+              label: const Text('Add a plant'),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              onPressed: () => context.push('/guide'),
+              child: const Text('Look in the plant guide'),
+            ),
+          ],
         ),
       );
     }
@@ -96,7 +105,21 @@ class _PlantsScreenState extends ConsumerState<PlantsScreen> {
       padding: EdgeInsets.only(bottom: roomBelow(context)),
       itemCount: rows.length + 2,
       itemBuilder: (context, index) {
-        if (index == 0) return const PageTitle('Plants');
+        if (index == 0) {
+          return Row(
+            children: [
+              const Expanded(child: PageTitle('Plants')),
+              Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: RoundButton(
+                  icon: Icons.menu_book_outlined,
+                  tooltip: 'Plant guide',
+                  onPressed: () => context.push('/guide'),
+                ),
+              ),
+            ],
+          );
+        }
         if (index == 1) return _searchField(words);
         return switch (rows[index - 2]) {
           final List<Plant> plants => Padding(

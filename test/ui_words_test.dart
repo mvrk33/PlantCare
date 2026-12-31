@@ -31,6 +31,17 @@ void main() {
     }
   });
 
+  test('months, also around the turn of the year', () {
+    expect(monthsWords([3, 4, 5, 9]), 'March to May and September');
+    expect(monthsWords([1, 2, 11, 12]), 'November to February');
+    expect(monthsWords([for (var m = 1; m < 13; m++) m]), 'All year');
+    expect(monthsWords([]), '');
+    expect(
+      [sizeWords(60), sizeWords(200), sizeWords(150)],
+      ['60 cm', '2 m', '1.5 m'],
+    );
+  });
+
   test('rules', () {
     expect(ruleWords(WeekdayRule({4, 1})), 'Every Monday and Thursday');
     expect(

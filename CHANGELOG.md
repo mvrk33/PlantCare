@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0
+
+- Plant guide with 75 plants of Indian homes: care, light, monsoon, problems, and what is poisonous for people, cats and dogs
+- Names in ten Indian languages. Search in any of them, also in English letters
+- Look through the guide by place: indoors, balcony, terrace, garden, hanging, in water, little light
+- Type a name, and the app fills in the care
+- Every page shows its sources, and says that no expert has checked it yet
+- New pictures for vegetables, fruit and succulents
+
 ## 0.4.0
 
 - Your plants write to you: once a day at most, at the time you choose, and only when they need you. Each day another one, with its own photo and other words

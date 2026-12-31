@@ -8,9 +8,13 @@ void main() {
   test('a picture fits the name of the plant', () {
     expect(Pictures.forPlant('Tulsi by the window'), 'herb');
     expect(Pictures.forPlant('Red rose'), 'rose');
-    expect(Pictures.forPlant('Mogra'), 'cherry_blossom');
+    expect(
+      Pictures.forPlant('Chinese hibiscus', 'Hibiscus × rosa-sinensis'),
+      'hibiscus',
+    );
+    expect(Pictures.forPlant('Mogra'), 'white_flower');
     expect(Pictures.forPlant('Big one', 'Ficus lyrata'), 'deciduous_tree');
-    expect(Pictures.forPlant('Hibiscus', null, GrowsIn.ground), 'blossom');
+    expect(Pictures.forPlant('Hibiscus', null, GrowsIn.ground), 'hibiscus');
     expect(Pictures.forPlant('Shrub', null, GrowsIn.ground), 'deciduous_tree');
     expect(Pictures.forPlant('First plant'), Pictures.pot);
     // Not in the middle of a word.

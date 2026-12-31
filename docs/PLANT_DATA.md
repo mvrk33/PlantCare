@@ -4,6 +4,22 @@ An addition to the requested documents, because plant data turned out to be the 
 
 **No openly licensed, good-quality database of houseplant care was found.** Names are free. Care advice has to be written by us, with a source for each fact.
 
+## The first 75 plants
+
+`assets/species/plants.json` came with 0.5.0. Two language models collected facts with their sources. Then each was checked:
+
+| Check | Result |
+|---|---|
+| Does the source open, and is it about this plant? | 310 of 336 pages that could be read. 48 sources were dropped. Kew's own pages refuse automatic visits |
+| Is the scientific name accepted? | All 75, by the World Checklist of Vascular Plants (Kew, June 2026) |
+| Were sentences copied? | No nine words in a row are the same as on a source |
+| Local names | On a source page or in Wikidata. 75 are not, and are marked `unchecked` |
+| Dryness class | Our reading of what the sources say about water |
+
+**No plant expert has checked them yet**, and the app says so on every page. `isReviewed` turns that off for one plant.
+
+`test/domain/species_test.dart` holds the rules, so a change that breaks one cannot be merged.
+
 ## Sources
 
 | Source | Content | Licence | Decision |
@@ -42,9 +58,9 @@ The official GBIF, POWO and USDA terms could not be opened. Read them before usi
 | Species has no care record | Uses its genus or plant type, marked "estimated" |
 | Nothing fits | Asks one question: "How dry should the soil get?" |
 | A fact is missing | "Not known". Never guessed |
-| **Toxicity is unknown** | **"Not known, keep away from children and pets". Never "safe"** |
+| **Toxicity is unknown** | **"Not known, so better keep it away". Never "safe"** |
 
-Wrong toxicity data is the most harmful mistake possible here. It needs two sources and carries the text "Not medical advice".
+Wrong toxicity data is the most harmful mistake possible here. One good source is enough for a warning. "Not known to be poisonous" needs two. Every page carries the text "This is no medical advice".
 
 ## Two layers in the profile
 
@@ -63,4 +79,4 @@ The limit may apply to the whole app, not each phone. **Write to Open-Meteo befo
 
 ## Building the file
 
-`tool/species/` holds the sources as readable text files. A script checks them and writes the SQLite file. CI refuses a record without a source, with a licence that is not on the list, or with a value out of range. Corrections arrive through a GitHub form.
+With 75 plants, one readable JSON file is enough, and a database of its own is not needed. CI refuses a plant without sources, with a value that the app does not know, with a name in the wrong script, or called harmless without two sources. Corrections arrive through a GitHub form.

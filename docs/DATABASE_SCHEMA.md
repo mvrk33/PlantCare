@@ -115,6 +115,8 @@ The brief names six states. Two are calculated and four are stored:
 
 ## Species file (read-only)
 
+> **Built in 0.5.0** as `assets/species/plants.json`, read by `lib/domain/species.dart`. A plant finds its kind by its scientific name, so the user's data did not change. The tables below are for the day when the file gets too large.
+
 | Table | Content |
 |---|---|
 | `species` | Key, accepted scientific name, family, native range, growth habit, sizes, lifespan |

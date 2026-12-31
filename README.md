@@ -24,9 +24,10 @@ In a simulated year with 25 plants, separate reminders needed 6.9 care days a we
 
 | Done | Next |
 |---|---|
-| Planner that learns from the soil | Plant profiles with sources |
-| Plants, spaces, photos, history | Holiday mode |
+| Planner that learns from the soil | Holiday mode |
+| Plants, spaces, photos, history | Several plants at once |
 | Backup, export, updates in the app | |
+| Guide with 75 plants, names in ten Indian languages | |
 | Reminders written by your plants, and a calendar | |
 
 Android only for now. The whole plan is in [docs](docs/README.md).

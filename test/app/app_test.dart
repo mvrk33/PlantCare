@@ -19,10 +19,12 @@ import 'package:plantcare/domain/garden.dart';
 import 'package:plantcare/state/outlook.dart';
 import 'package:plantcare/state/providers.dart';
 import 'package:plantcare/state/reminders.dart';
+import 'package:plantcare/state/species.dart';
 import 'package:plantcare/state/updates.dart';
 
 import '../data/updates/fake_installer.dart';
 import '../data/updates/fake_updates.dart';
+import '../fake_library.dart';
 import '../state/fake_scheduler.dart';
 
 void main() {
@@ -83,6 +85,8 @@ void main() {
           ),
           deviceMemoryProvider.overrideWithValue(DeviceMemory(db)),
           phoneFilesProvider.overrideWithValue(phone),
+          // Large files are read in an isolate, for which time must pass.
+          speciesProvider.overrideWith((ref) => readLibrary()),
           reminderSchedulerProvider.overrideWithValue(scheduler),
           runApartProvider.overrideWithValue(<T>(work) async => work()),
           updateInstallerProvider.overrideWithValue(FakeInstaller(folder)),
@@ -158,6 +162,58 @@ void main() {
     final plant = (await store.readGarden()).plants.single;
     expect(plant.growsIn, GrowsIn.water);
     expect(plant.currentRule(CareKind.water)!.after(monday).ideal, monday + 7);
+  });
+
+  testWidgets('a name brings its care along', (tester) async {
+    await start(tester);
+    await tap(tester, find.text('Add a plant'));
+    await tester.enterText(find.byType(TextField).first, 'aloe');
+    await settle(tester);
+    await tap(tester, find.textContaining('Aloe vera'));
+    expect(find.textContaining('Its care is filled in'), findsOneWidget);
+    await tap(tester, find.text('Save'));
+    final plant = (await store.readGarden()).plants.single;
+    expect(plant.scientificName, 'Aloe vera');
+    expect(
+      (plant.rules[CareKind.water]!.rule as CheckRule).dryness,
+      Dryness.full,
+    );
+    await tap(tester, find.text('Plants'));
+    await tap(tester, find.text(plant.name));
+    expect(find.textContaining('About '), findsOneWidget);
+    expect(find.textContaining('upsets the stomach'), findsOneWidget);
+  });
+
+  testWidgets('own words in a name are kept', (tester) async {
+    await start(tester);
+    await tap(tester, find.text('Add a plant'));
+    await tester.enterText(find.byType(TextField).first, 'Tulsi by the door');
+    await settle(tester);
+    await tap(tester, find.textContaining('Ocimum tenuiflorum'));
+    await tap(tester, find.text('Save'));
+    final plant = (await store.readGarden()).plants.single;
+    expect(plant.name, 'Tulsi by the door');
+    expect(plant.scientificName, 'Ocimum tenuiflorum');
+  });
+
+  testWidgets('the guide is searched, filtered and added from', (tester) async {
+    await start(tester);
+    await tap(tester, find.text('Plants'));
+    await tap(tester, find.text('Look in the plant guide'));
+    await tester.enterText(find.byType(TextField), 'mogra');
+    await settle(tester);
+    expect(find.text('Jasminum sambac'), findsOneWidget);
+    await tap(tester, find.text('In water'));
+    expect(find.text('Not in the guide yet'), findsOneWidget);
+    await tap(tester, find.text('In water'));
+    await tap(tester, find.text('Jasminum sambac'));
+    expect(find.textContaining('A plant expert has'), findsOneWidget);
+    await tap(tester, find.text('Add to my plants'));
+    await tap(tester, find.text('Save'));
+    expect(
+      (await store.readGarden()).plants.single.scientificName,
+      'Jasminum sambac',
+    );
   });
 
   testWidgets('moist soil means no water, and can be undone', (tester) async {
@@ -482,6 +538,9 @@ void main() {
         '/restore',
         '/updates',
         '/calendar',
+        '/guide',
+        '/guide/ocimum-tenuiflorum',
+        '/guide/adenium-obesum',
         '/reminders',
       ]) {
         router.go(path);
